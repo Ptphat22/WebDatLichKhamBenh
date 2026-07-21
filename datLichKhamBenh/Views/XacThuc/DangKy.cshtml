@@ -1,0 +1,47 @@
+﻿@{
+    ViewData["Title"] = "Đăng Ký Tài Khoản";
+}
+
+<div class="row justify-content-center" style="margin-top: 30px;">
+    <div class="col-md-5">
+        <h2 class="text-center text-primary mb-4">ĐĂNG KÝ THÀNH VIÊN</h2>
+
+        @if (ViewBag.Loi != null)
+        {
+            <div class="alert alert-danger" style="color: red; font-weight: bold; margin-bottom: 15px;">
+                @ViewBag.Loi
+            </div>
+        }
+
+        <form asp-action="DangKy" method="post">
+            <div class="form-group mb-3">
+                <label class="form-label" style="font-weight: bold;">Tên đăng nhập (Tài khoản)</label>
+                <input type="text" name="tenDangNhap" class="form-control" placeholder="Ví dụ: nguyenvanua" required />
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="form-label" style="font-weight: bold;">Mật khẩu</label>
+                <input type="password" name="matKhau" class="form-control" placeholder="Nhập mật khẩu bảo mật..." required />
+            </div>
+
+            <hr />
+            <h5 class="text-secondary mb-3">Thông tin cá nhân người bệnh</h5>
+
+            <div class="form-group mb-3">
+                <label class="form-label" style="font-weight: bold;">Họ và Tên</label>
+                <input type="text" name="hoTen" class="form-control" placeholder="Ví dụ: Nguyễn Văn A" required />
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="form-label" style="font-weight: bold;">Số điện thoại</label>
+                <input type="tel" name="soDienThoai" class="form-control" placeholder="Nhập số điện thoại liên hệ..." required />
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 btn-lg" style="margin-top: 10px;">ĐĂNG KÝ NGAY</button>
+        </form>
+
+        <div class="text-center" style="margin-top: 15px;">
+            <p>Đã có tài khoản rồi? <a asp-action="DangNhap" class="text-success">Quay lại đăng nhập</a></p>
+        </div>
+    </div>
+</div>

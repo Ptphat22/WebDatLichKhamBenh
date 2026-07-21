@@ -1,0 +1,61 @@
+﻿@model IEnumerable<datLichKhamBenh.Models.LichLamViec>
+
+@{
+    ViewData["Title"] = "Quản lý Lịch làm việc Bác sĩ";
+}
+
+<h2 class="my-3">Quản Lý Lịch Làm Việc Bác Sĩ</h2>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">+ Thiết lập lịch làm việc mới</a>
+</p>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Bác sĩ</th>
+            <th>Ngày làm việc</th>
+            <th>Khung giờ</th>
+            <th>Trạng thái slot</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.BacSi?.HoTen</td>
+                <td>@item.NgayLamViec.ToString("dd/MM/yyyy")</td>
+                <td>@item.KhungGio.ToString(@"hh\:mm")</td>
+                <td>
+                    @if (item.IsTrong)
+                    {
+                        <span class="badge bg-success">Còn trống</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">Đã được đặt</span>
+                    }
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Sửa</a>
+                    @if (item.IsTrong)
+                    {
+                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline" onsubmit="return confirm('Bạn có chắc muốn xóa lịch này?');">
+                            <button type="submit" class="btn btn-sm btn-danger">Xóa</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,45 @@
+﻿@model datLichKhamBenh.Models.BacSi
+
+@{
+    ViewData["Title"] = "Chỉnh Sửa Thông Tin Bác Sĩ";
+}
+
+<div class="row justify-content-center" style="margin-top: 30px;">
+    <div class="col-md-6">
+        <h2 class="text-center text-warning mb-4">CẬP NHẬT THÔNG TIN BÁC SĨ</h2>
+
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="Id" />
+
+            <div class="form-group mb-3">
+                <label class="form-label" style="font-weight: bold;">Họ và Tên</label>
+                <input asp-for="HoTen" class="form-control" required />
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="form-label" style="font-weight: bold;">Số điện thoại</label>
+                <input asp-for="SoDienThoai" class="form-control" required />
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="form-label" style="font-weight: bold;">Email</label>
+                <input asp-for="Email" type="email" class="form-control" required />
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="form-label" style="font-weight: bold;">Chuyên Khoa</label>
+                <select asp-for="ChuyenKhoaId" class="form-control" asp-items="ViewBag.ChuyenKhoaId" required></select>
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="form-label" style="font-weight: bold;">Tài Khoản Hệ Thống</label>
+                <select asp-for="TaiKhoanId" class="form-control" asp-items="ViewBag.TaiKhoanId" required></select>
+            </div>
+
+            <div class="mt-4">
+                <button type="submit" class="btn btn-warning w-100 Field font-weight-bold">Lưu Thay Đổi</button>
+                <a asp-action="Index" class="btn btn-secondary w-100 mt-2">Quay lại danh sách</a>
+            </div>
+        </form>
+    </div>
+</div>

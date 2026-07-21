@@ -1,0 +1,87 @@
+﻿@* For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860 *@
+@{
+    ViewData["Title"] = "Đặt Lịch Khám Bệnh";
+}
+
+<div class="row justify-content-center" style="margin-top: 30px;">
+    <div class="col-md-6">
+        <h2 class="text-center text-primary mb-4">ĐẶT LỊCH KHÁM BỆNH</h2>
+
+        @if (ViewBag.ThongBao != null)
+        {
+            <div class="alert alert-success" style="color: green; font-weight: bold; margin-bottom: 15px;">
+                @ViewBag.ThongBao
+            </div>
+        }
+        @if (ViewBag.Loi != null)
+        {
+            <div class="alert alert-danger" style="color: red; font-weight: bold; margin-bottom: 15px;">
+                @ViewBag.Loi
+            </div>
+        }
+
+        <form asp-action="Index" method="post">
+            <div class="form-group mb-3">
+                <label class="form-label" style="font-weight: bold;">1. Chọn Chuyên Khoa</label>
+                <select id="chuyenKhoaSelect" class="form-control" asp-items="ViewBag.ChuyenKhoaList" required>
+                    <option value="">-- Vui lòng chọn chuyên khoa --</option>
+                </select>
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="form-label" style="font-weight: bold;">2. Chọn Bác Sĩ</label>
+                <select id="bacSiSelect" name="bacSiId" class="form-control" required disabled>
+                    <option value="">-- Vui lòng chọn chuyên khoa trước --</option>
+                </select>
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="form-label" style="font-weight: bold;">3. Chọn Ngày Khám</label>
+                <input type="date" name="ngayKham" class="form-control" min="@DateTime.Now.ToString("yyyy-MM-dd")" required />
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="form-label" style="font-weight: bold;">4. Chọn Giờ Khám</label>
+                <input type="time" name="gioKham" class="form-control" required />
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="form-label" style="font-weight: bold;">5. Lý Do Khám / Triệu Chứng</label>
+                <textarea name="lyDoKham" class="form-control" rows="3" placeholder="Nhập lý do hoặc triệu chứng bạn đi khám bệnh..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 btn-lg" style="margin-top: 10px;">XÁC NHẬN ĐẶT LỊCH NGAY</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+        $("#chuyenKhoaSelect").change(function () {
+        var ckId = $(this).val();
+        var $bacSi = $("#bacSiSelect");
+                
+        if (ckId) {
+        $.ajax({
+        url: '/DatLich/LayBacSiTheoChuyenKhoa',
+        type: 'GET',
+        data: { chuyenKhoaId: ckId },
+        success: function (data) {
+        $bacSi.empty();
+        $bacSi.append('<option value="">-- Chọn bác sĩ khám --</option>');
+        $.each(data, function (i, item) {
+        $bacSi.append('<option value="' + item.id + '">' + item.hoTen + '</option>');
+        });
+        $bacSi.prop('disabled', false);
+        }
+        });
+        } else {
+        $bacSi.empty().append('<option value="">-- Vui lòng chọn chuyên khoa trước --</option>');
+        $bacSi.prop('disabled', true);
+        }
+        });
+        });
+    </script>
+} 

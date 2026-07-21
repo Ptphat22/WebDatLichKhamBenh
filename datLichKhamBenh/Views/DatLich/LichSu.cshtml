@@ -1,0 +1,70 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model IEnumerable<datLichKhamBenh.Models.LichHen>
+
+@{
+    ViewData["Title"] = "Lịch Sử Đặt Lịch";
+}
+
+<div class="container" style="margin-top: 30px;">
+    <h2 class="text-center text-primary mb-4">LỊCH SỬ ĐẶT LỊCH KHÁM BỆNH</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center">
+            Bạn chưa đặt lịch khám nào trên hệ thống.
+            <a asp-action="Index" class="alert-link">Bấm vào đây để đặt lịch ngay!</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped table-hover text-center">
+                <thead class="table-dark">
+                    <tr>
+                        <th style="width: 5%">STT</th>
+                        <th style="width: 25%">Bác Sĩ Khám</th>
+                        <th style="width: 15%">Ngày Hẹn</th>
+                        <th style="width: 15%">Giờ Hẹn</th>
+                        <th style="width: 25%">Lý Do Khám / Triệu Chứng</th>
+                        <th style="width: 15%">Trạng Thái</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        int stt = 1;
+                    }
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@(stt++)</td>
+                            <td class="text-start font-weight-bold">
+                                @(item.BacSi != null ? item.BacSi.HoTen : "Chưa phân công bác sĩ")
+                            </td>
+                            <td>@item.NgayHen.ToString("dd/MM/yyyy")</td>
+                            <td>@item.GioHen.ToString(@"hh\:mm")</td>
+                            <td class="text-start">@item.LyDoKham</td>
+                            <td>
+                                @if (item.TrangThai == "Chờ xác nhận")
+                                {
+                                    <span class="badge bg-warning text-dark" style="padding: 8px 12px; font-weight: bold;">Chờ xác nhận</span>
+                                }
+                                else if (item.TrangThai == "Đã duyệt" || item.TrangThai == "Đã xác nhận")
+                                {
+                                    <span class="badge bg-success" style="padding: 8px 12px; font-weight: bold; color: white;">Đã duyệt</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger" style="padding: 8px 12px; font-weight: bold; color: white;">@item.TrangThai</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

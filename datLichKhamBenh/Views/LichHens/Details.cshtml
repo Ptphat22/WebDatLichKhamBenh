@@ -1,0 +1,54 @@
+﻿@model datLichKhamBenh.Models.LichHen
+
+@{
+    ViewData["Title"] = "Chi Tiết Lịch Hẹn";
+}
+
+<div class="container py-4">
+    <div class="card shadow col-md-8 mx-auto">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">CHI TIẾT LỊCH HẸN KHÁM #@Model.Id</h4>
+        </div>
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-4">Bệnh Nhân:</dt>
+                <dd class="col-sm-8 fw-bold text-dark">@(Model.BenhNhan != null ? Model.BenhNhan.HoTen : "N/A")</dd>
+
+                <dt class="col-sm-4">Bác Sĩ Khám:</dt>
+                <dd class="col-sm-8 text-primary fw-bold">@(Model.BacSi != null ? Model.BacSi.HoTen : "N/A")</dd>
+
+                <dt class="col-sm-4">Ngày Hẹn:</dt>
+                <dd class="col-sm-8">@Model.NgayHen.ToString("dd/MM/yyyy")</dd>
+
+                <dt class="col-sm-4">Giờ Hẹn:</dt>
+                <dd class="col-sm-8 text-danger fw-bold">@Model.GioHen.ToString(@"hh\:mm")</dd>
+
+                <dt class="col-sm-4">Ghi Chú / Triệu Chứng:</dt>
+                <dd class="col-sm-8">@(string.IsNullOrEmpty(Model.GhiChu) ? "Không có ghi chú" : Model.GhiChu)</dd>
+
+                <dt class="col-sm-4">Trạng Thái:</dt>
+                <dd class="col-sm-8">
+                    @if (Model.TrangThai == "Chờ duyệt" || Model.TrangThai == "Chờ xác nhận")
+                    {
+                        <span class="badge bg-warning text-dark">@Model.TrangThai</span>
+                    }
+                    else if (Model.TrangThai == "Đã duyệt")
+                    {
+                        <span class="badge bg-primary">Đã duyệt</span>
+                    }
+                    else if (Model.TrangThai == "Đã khám")
+                    {
+                        <span class="badge bg-success">Đã khám</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">@Model.TrangThai</span>
+                    }
+                </dd>
+            </dl>
+        </div>
+        <div class="card-footer text-end">
+            <a asp-action="Index" class="btn btn-secondary">Quay lại danh sách</a>
+        </div>
+    </div>
+</div>

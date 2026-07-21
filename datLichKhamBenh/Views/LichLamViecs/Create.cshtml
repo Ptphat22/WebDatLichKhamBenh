@@ -1,0 +1,36 @@
+﻿@model datLichKhamBenh.Models.LichLamViec
+
+@{
+    ViewData["Title"] = "Thiết lập lịch làm việc";
+}
+
+<h2>Thiết lập lịch làm việc</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label class="form-label">Chọn Bác sĩ</label>
+                <select asp-for="BacSiId" class="form-select" asp-items="ViewBag.BacSiId"></select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Ngày làm việc</label>
+                <input asp-for="NgayLamViec" type="date" class="form-control" value="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                <span asp-validation-for="NgayLamViec" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Khung giờ (Giờ:Phút)</label>
+                <input asp-for="KhungGio" type="time" class="form-control" />
+                <span asp-validation-for="KhungGio" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-success">Lưu lịch làm việc</button>
+            <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+        </form>
+    </div>
+</div>

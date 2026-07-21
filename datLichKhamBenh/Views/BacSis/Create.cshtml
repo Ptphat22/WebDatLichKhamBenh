@@ -1,0 +1,60 @@
+﻿@model datLichKhamBenh.Models.BacSi
+
+@{
+    ViewData["Title"] = "Thêm Mới Bác Sĩ";
+}
+
+<div class="row justify-content-center" style="margin-top: 30px;">
+    <div class="col-md-6">
+        <h2 class="text-center text-primary mb-4">THÊM MỚI BÁC SĨ</h2>
+
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="All" class="text-danger mb-3" style="font-weight: bold;"></div>
+
+            <div class="form-group mb-3">
+                <label class="form-label" style="font-weight: bold;">Họ và Tên</label>
+                <input asp-for="HoTen" class="form-control" placeholder="Nhập họ tên bác sĩ..." required />
+                <span asp-validation-for="HoTen" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="form-label" style="font-weight: bold;">Số điện thoại</label>
+                <input asp-for="SoDienThoai" class="form-control" placeholder="Nhập số điện thoại..." required />
+                <span asp-validation-for="SoDienThoai" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="form-label" style="font-weight: bold;">Email</label>
+                <input asp-for="Email" type="email" class="form-control" placeholder="Nhập email..." required />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="form-label" style="font-weight: bold;">Chuyên Khoa</label>
+                <select asp-for="ChuyenKhoaId" class="form-control" asp-items="ViewBag.ChuyenKhoaId" required>
+                    <option value="">-- Chọn chuyên khoa --</option>
+                </select>
+                <span asp-validation-for="ChuyenKhoaId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="form-label" style="font-weight: bold;">Tài Khoản Hệ Thống</label>
+                <select asp-for="TaiKhoanId" class="form-control" asp-items="ViewBag.TaiKhoanId" required>
+                    <option value="">-- Liên kết với tài khoản đăng nhập --</option>
+                </select>
+                <span asp-validation-for="TaiKhoanId" class="text-danger"></span>
+            </div>
+
+            <div class="mt-4">
+                <button type="submit" class="btn btn-primary w-100">Lưu Thông Tin</button>
+                <a asp-action="Index" class="btn btn-secondary w-100 mt-2">Quay lại danh sách</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
