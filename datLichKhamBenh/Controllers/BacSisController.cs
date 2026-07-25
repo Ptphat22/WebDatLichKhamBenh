@@ -7,10 +7,12 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using datLichKhamBenh.Data;
 using datLichKhamBenh.Models;
-using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Authorization;
 
 namespace datLichKhamBenh.Controllers
 {
+    // Cấu hình phân quyền chuẩn Cookie: Cho phép Admin và Doctor truy cập
+    [Authorize(Roles = "Admin,Doctor")]
     public class BacSisController : Controller
     {
         private readonly datLichKhamBenhContext _context;
@@ -20,32 +22,9 @@ namespace datLichKhamBenh.Controllers
             _context = context;
         }
 
-        private async Task<bool> IsAuthorizedAsync()
-        {
-            var userSession = HttpContext.Session.GetString("UserSession");
-            if (string.IsNullOrEmpty(userSession))
-            {
-                return false;
-            }
-
-            var taiKhoan = await _context.TaiKhoan.FirstOrDefaultAsync(t => t.TenDangNhap == userSession);
-            if (taiKhoan == null ||
-                (!taiKhoan.VaiTro.Equals("Admin", StringComparison.OrdinalIgnoreCase) &&
-                 !taiKhoan.VaiTro.Equals("Doctor", StringComparison.OrdinalIgnoreCase)))
-            {
-                return false;
-            }
-
-            return true;
-        }
-
+        // GET: BacSis
         public async Task<IActionResult> Index(string tuKhoa)
         {
-            if (!await IsAuthorizedAsync())
-            {
-                return RedirectToAction("Index", "Home");
-            }
-
             var query = _context.BacSi.Include(b => b.ChuyenKhoa).Include(b => b.TaiKhoan).AsQueryable();
 
             if (!string.IsNullOrEmpty(tuKhoa))
@@ -57,13 +36,9 @@ namespace datLichKhamBenh.Controllers
             return View(await query.ToListAsync());
         }
 
+        // GET: BacSis/Details/5
         public async Task<IActionResult> Details(int? id)
         {
-            if (!await IsAuthorizedAsync())
-            {
-                return RedirectToAction("Index", "Home");
-            }
-
             if (id == null || _context.BacSi == null) return NotFound();
 
             var bacSi = await _context.BacSi
@@ -76,28 +51,20 @@ namespace datLichKhamBenh.Controllers
             return View(bacSi);
         }
 
+        // GET: BacSis/Create
         public async Task<IActionResult> Create()
         {
-            if (!await IsAuthorizedAsync())
-            {
-                return RedirectToAction("Index", "Home");
-            }
-
-            ViewData["ChuyenKhoaId"] = new SelectList(_context.ChuyenKhoa, "Id", "TenChuyenKhoa");
-            ViewData["TaiKhoanId"] = new SelectList(_context.TaiKhoan.Where(t => t.VaiTro == "Doctor"), "Id", "TenDangNhap");
+            ViewData["ChuyenKhoaId"] = new SelectList(await _context.ChuyenKhoa.ToListAsync(), "Id", "TenChuyenKhoa");
+            ViewData["TaiKhoanId"] = new SelectList(await _context.TaiKhoan.Where(t => t.VaiTro == "Doctor").ToListAsync(), "Id", "TenDangNhap");
             return View();
         }
 
+        // POST: BacSis/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("Id,HoTen,SoDienThoai,Email,ChuyenKhoaId,TaiKhoanId")] BacSi bacSi)
         {
-            if (!await IsAuthorizedAsync())
-            {
-                return RedirectToAction("Index", "Home");
-            }
-
-            // Loại bỏ kiểm định các trường liên kết dựa theo thông báo lỗi thực tế
+            // Loại bỏ kiểm định các trường liên kết
             ModelState.Remove("ChuyenKhoa");
             ModelState.Remove("TaiKhoan");
             ModelState.Remove("LichHens");
@@ -110,40 +77,32 @@ namespace datLichKhamBenh.Controllers
                 return RedirectToAction(nameof(Index));
             }
 
-            ViewData["ChuyenKhoaId"] = new SelectList(_context.ChuyenKhoa, "Id", "TenChuyenKhoa", bacSi.ChuyenKhoaId);
-            ViewData["TaiKhoanId"] = new SelectList(_context.TaiKhoan.Where(t => t.VaiTro == "Doctor"), "Id", "TenDangNhap", bacSi.TaiKhoanId);
+            ViewData["ChuyenKhoaId"] = new SelectList(await _context.ChuyenKhoa.ToListAsync(), "Id", "TenChuyenKhoa", bacSi.ChuyenKhoaId);
+            ViewData["TaiKhoanId"] = new SelectList(await _context.TaiKhoan.Where(t => t.VaiTro == "Doctor").ToListAsync(), "Id", "TenDangNhap", bacSi.TaiKhoanId);
             return View(bacSi);
         }
 
+        // GET: BacSis/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
-            if (!await IsAuthorizedAsync())
-            {
-                return RedirectToAction("Index", "Home");
-            }
-
             if (id == null || _context.BacSi == null) return NotFound();
 
             var bacSi = await _context.BacSi.FindAsync(id);
             if (bacSi == null) return NotFound();
 
-            ViewData["ChuyenKhoaId"] = new SelectList(_context.ChuyenKhoa, "Id", "TenChuyenKhoa", bacSi.ChuyenKhoaId);
-            ViewData["TaiKhoanId"] = new SelectList(_context.TaiKhoan.Where(t => t.VaiTro == "Doctor"), "Id", "TenDangNhap", bacSi.TaiKhoanId);
+            ViewData["ChuyenKhoaId"] = new SelectList(await _context.ChuyenKhoa.ToListAsync(), "Id", "TenChuyenKhoa", bacSi.ChuyenKhoaId);
+            ViewData["TaiKhoanId"] = new SelectList(await _context.TaiKhoan.Where(t => t.VaiTro == "Doctor").ToListAsync(), "Id", "TenDangNhap", bacSi.TaiKhoanId);
             return View(bacSi);
         }
 
+        // POST: BacSis/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("Id,HoTen,SoDienThoai,Email,ChuyenKhoaId,TaiKhoanId")] BacSi bacSi)
         {
-            if (!await IsAuthorizedAsync())
-            {
-                return RedirectToAction("Index", "Home");
-            }
-
             if (id != bacSi.Id) return NotFound();
 
-            // Loại bỏ kiểm định các trường liên kết dựa theo thông báo lỗi thực tế
+            // Loại bỏ kiểm định các trường liên kết
             ModelState.Remove("ChuyenKhoa");
             ModelState.Remove("TaiKhoan");
             ModelState.Remove("LichHens");
@@ -164,18 +123,14 @@ namespace datLichKhamBenh.Controllers
                 return RedirectToAction(nameof(Index));
             }
 
-            ViewData["ChuyenKhoaId"] = new SelectList(_context.ChuyenKhoa, "Id", "TenChuyenKhoa", bacSi.ChuyenKhoaId);
-            ViewData["TaiKhoanId"] = new SelectList(_context.TaiKhoan.Where(t => t.VaiTro == "Doctor"), "Id", "TenDangNhap", bacSi.TaiKhoanId);
+            ViewData["ChuyenKhoaId"] = new SelectList(await _context.ChuyenKhoa.ToListAsync(), "Id", "TenChuyenKhoa", bacSi.ChuyenKhoaId);
+            ViewData["TaiKhoanId"] = new SelectList(await _context.TaiKhoan.Where(t => t.VaiTro == "Doctor").ToListAsync(), "Id", "TenDangNhap", bacSi.TaiKhoanId);
             return View(bacSi);
         }
 
+        // GET: BacSis/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
-            if (!await IsAuthorizedAsync())
-            {
-                return RedirectToAction("Index", "Home");
-            }
-
             if (id == null || _context.BacSi == null) return NotFound();
 
             var bacSi = await _context.BacSi
@@ -187,15 +142,11 @@ namespace datLichKhamBenh.Controllers
             return View(bacSi);
         }
 
+        // POST: BacSis/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            if (!await IsAuthorizedAsync())
-            {
-                return RedirectToAction("Index", "Home");
-            }
-
             var bacSi = await _context.BacSi.FindAsync(id);
             if (bacSi != null) _context.BacSi.Remove(bacSi);
 

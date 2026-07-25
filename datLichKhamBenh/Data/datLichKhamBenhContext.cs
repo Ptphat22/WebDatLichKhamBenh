@@ -28,18 +28,17 @@ namespace datLichKhamBenh.Data
         {
             base.OnModelCreating(modelBuilder);
 
-            // BỔ SUNG ĐOẠN NÀY ĐỂ SỬA LỖI MULTIPLE CASCADE PATHS
             modelBuilder.Entity<LichHen>()
                 .HasOne(lh => lh.BenhNhan)
                 .WithMany(bn => bn.LichHens)
                 .HasForeignKey(lh => lh.BenhNhanId)
-                .OnDelete(DeleteBehavior.Restrict); // Thay đổi từ Cascade sang Restrict
+                .OnDelete(DeleteBehavior.Restrict);
 
             modelBuilder.Entity<LichHen>()
                 .HasOne(lh => lh.BacSi)
                 .WithMany(bs => bs.LichHens)
                 .HasForeignKey(lh => lh.BacSiId)
-                .OnDelete(DeleteBehavior.Restrict); // Thay đổi từ Cascade sang Restrict
+                .OnDelete(DeleteBehavior.Restrict);
 
 
             modelBuilder.Entity<ChuyenKhoa>().HasData(
@@ -47,7 +46,7 @@ namespace datLichKhamBenh.Data
                 new ChuyenKhoa { Id = 2, TenChuyenKhoa = "Khoa Nhi", MoTa = "Chăm sóc sức khỏe trẻ em" }
             );
 
-            // 2. Chèn dữ liệu mẫu cho Tài Khoản (Mật khẩu để đơn giản tạm thời để text thô)
+        
             modelBuilder.Entity<TaiKhoan>().HasData(
                 new TaiKhoan { Id = 1, TenDangNhap = "admin", MatKhau = "123", VaiTro = "Admin" },
                 new TaiKhoan { Id = 2, TenDangNhap = "nhanvien", MatKhau = "123", VaiTro = "Receptionist" },

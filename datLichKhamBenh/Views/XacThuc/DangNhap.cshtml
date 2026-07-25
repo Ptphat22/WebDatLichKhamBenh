@@ -2,33 +2,37 @@
     ViewData["Title"] = "Đăng Nhập Hệ Thống";
 }
 
-<div class="row justify-content-center" style="margin-top: 50px;">
+<div class="row justify-content-center my-5">
     <div class="col-md-4">
-        <h2 class="text-center text-success mb-4">ĐĂNG NHẬP</h2>
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <h3 class="text-center text-success fw-bold mb-4">ĐĂNG NHẬP HỆ THỐNG</h3>
 
-        @if (ViewBag.Loi != null)
-        {
-            <div class="alert alert-danger" style="color: red; font-weight: bold; margin-bottom: 15px;">
-                @ViewBag.Loi
+                @if (ViewBag.Loi != null)
+                {
+                    <div class="alert alert-danger py-2 fw-bold mb-3" role="alert">
+                        @ViewBag.Loi
+                    </div>
+                }
+
+                <form asp-controller="XacThuc" asp-action="DangNhap" method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Tên đăng nhập</label>
+                        <input type="text" name="tenDangNhap" class="form-control" placeholder="Nhập tên đăng nhập..." required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Mật khẩu</label>
+                        <input type="password" name="matKhau" class="form-control" placeholder="Nhập mật khẩu..." required />
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100 btn-lg mt-2 fw-bold">ĐĂNG NHẬP NGAY</button>
+                </form>
+
+                <div class="text-center mt-3">
+                    <p class="mb-0">Chưa có tài khoản? <a asp-controller="XacThuc" asp-action="DangKy" class="text-primary fw-bold text-decoration-none">Đăng ký tại đây</a></p>
+                </div>
             </div>
-        }
-
-        <form asp-action="DangNhap" method="post">
-            <div class="form-group mb-3">
-                <label class="form-label" style="font-weight: bold;">Tên đăng nhập</label>
-                <input type="text" name="tenDangNhap" class="form-control" placeholder="Nhập tài khoản..." required />
-            </div>
-
-            <div class="form-group mb-3">
-                <label class="form-label" style="font-weight: bold;">Mật khẩu</label>
-                <input type="password" name="matKhau" class="form-control" placeholder="Nhập mật khẩu..." required />
-            </div>
-
-            <button type="submit" class="btn btn-success w-100 btn-lg" style="margin-top: 10px;">ĐĂNG NHẬP NGAY</button>
-        </form>
-
-        <div class="text-center style="margin-top: 15px;">
-            <p>Chưa có tài khoản? <a asp-action="DangKy" class="text-primary">Đăng ký tại đây</a></p>
         </div>
     </div>
 </div>

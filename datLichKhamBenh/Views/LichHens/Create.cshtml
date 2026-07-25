@@ -4,30 +4,30 @@
 
 <div class="row justify-content-center" style="margin-top: 30px;">
     <div class="col-md-6">
-        <h2 class="text-center text-success mb-4">ĐĂNG KÝ ĐẶT LỊCH KHÁM</h2>
+        <h2 class="text-center text-success mb-4 fw-bold">ĐĂNG KÝ ĐẶT LỊCH KHÁM</h2>
 
         <form asp-action="Create" method="post">
             <div class="form-group mb-3">
-                <label class="form-label" style="font-weight: bold;">Chọn Bệnh Nhân Đặt Lịch</label>
+                <label class="form-label fw-bold">Chọn Bệnh Nhân Đặt Lịch</label>
                 <select name="benhNhanId" class="form-control" asp-items="ViewBag.BenhNhanId" required>
                     <option value="">-- Chọn bệnh nhân --</option>
                 </select>
             </div>
 
             <div class="form-group mb-3">
-                <label class="form-label" style="font-weight: bold;">Chọn Lịch Khám Còn Trống</label>
+                <label class="form-label fw-bold">Chọn Lịch Khám Còn Trống</label>
                 <select name="lichLamViecId" class="form-control" asp-items="ViewBag.LichLamViecId" required>
                     <option value="">-- Chọn bác sĩ & khung giờ còn trống --</option>
                 </select>
             </div>
 
             <div class="form-group mb-3">
-                <label class="form-label" style="font-weight: bold;">Ghi chú triệu chứng (nếu có)</label>
+                <label class="form-label fw-bold">Ghi chú triệu chứng (nếu có)</label>
                 <textarea name="ghiChu" class="form-control" rows="3" placeholder="Nhập tình trạng sức khỏe ngắn gọn..."></textarea>
             </div>
 
             <div class="mt-4">
-                <button type="submit" class="btn btn-success w-100 font-weight-bold">XÁC NHẬN ĐĂNG KÝ KHÁM</button>
+                <button type="submit" class="btn btn-success w-100 fw-bold">XÁC NHẬN ĐĂNG KÝ KHÁM</button>
                 <a asp-action="Index" class="btn btn-secondary w-100 mt-2">Quay lại danh sách lịch hẹn</a>
             </div>
         </form>

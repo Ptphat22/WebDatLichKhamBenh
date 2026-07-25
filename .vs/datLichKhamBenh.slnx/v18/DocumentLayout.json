@@ -7,8 +7,64 @@
       "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\controllers\\lichlamviecscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\controllers\\bacsiscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\controllers\\bacsiscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\controllers\\taikhoanscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\controllers\\taikhoanscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\controllers\\datlichcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\controllers\\datlichcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\controllers\\xacthuccontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\controllers\\xacthuccontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\views\\xacthuc\\dangnhap.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\views\\xacthuc\\dangnhap.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\views\\xacthuc\\dangky.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\views\\xacthuc\\dangky.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\models\\taikhoan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\models\\taikhoan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\views\\lichhens\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\views\\lichhens\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\controllers\\lichhenscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\controllers\\lichhenscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\views\\lichhens\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\views\\lichhens\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\views\\datlich\\lichsu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\views\\datlich\\lichsu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\data\\datlichkhambenhcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\data\\datlichkhambenhcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\models\\lichlamviec.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -17,10 +73,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\views\\lichlamviecs\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\views\\lichlamviecs\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\controllers\\bacsiscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\controllers\\bacsiscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\views\\lichlamviecs\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
@@ -35,36 +87,16 @@
       "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\views\\lichhens\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\controllers\\lichhenscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\controllers\\lichhenscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\views\\lichhens\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\views\\lichhens\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\views\\lichhens\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\views\\lichhens\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\views\\lichhens\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\views\\lichhens\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\controllers\\chuyenkhoascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\controllers\\chuyenkhoascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Migrations\\20260721060216_AddGhiChu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:datLichKhamBenh\\Migrations\\20260721060216_AddGhiChu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\models\\lichhen.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\models\\lichhen.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\models\\bacsi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -79,28 +111,12 @@
       "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\models\\benhnhan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\controllers\\xacthuccontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\controllers\\xacthuccontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\views\\lichlamviecs\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\views\\lichlamviecs\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\controllers\\datlichcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\controllers\\datlichcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\views\\bacsis\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\views\\bacsis\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\data\\datlichkhambenhcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\data\\datlichkhambenhcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
@@ -119,28 +135,12 @@
       "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\views\\bacsis\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\models\\taikhoan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\models\\taikhoan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\views\\bacsis\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\views\\bacsis\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\views\\datlich\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\views\\datlich\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\views\\datlich\\lichsu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\views\\datlich\\lichsu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\views\\xacthuc\\dangky.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\views\\xacthuc\\dangky.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\views\\xacthuc\\dangnhap.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\views\\xacthuc\\dangnhap.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Migrations\\20260712180213_InitialCreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -151,12 +151,12 @@
       "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\migrations\\20260712181223_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\controllers\\benhnhanscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\controllers\\benhnhanscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|c:\\users\\tphat\\source\\repos\\datlichkhambenh\\datlichkhambenh\\migrations\\20260721060216_addghichu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{783506E9-B13B-BACF-6A31-EB5B535734C1}|datLichKhamBenh\\datLichKhamBenh.csproj|solutionrelative:datlichkhambenh\\migrations\\20260721060216_addghichu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -174,7 +174,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 20,
               "Title": "Details.cshtml",
               "DocumentMoniker": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Views\\LichHens\\Details.cshtml",
               "RelativeDocumentMoniker": "datLichKhamBenh\\Views\\LichHens\\Details.cshtml",
@@ -182,12 +182,11 @@
               "RelativeToolTip": "datLichKhamBenh\\Views\\LichHens\\Details.cshtml",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAfAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-07-21T06:22:36.398Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-21T06:22:36.398Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 38,
               "Title": "20260721060216_AddGhiChu.cs",
               "DocumentMoniker": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Migrations\\20260721060216_AddGhiChu.cs",
               "RelativeDocumentMoniker": "datLichKhamBenh\\Migrations\\20260721060216_AddGhiChu.cs",
@@ -195,12 +194,11 @@
               "RelativeToolTip": "datLichKhamBenh\\Migrations\\20260721060216_AddGhiChu.cs",
               "ViewState": "AgIAAAYAAAAAAAAAAAAAAA0AAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-21T06:02:16.682Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-21T06:02:16.682Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 21,
               "Title": "Delete.cshtml",
               "DocumentMoniker": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Views\\LichHens\\Delete.cshtml",
               "RelativeDocumentMoniker": "datLichKhamBenh\\Views\\LichHens\\Delete.cshtml",
@@ -208,38 +206,35 @@
               "RelativeToolTip": "datLichKhamBenh\\Views\\LichHens\\Delete.cshtml",
               "ViewState": "AgIAAAMAAAAAAAAAAAAcwBMAAAAwAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-07-21T05:46:19.907Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-21T05:46:19.907Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 12,
               "Title": "Create.cshtml",
               "DocumentMoniker": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Views\\LichHens\\Create.cshtml",
               "RelativeDocumentMoniker": "datLichKhamBenh\\Views\\LichHens\\Create.cshtml",
               "ToolTip": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Views\\LichHens\\Create.cshtml",
               "RelativeToolTip": "datLichKhamBenh\\Views\\LichHens\\Create.cshtml",
-              "ViewState": "AgIAAA0AAAAAAAAAAAAcwCIAAAAGAAAAAAAAAA==",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAmwCIAAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-07-21T05:46:07.089Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-21T05:46:07.089Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 10,
               "Title": "Index.cshtml",
               "DocumentMoniker": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Views\\LichHens\\Index.cshtml",
               "RelativeDocumentMoniker": "datLichKhamBenh\\Views\\LichHens\\Index.cshtml",
               "ToolTip": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Views\\LichHens\\Index.cshtml",
               "RelativeToolTip": "datLichKhamBenh\\Views\\LichHens\\Index.cshtml",
-              "ViewState": "AgIAAFgAAAAAAAAAAAAwwG8AAAAGAAAAAAAAAA==",
+              "ViewState": "AgIAAFoAAAAAAAAAAAAmwHAAAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-07-21T05:45:23.405Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-21T05:45:23.405Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 27,
               "Title": "Delete.cshtml",
               "DocumentMoniker": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Views\\LichLamViecs\\Delete.cshtml",
               "RelativeDocumentMoniker": "datLichKhamBenh\\Views\\LichLamViecs\\Delete.cshtml",
@@ -251,7 +246,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 18,
               "Title": "Edit.cshtml",
               "DocumentMoniker": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Views\\LichLamViecs\\Edit.cshtml",
               "RelativeDocumentMoniker": "datLichKhamBenh\\Views\\LichLamViecs\\Edit.cshtml",
@@ -259,12 +254,11 @@
               "RelativeToolTip": "datLichKhamBenh\\Views\\LichLamViecs\\Edit.cshtml",
               "ViewState": "AgIAABQAAAAAAAAAAAAcwCkAAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-07-14T15:42:49.081Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-14T15:42:49.081Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 17,
               "Title": "Create.cshtml",
               "DocumentMoniker": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Views\\LichLamViecs\\Create.cshtml",
               "RelativeDocumentMoniker": "datLichKhamBenh\\Views\\LichLamViecs\\Create.cshtml",
@@ -272,12 +266,11 @@
               "RelativeToolTip": "datLichKhamBenh\\Views\\LichLamViecs\\Create.cshtml",
               "ViewState": "AgIAAA4AAAAAAAAAAAAcwBwAAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-07-14T15:42:21.352Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-14T15:42:21.352Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 19,
               "Title": "Index.cshtml",
               "DocumentMoniker": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Views\\LichLamViecs\\Index.cshtml",
               "RelativeDocumentMoniker": "datLichKhamBenh\\Views\\LichLamViecs\\Index.cshtml",
@@ -285,12 +278,11 @@
               "RelativeToolTip": "datLichKhamBenh\\Views\\LichLamViecs\\Index.cshtml",
               "ViewState": "AgIAACcAAAAAAAAAAAAcwDwAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-07-14T15:40:30.695Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-14T15:40:30.695Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 27,
+              "DocumentIndex": 31,
               "Title": "Delete.cshtml",
               "DocumentMoniker": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Views\\BacSis\\Delete.cshtml",
               "RelativeDocumentMoniker": "datLichKhamBenh\\Views\\BacSis\\Delete.cshtml",
@@ -302,7 +294,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 28,
+              "DocumentIndex": 32,
               "Title": "Edit.cshtml",
               "DocumentMoniker": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Views\\BacSis\\Edit.cshtml",
               "RelativeDocumentMoniker": "datLichKhamBenh\\Views\\BacSis\\Edit.cshtml",
@@ -314,7 +306,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 30,
+              "DocumentIndex": 33,
               "Title": "Details.cshtml",
               "DocumentMoniker": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Views\\BacSis\\Details.cshtml",
               "RelativeDocumentMoniker": "datLichKhamBenh\\Views\\BacSis\\Details.cshtml",
@@ -326,7 +318,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 26,
+              "DocumentIndex": 30,
               "Title": "Create.cshtml",
               "DocumentMoniker": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Views\\BacSis\\Create.cshtml",
               "RelativeDocumentMoniker": "datLichKhamBenh\\Views\\BacSis\\Create.cshtml",
@@ -338,19 +330,19 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 32,
+              "DocumentIndex": 14,
               "Title": "LichSu.cshtml",
               "DocumentMoniker": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Views\\DatLich\\LichSu.cshtml",
               "RelativeDocumentMoniker": "datLichKhamBenh\\Views\\DatLich\\LichSu.cshtml",
               "ToolTip": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Views\\DatLich\\LichSu.cshtml",
               "RelativeToolTip": "datLichKhamBenh\\Views\\DatLich\\LichSu.cshtml",
-              "ViewState": "AgIAACUAAAAAAAAAAAAYwEUAAAAGAAAAAAAAAA==",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAIwEQAAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-07-13T07:11:52.314Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 29,
               "Title": "Index.cshtml",
               "DocumentMoniker": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Views\\Home\\Index.cshtml",
               "RelativeDocumentMoniker": "datLichKhamBenh\\Views\\Home\\Index.cshtml",
@@ -362,7 +354,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 31,
+              "DocumentIndex": 34,
               "Title": "Index.cshtml",
               "DocumentMoniker": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Views\\DatLich\\Index.cshtml",
               "RelativeDocumentMoniker": "datLichKhamBenh\\Views\\DatLich\\Index.cshtml",
@@ -374,55 +366,55 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 3,
               "Title": "DatLichController.cs",
               "DocumentMoniker": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Controllers\\DatLichController.cs",
               "RelativeDocumentMoniker": "datLichKhamBenh\\Controllers\\DatLichController.cs",
               "ToolTip": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Controllers\\DatLichController.cs",
               "RelativeToolTip": "datLichKhamBenh\\Controllers\\DatLichController.cs",
-              "ViewState": "AgIAAFEAAAAAAAAAAAAAAGcAAAAJAAAAAAAAAA==",
+              "ViewState": "AgIAAKsAAAAAAAAAAAAmwMEAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-07-13T01:16:30.734Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 33,
+              "DocumentIndex": 8,
               "Title": "DangKy.cshtml",
               "DocumentMoniker": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Views\\XacThuc\\DangKy.cshtml",
               "RelativeDocumentMoniker": "datLichKhamBenh\\Views\\XacThuc\\DangKy.cshtml",
               "ToolTip": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Views\\XacThuc\\DangKy.cshtml",
               "RelativeToolTip": "datLichKhamBenh\\Views\\XacThuc\\DangKy.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC4AAAAGAAAAAAAAAA==",
+              "ViewState": "AgIAABsAAAAAAAAAAAAYwDIAAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-07-13T00:47:16.704Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 34,
+              "DocumentIndex": 7,
               "Title": "DangNhap.cshtml",
               "DocumentMoniker": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Views\\XacThuc\\DangNhap.cshtml",
               "RelativeDocumentMoniker": "datLichKhamBenh\\Views\\XacThuc\\DangNhap.cshtml",
               "ToolTip": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Views\\XacThuc\\DangNhap.cshtml",
               "RelativeToolTip": "datLichKhamBenh\\Views\\XacThuc\\DangNhap.cshtml",
-              "ViewState": "AgIAAAoAAAAAAAAAAAAYwCEAAAAGAAAAAAAAAA==",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAYwCUAAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-07-13T00:43:00.963Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 5,
               "Title": "XacThucController.cs",
               "DocumentMoniker": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Controllers\\XacThucController.cs",
               "RelativeDocumentMoniker": "datLichKhamBenh\\Controllers\\XacThucController.cs",
               "ToolTip": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Controllers\\XacThucController.cs",
               "RelativeToolTip": "datLichKhamBenh\\Controllers\\XacThucController.cs",
-              "ViewState": "AgIAACkAAAAAAAAAAAAgwFUAAAAJAAAAAAAAAA==",
+              "ViewState": "AgIAAIIAAAAAAAAAAAAYwJkAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-07-13T00:32:05.136Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 28,
               "Title": "Index.cshtml",
               "DocumentMoniker": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Views\\BacSis\\Index.cshtml",
               "RelativeDocumentMoniker": "datLichKhamBenh\\Views\\BacSis\\Index.cshtml",
@@ -434,29 +426,27 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "TaiKhoansController.cs",
               "DocumentMoniker": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Controllers\\TaiKhoansController.cs",
               "RelativeDocumentMoniker": "datLichKhamBenh\\Controllers\\TaiKhoansController.cs",
               "ToolTip": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Controllers\\TaiKhoansController.cs",
               "RelativeToolTip": "datLichKhamBenh\\Controllers\\TaiKhoansController.cs",
-              "ViewState": "AgIAAHoAAAAAAAAAAAAqwAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAIoAAAAAAAAAAAAYwKEAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-12T18:19:41.643Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-12T18:19:41.643Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 4,
               "Title": "_Layout.cshtml",
               "DocumentMoniker": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Views\\Shared\\_Layout.cshtml",
               "RelativeDocumentMoniker": "datLichKhamBenh\\Views\\Shared\\_Layout.cshtml",
               "ToolTip": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Views\\Shared\\_Layout.cshtml",
               "RelativeToolTip": "datLichKhamBenh\\Views\\Shared\\_Layout.cshtml",
-              "ViewState": "AgIAAD8AAAAAAAAAAAAAAC8AAAAdAAAAAAAAAA==",
+              "ViewState": "AgIAAF8AAAAAAAAAAAAmwHUAAAAHAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-07-12T18:17:07.665Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-12T18:17:07.665Z"
             },
             {
               "$type": "Document",
@@ -472,13 +462,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
+              "DocumentIndex": 15,
               "Title": "datLichKhamBenhContext.cs",
               "DocumentMoniker": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Data\\datLichKhamBenhContext.cs",
               "RelativeDocumentMoniker": "datLichKhamBenh\\Data\\datLichKhamBenhContext.cs",
               "ToolTip": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Data\\datLichKhamBenhContext.cs",
               "RelativeToolTip": "datLichKhamBenh\\Data\\datLichKhamBenhContext.cs",
-              "ViewState": "AgIAABIAAAAAAAAAAAAYwCoAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAADYAAAAAAAAAAAAQwEAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-07-12T18:04:38.244Z"
             },
@@ -496,19 +486,19 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 6,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Program.cs",
               "RelativeDocumentMoniker": "datLichKhamBenh\\Program.cs",
               "ToolTip": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Program.cs",
               "RelativeToolTip": "datLichKhamBenh\\Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAABwAAAAAAAAAAAAYwDMAAAAKAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-07-12T17:59:49.542Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 37,
+              "DocumentIndex": 13,
               "Title": "appsettings.json",
               "DocumentMoniker": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\appsettings.json",
               "RelativeDocumentMoniker": "datLichKhamBenh\\appsettings.json",
@@ -526,27 +516,26 @@
               "RelativeDocumentMoniker": "datLichKhamBenh\\Controllers\\LichLamViecsController.cs",
               "ToolTip": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Controllers\\LichLamViecsController.cs",
               "RelativeToolTip": "datLichKhamBenh\\Controllers\\LichLamViecsController.cs",
-              "ViewState": "AgIAAHoAAAAAAAAAAAAcwI0AAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAL8AAAAAAAAAAAAYwNYAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-07-12T17:54:44.772Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 11,
               "Title": "LichHensController.cs",
               "DocumentMoniker": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Controllers\\LichHensController.cs",
               "RelativeDocumentMoniker": "datLichKhamBenh\\Controllers\\LichHensController.cs",
               "ToolTip": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Controllers\\LichHensController.cs",
               "RelativeToolTip": "datLichKhamBenh\\Controllers\\LichHensController.cs",
-              "ViewState": "AgIAAKgAAAAAAAAAAAAYwLwAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAKoAAAAAAAAAAAAUwMAAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-12T17:54:11.631Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-12T17:54:11.631Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 22,
               "Title": "ChuyenKhoasController.cs",
               "DocumentMoniker": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Controllers\\ChuyenKhoasController.cs",
               "RelativeDocumentMoniker": "datLichKhamBenh\\Controllers\\ChuyenKhoasController.cs",
@@ -554,12 +543,11 @@
               "RelativeToolTip": "datLichKhamBenh\\Controllers\\ChuyenKhoasController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-12T17:53:38.388Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-12T17:53:38.388Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 38,
+              "DocumentIndex": 37,
               "Title": "BenhNhansController.cs",
               "DocumentMoniker": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Controllers\\BenhNhansController.cs",
               "RelativeDocumentMoniker": "datLichKhamBenh\\Controllers\\BenhNhansController.cs",
@@ -571,20 +559,19 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 1,
               "Title": "BacSisController.cs",
               "DocumentMoniker": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Controllers\\BacSisController.cs",
               "RelativeDocumentMoniker": "datLichKhamBenh\\Controllers\\BacSisController.cs",
               "ToolTip": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Controllers\\BacSisController.cs",
               "RelativeToolTip": "datLichKhamBenh\\Controllers\\BacSisController.cs",
-              "ViewState": "AgIAALgAAAAAAAAAAAAcwM0AAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAIUAAAAAAAAAAAAYwJwAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-12T17:52:22.652Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-12T17:52:22.652Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 23,
               "Title": "LichHen.cs",
               "DocumentMoniker": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Models\\LichHen.cs",
               "RelativeDocumentMoniker": "datLichKhamBenh\\Models\\LichHen.cs",
@@ -592,12 +579,11 @@
               "RelativeToolTip": "datLichKhamBenh\\Models\\LichHen.cs",
               "ViewState": "AgIAAAQAAAAAAAAAAAAzwA0AAAArAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-12T17:44:00.053Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-12T17:44:00.053Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 16,
               "Title": "LichLamViec.cs",
               "DocumentMoniker": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Models\\LichLamViec.cs",
               "RelativeDocumentMoniker": "datLichKhamBenh\\Models\\LichLamViec.cs",
@@ -605,12 +591,11 @@
               "RelativeToolTip": "datLichKhamBenh\\Models\\LichLamViec.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-12T17:43:16.998Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-12T17:43:16.998Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 24,
               "Title": "BacSi.cs",
               "DocumentMoniker": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Models\\BacSi.cs",
               "RelativeDocumentMoniker": "datLichKhamBenh\\Models\\BacSi.cs",
@@ -618,12 +603,11 @@
               "RelativeToolTip": "datLichKhamBenh\\Models\\BacSi.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAA6AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-12T17:42:53.142Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-12T17:42:53.142Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 26,
               "Title": "BenhNhan.cs",
               "DocumentMoniker": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Models\\BenhNhan.cs",
               "RelativeDocumentMoniker": "datLichKhamBenh\\Models\\BenhNhan.cs",
@@ -635,19 +619,19 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 29,
+              "DocumentIndex": 9,
               "Title": "TaiKhoan.cs",
               "DocumentMoniker": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Models\\TaiKhoan.cs",
               "RelativeDocumentMoniker": "datLichKhamBenh\\Models\\TaiKhoan.cs",
               "ToolTip": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Models\\TaiKhoan.cs",
               "RelativeToolTip": "datLichKhamBenh\\Models\\TaiKhoan.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAqAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-07-12T17:42:06.47Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 25,
               "Title": "ChuyenKhoa.cs",
               "DocumentMoniker": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\Models\\ChuyenKhoa.cs",
               "RelativeDocumentMoniker": "datLichKhamBenh\\Models\\ChuyenKhoa.cs",

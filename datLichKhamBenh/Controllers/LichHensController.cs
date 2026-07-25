@@ -71,7 +71,7 @@ namespace datLichKhamBenh.Controllers
                 return View();
             }
 
-            // Tạo mới lịch hẹn và lưu GhiChu
+            // Tạo mới lịch hẹn và gán đúng thuộc tính LyDoKham
             var lichHen = new LichHen
             {
                 BacSiId = lichLamViec.BacSiId,
@@ -79,7 +79,8 @@ namespace datLichKhamBenh.Controllers
                 NgayHen = lichLamViec.NgayLamViec,
                 GioHen = lichLamViec.KhungGio,
                 TrangThai = "Chờ duyệt",
-                GhiChu = ghiChu
+                // ĐÃ SỬA: Gán vào LyDoKham và kiểm tra nếu rỗng thì truyền chuỗi mặc định để không bị NULL
+                LyDoKham = string.IsNullOrWhiteSpace(ghiChu) ? "Đăng ký khám" : ghiChu
             };
 
             // Đánh dấu lịch làm việc đã được đặt
@@ -118,7 +119,7 @@ namespace datLichKhamBenh.Controllers
             {
                 var lichLamViec = await _context.LichLamViec.FirstOrDefaultAsync(l =>
                     l.BacSiId == lichHen.BacSiId &&
-                    l.NgayLamViec == lichHen.NgayHen && // Đã sửa: l.NgayLamViec
+                    l.NgayLamViec.Date == lichHen.NgayHen.Date &&
                     l.KhungGio == lichHen.GioHen);
 
                 if (lichLamViec != null)
@@ -152,7 +153,7 @@ namespace datLichKhamBenh.Controllers
             {
                 var lichLamViec = await _context.LichLamViec.FirstOrDefaultAsync(l =>
                     l.BacSiId == lichHen.BacSiId &&
-                    l.NgayLamViec == lichHen.NgayHen && // Đã sửa: l.NgayLamViec
+                    l.NgayLamViec.Date == lichHen.NgayHen.Date &&
                     l.KhungGio == lichHen.GioHen);
 
                 if (lichLamViec != null)
@@ -172,18 +173,21 @@ namespace datLichKhamBenh.Controllers
         // Hàm phụ trợ nạp danh sách lịch trống & bệnh nhân cho View Create
         private async Task LoadDataForCreateView()
         {
-            var lichTrong = await _context.LichLamViec
+            var lichTrongRaw = await _context.LichLamViec
                 .Include(l => l.BacSi)
-                .Where(l => l.IsTrong == true && l.NgayLamViec >= DateTime.Today)
+                .Where(l => l.IsTrong == true && l.NgayLamViec.Date >= DateTime.Today)
+                .ToListAsync();
+
+            var lichTrong = lichTrongRaw
                 .Select(l => new
                 {
                     Id = l.Id,
-                    MoTa = $"{l.BacSi.HoTen} - Ngày: {l.NgayLamViec.ToString("dd/MM/yyyy")} - Giờ: {l.KhungGio.ToString(@"hh\:mm")}"
+                    MoTa = $"BS. {(l.BacSi != null ? l.BacSi.HoTen : "Chưa rõ")} - Ngày: {l.NgayLamViec:dd/MM/yyyy} - Giờ: {l.KhungGio:hh\\:mm}"
                 })
-                .ToListAsync();
+                .ToList();
 
             ViewData["LichLamViecId"] = new SelectList(lichTrong, "Id", "MoTa");
-            ViewData["BenhNhanId"] = new SelectList(_context.BenhNhan, "Id", "HoTen");
+            ViewData["BenhNhanId"] = new SelectList(await _context.BenhNhan.ToListAsync(), "Id", "HoTen");
         }
     }
 }

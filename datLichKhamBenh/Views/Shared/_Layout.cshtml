@@ -12,45 +12,92 @@
     <header>
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">datLichKhamBenh</a>
+                <a class="navbar-brand fw-bold text-primary" asp-controller="Home" asp-action="Index">datLichKhamBenh</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <!-- Dynamic Menu theo Role tiếng Anh -->
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Trang Chủ</a>
+                            <a class="nav-link text-dark" asp-controller="Home" asp-action="Index">Trang Chủ</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="ChuyenKhoas" asp-action="Index">Chuyên Khoa</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="BacSis" asp-action="Index">Bác Sĩ</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="BenhNhans" asp-action="Index">Bệnh Nhân</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="LichLamViecs" asp-action="Index">Lịch Làm Việc</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="LichHens" asp-action="Index">Lịch Hẹn Khám</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="TaiKhoans" asp-action="Index">Tài Khoản</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-controller="DatLich" asp-action="Index">Đặt Lịch Khám</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-controller="DatLich" asp-action="LichSu">Lịch Sử Đặt Lịch</a>
-                        </li>
+
+                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                        {
+                            @* 1. Quyền Admin *@
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-danger fw-bold" asp-controller="TaiKhoans" asp-action="Index">Tài Khoản</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-controller="ChuyenKhoas" asp-action="Index">Chuyên Khoa</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-controller="BacSis" asp-action="Index">Bác Sĩ</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-controller="BenhNhans" asp-action="Index">Bệnh Nhân</a>
+                                </li>
+                            }
+
+                            @* 2. Quyền Admin & Receptionist *@
+                            @if (User.IsInRole("Admin") || User.IsInRole("Receptionist"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-controller="LichHens" asp-action="Index">Lịch Hẹn Khám</a>
+                                </li>
+                            }
+
+                            @* 3. Quyền Admin & Doctor *@
+                            @if (User.IsInRole("Admin") || User.IsInRole("Doctor"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-controller="LichLamViecs" asp-action="Index">Lịch Làm Việc</a>
+                                </li>
+                            }
+
+                            @* 4. Quyền Patient *@
+                            @if (User.IsInRole("Patient"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-controller="DatLich" asp-action="Index">Đặt Lịch Khám</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-controller="DatLich" asp-action="LichSu">Lịch Sử Đặt Lịch</a>
+                                </li>
+                            }
+                        }
+                    </ul>
+
+                    <!-- Khu vực Đăng nhập / Đăng xuất -->
+                    <ul class="navbar-nav">
+                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                        {
+                            <li class="nav-item d-flex align-items-center me-3">
+                                <span class="text-primary fw-bold">Xin chào, @User.Identity.Name</span>
+                            </li>
+                            <li class="nav-item">
+                                <a class="btn btn-outline-danger btn-sm" asp-controller="XacThuc" asp-action="DangXuat">Đăng xuất</a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item me-2">
+                                <a class="btn btn-outline-primary btn-sm" asp-controller="XacThuc" asp-action="DangKy">Đăng ký</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="btn btn-success btn-sm" asp-controller="XacThuc" asp-action="DangNhap">Đăng nhập</a>
+                            </li>
+                        }
                     </ul>
                 </div>
             </div>
         </nav>
     </header>
+
     <div class="container">
         <main role="main" class="pb-3">
             @RenderBody()
@@ -59,9 +106,10 @@
 
     <footer class="border-top footer text-muted">
         <div class="container">
-            &copy; 2026 - datLichKhamBenh - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            &copy; 2026 - datLichKhamBenh - <a asp-controller="Home" asp-action="Privacy">Privacy</a>
         </div>
     </footer>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
