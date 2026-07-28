@@ -1,66 +1,143 @@
 ﻿@model datLichKhamBenh.Models.LichLamViec
 
-@{ 
-    ViewData["Title"] = "Thiết lập lịch làm việc";
+@{
+    ViewData["Title"] = "Thiết Lập Lịch Làm Việc";
 }
 
-<div class="container mt-4">
-    <div class="card shadow-sm">
-        <div class="card-header bg-primary text-white">
-            <h4 class="mb-0">Thiết Lập Lịch Làm Việc Bác Sĩ</h4>
+<style>
+    /* Style nút chọn khung giờ kiểu Canva UI */
+    .time-checkbox {
+        display: none;
+    }
+
+    .time-label {
+        display: inline-block;
+        padding: 10px 16px;
+        background-color: #f8f9fa;
+        border: 2px solid #e9ecef;
+        border-radius: 12px;
+        cursor: pointer;
+        font-weight: 600;
+        color: #495057;
+        transition: all 0.2s ease-in-out;
+        user-select: none;
+        width: 100%;
+        text-align: center;
+    }
+
+    .time-checkbox:checked + .time-label {
+        background-color: #e7f1ff;
+        border-color: #0d6efd;
+        color: #0d6efd;
+        box-shadow: 0 4px 10px rgba(13, 110, 253, 0.15);
+    }
+
+    .time-label:hover {
+        border-color: #0d6efd;
+    }
+</style>
+
+<div class="container py-4" style="max-width: 750px;">
+    <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+        <!-- Header -->
+        <div class="card-header text-white p-4 text-center" style="background: linear-gradient(135deg, #0d6efd, #0dcaf0);">
+            <h3 class="mb-1 fw-bold">Thiết Lập Lịch Làm Việc Bác Sĩ</h3>
+            <p class="mb-0 opacity-75 small">Chọn bác sĩ, ngày và tích chọn các khung giờ khám cụ thể</p>
         </div>
-        <div class="card-body">
+
+        <div class="card-body p-4 bg-white">
             <form asp-action="Create" method="post">
-                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3 mb-3"></div>
 
-                <!-- 1. Chọn Bác Sĩ -->
-                <div class="mb-3">
-                    <label class="form-label fw-bold">Bác Sĩ</label>
-                    <select asp-for="BacSiId" class="form-select" asp-items="ViewBag.BacSiId">
-                        <option value="">-- Chọn Bác Sĩ --</option>
-                    </select>
+                <div class="row g-3 mb-4">
+                    <!-- Bác sĩ -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold text-secondary">Bác Sĩ Cung Cấp Lịch</label>
+                        <select asp-for="BacSiId" class="form-select form-select-lg border-2 rounded-3" asp-items="ViewBag.BacSiId"></select>
+                    </div>
+
+                    <!-- Ngày -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold text-secondary">Ngày Làm Việc</label>
+                        <input asp-for="NgayLamViec" type="date" class="form-control form-control-lg border-2 rounded-3" value="@DateTime.Now.ToString("yyyy-MM-dd")" required />
+                    </div>
                 </div>
 
-                <!-- 2. Chọn Ngày Làm Việc -->
-                <div class="mb-3">
-                    <label class="form-label fw-bold">Ngày Làm Việc</label>
-                    <input asp-for="NgayLamViec" type="date" class="form-control" />
-                    <span asp-validation-for="NgayLamViec" class="text-danger"></span>
-                </div>
+                <!-- Chọn Khung Giờ Khám -->
+                <div class="mb-4 p-3 bg-light rounded-4 border">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <label class="form-label fw-bold text-dark mb-0">Chọn Khung Giờ Khám</label>
+                        <div>
+                            <button type="button" class="btn btn-sm btn-outline-primary rounded-pill me-1" onclick="selectShift('morning')">Ca sáng (07:30 - 11:30)</button>
+                            <button type="button" class="btn btn-sm btn-outline-info rounded-pill me-1" onclick="selectShift('afternoon')">Ca chiều (13:30 - 17:30)</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" onclick="deselectAll()">Bỏ chọn</button>
+                        </div>
+                    </div>
 
-                <!-- 3. Chọn Các Khung Giờ Cố Định -->
-                <div class="mb-4">
-                    <label class="form-label fw-bold">Chọn Khung Giờ Làm Việc</label>
-
-                    <h6 class="text-primary mt-2">Ca Sáng</h6>
+                    <!-- Ca Sáng -->
+                    <p class="small text-muted fw-bold mb-2">☀️ CA SÁNG</p>
                     <div class="row g-2 mb-3">
-                        @foreach (var slot in new[] { "07:30 - 08:30", "08:30 - 09:30", "09:30 - 10:30", "10:30 - 11:30" })
-                        {
-                            <div class="col-md-3 col-6">
-                                <input type="checkbox" class="btn-check" id="btn-@slot.Replace(" ", "").Replace(":", "")" name="selectedKhungGio" value="@slot">
-                                <label class="btn btn-outline-primary w-100" for="btn-@slot.Replace(" ", "").Replace(":", "")">@slot</label>
-                            </div>
-                        }
+                        <div class="col-6 col-md-3">
+                            <input type="checkbox" name="selectedKhungGio" value="07:30 - 08:30" id="t1" class="time-checkbox slot-morning">
+                            <label for="t1" class="time-label">07:30 - 08:30</label>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <input type="checkbox" name="selectedKhungGio" value="08:30 - 09:30" id="t2" class="time-checkbox slot-morning">
+                            <label for="t2" class="time-label">08:30 - 09:30</label>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <input type="checkbox" name="selectedKhungGio" value="09:30 - 10:30" id="t3" class="time-checkbox slot-morning">
+                            <label for="t3" class="time-label">09:30 - 10:30</label>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <input type="checkbox" name="selectedKhungGio" value="10:30 - 11:30" id="t4" class="time-checkbox slot-morning">
+                            <label for="t4" class="time-label">10:30 - 11:30</label>
+                        </div>
                     </div>
 
-                    <h6 class="text-primary">Ca Chiều</h6>
+                    <!-- Ca Chiều -->
+                    <p class="small text-muted fw-bold mb-2">🌤️ CA CHIỀU</p>
                     <div class="row g-2">
-                        @foreach (var slot in new[] { "13:30 - 14:30", "14:30 - 15:30", "15:30 - 16:30", "16:30 - 17:30" })
-                        {
-                            <div class="col-md-3 col-6">
-                                <input type="checkbox" class="btn-check" id="btn-@slot.Replace(" ", "").Replace(":", "")" name="selectedKhungGio" value="@slot">
-                                <label class="btn btn-outline-primary w-100" for="btn-@slot.Replace(" ", "").Replace(":", "")">@slot</label>
-                            </div>
-                        }
+                        <div class="col-6 col-md-3">
+                            <input type="checkbox" name="selectedKhungGio" value="13:30 - 14:30" id="t5" class="time-checkbox slot-afternoon">
+                            <label for="t5" class="time-label">13:30 - 14:30</label>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <input type="checkbox" name="selectedKhungGio" value="14:30 - 15:30" id="t6" class="time-checkbox slot-afternoon">
+                            <label for="t6" class="time-label">14:30 - 15:30</label>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <input type="checkbox" name="selectedKhungGio" value="15:30 - 16:30" id="t7" class="time-checkbox slot-afternoon">
+                            <label for="t7" class="time-label">15:30 - 16:30</label>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <input type="checkbox" name="selectedKhungGio" value="16:30 - 17:30" id="t8" class="time-checkbox slot-afternoon">
+                            <label for="t8" class="time-label">16:30 - 17:30</label>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Nút thao tác -->
-                <div class="d-flex gap-2">
-                    <button type="submit" class="btn btn-success">Lưu lịch làm việc</button>
-                    <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+                <!-- Action Buttons -->
+                <div class="d-flex justify-content-end gap-2 mt-4">
+                    <a asp-action="Index" class="btn btn-light btn-lg px-4 rounded-3 text-secondary">Hủy bỏ</a>
+                    <button type="submit" class="btn btn-primary btn-lg px-4 rounded-3 fw-bold" style="background-color: #0d6efd;">Lưu Lịch Làm Việc</button>
                 </div>
             </form>
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <script>
+        function selectShift(shift) {
+            if (shift === 'morning') {
+                document.querySelectorAll('.slot-morning').forEach(cb => cb.checked = true);
+            } else if (shift === 'afternoon') {
+                document.querySelectorAll('.slot-afternoon').forEach(cb => cb.checked = true);
+            }
+        }
+        function deselectAll() {
+            document.querySelectorAll('.time-checkbox').forEach(cb => cb.checked = false);
+        }
+    </script>
+}

@@ -1,4 +1,4 @@
-﻿using datLichKhamBenh.Data;
+using datLichKhamBenh.Data;
 using datLichKhamBenh.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -49,7 +49,7 @@ namespace datLichKhamBenh.Controllers
         public async Task<JsonResult> LayBacSiTheoChuyenKhoa(int chuyenKhoaId)
         {
             var danhSachBacSi = await _context.BacSi
-                .Where(b => b.ChuyenKhoaId == chuyenKhoaId)
+                .Where(b => b.ChuyenKhoaId == chuyenKhoaId && b.TaiKhoan != null)
                 .Select(b => new { id = b.Id, hoTen = b.HoTen })
                 .ToListAsync();
 
@@ -69,7 +69,8 @@ namespace datLichKhamBenh.Controllers
                     .ToListAsync();
 
                 var danhSachKhungGio = danhSachRaw
-                    .Select(l => new {
+                    .Select(l => new
+                    {
                         id = l.Id,
                         khungGio = l.KhungGio.ToString(@"hh\:mm")
                     })
@@ -86,64 +87,94 @@ namespace datLichKhamBenh.Controllers
         // 4. XỬ LÝ KHI BỆNH NHÂN NHẤN NÚT XÁC NHẬN ĐẶT LỊCH
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Index(int bacSiId, DateTime ngayKham, string gioKham, string lyDoKham)
+        public async Task<IActionResult> Index(int? bacSiId, int? chuyenKhoaId, DateTime ngayKham, string gioKham, string lyDoKham)
         {
+            // Lấy thông tin bệnh nhân từ session
             string tenDangNhap = User.Identity?.Name ?? "";
-
             var taiKhoan = await _context.TaiKhoan.FirstOrDefaultAsync(t => t.TenDangNhap == tenDangNhap);
+
             if (taiKhoan == null)
             {
+                TempData["Loi"] = "Vui lòng đăng nhập lại!";
                 return RedirectToAction("DangNhap", "XacThuc");
             }
 
             var benhNhan = await _context.BenhNhan.FirstOrDefaultAsync(b => b.TaiKhoanId == taiKhoan.Id);
-
             if (benhNhan == null)
             {
-                ViewBag.Loi = "Không tìm thấy thông tin bệnh nhân hợp lệ!";
-                ViewBag.ChuyenKhoaList = new SelectList(await _context.ChuyenKhoa.ToListAsync(), "Id", "TenChuyenKhoa");
-                return View();
+                TempData["Loi"] = "Không tìm thấy thông tin bệnh nhân!";
+                return RedirectToAction("Index");
             }
 
+            // Validate bacSiId
+            if (!bacSiId.HasValue || bacSiId.Value <= 0)
+            {
+                TempData["Loi"] = "Vui lòng chọn bác sĩ!";
+                return RedirectToAction("Index");
+            }
+
+            // Validate ngày khám
+            if (ngayKham.Date < DateTime.Now.Date)
+            {
+                TempData["Loi"] = "Ngày khám phải từ hôm nay trở đi!";
+                return RedirectToAction("Index");
+            }
+
+            // Parse giờ khám
             if (!TimeSpan.TryParse(gioKham, out TimeSpan gioHenTimeSpan))
             {
-                ViewBag.Loi = "Khung giờ khám không hợp lệ!";
-                ViewBag.ChuyenKhoaList = new SelectList(await _context.ChuyenKhoa.ToListAsync(), "Id", "TenChuyenKhoa");
-                return View();
+                TempData["Loi"] = "Giờ khám không hợp lệ!";
+                return RedirectToAction("Index");
             }
 
+            // Kiểm tra lịch làm việc của bác sĩ
             var lichLamViec = await _context.LichLamViec.FirstOrDefaultAsync(l =>
-                l.BacSiId == bacSiId &&
+                l.BacSiId == bacSiId.Value &&
                 l.NgayLamViec.Date == ngayKham.Date &&
                 l.KhungGio == gioHenTimeSpan &&
                 l.IsTrong == true);
 
             if (lichLamViec == null)
             {
-                ViewBag.Loi = "Khung giờ này vừa có người đặt hoặc không còn trống, vui lòng chọn khung giờ khác!";
-                ViewBag.ChuyenKhoaList = new SelectList(await _context.ChuyenKhoa.ToListAsync(), "Id", "TenChuyenKhoa");
-                return View();
+                TempData["Loi"] = "Khung giờ này không còn trống hoặc bác sĩ không làm việc trong ngày này!";
+                return RedirectToAction("Index");
             }
 
-            var lichHen = new LichHen
+            // Validate lý do khám
+            if (string.IsNullOrWhiteSpace(lyDoKham))
             {
-                BenhNhanId = benhNhan.Id,
-                BacSiId = bacSiId,
-                NgayHen = ngayKham,
-                GioHen = gioHenTimeSpan,
-                TrangThai = "Chờ xác nhận",
-                LyDoKham = string.IsNullOrEmpty(lyDoKham) ? "Khám bệnh định kỳ" : lyDoKham
-            };
+                TempData["Loi"] = "Vui lòng nhập lý do khám!";
+                return RedirectToAction("Index");
+            }
 
-            lichLamViec.IsTrong = false;
+            try
+            {
+                // Tạo lịch hẹn mới
+                var lichHen = new LichHen
+                {
+                    BenhNhanId = benhNhan.Id,
+                    BacSiId = bacSiId.Value,
+                    NgayHen = ngayKham,
+                    GioHen = gioHenTimeSpan,
+                    TrangThai = "Chờ xác nhận",
+                    LyDoKham = lyDoKham
+                };
 
-            _context.LichHen.Add(lichHen);
-            _context.LichLamViec.Update(lichLamViec);
-            await _context.SaveChangesAsync();
+                // Cập nhật lịch làm việc - đánh dấu slot này không còn trống
+                lichLamViec.IsTrong = false;
 
-            ViewBag.ThongBao = "Đặt lịch khám thành công! Vui lòng chờ bệnh viện xác nhận.";
-            ViewBag.ChuyenKhoaList = new SelectList(await _context.ChuyenKhoa.ToListAsync(), "Id", "TenChuyenKhoa");
-            return View();
+                _context.LichHen.Add(lichHen);
+                _context.LichLamViec.Update(lichLamViec);
+                await _context.SaveChangesAsync();
+
+                TempData["ThongBao"] = "Đặt lịch khám thành công! Vui lòng chờ bệnh viện xác nhận.";
+                return RedirectToAction("LichSu");
+            }
+            catch (Exception ex)
+            {
+                TempData["Loi"] = $"Có lỗi xảy ra: {ex.Message}";
+                return RedirectToAction("Index");
+            }
         }
 
         // 5. TRANG LỊCH SỬ ĐẶT LỊCH CỦA BỆNH NHÂN
@@ -166,6 +197,7 @@ namespace datLichKhamBenh.Controllers
 
             var danhSachLichHen = await _context.LichHen
                 .Include(l => l.BacSi)
+                .Include(l => l.BacSi.ChuyenKhoa)
                 .Where(l => l.BenhNhanId == benhNhan.Id)
                 .OrderByDescending(l => l.NgayHen)
                 .ToListAsync();
@@ -181,7 +213,8 @@ namespace datLichKhamBenh.Controllers
             var lichHen = await _context.LichHen.FindAsync(id);
             if (lichHen == null)
             {
-                return NotFound("Không tìm thấy lịch hẹn!");
+                TempData["Loi"] = "Không tìm thấy lịch hẹn!";
+                return RedirectToAction("LichSu");
             }
 
             if (lichHen.TrangThai != "Chờ xác nhận")
@@ -190,23 +223,31 @@ namespace datLichKhamBenh.Controllers
                 return RedirectToAction("LichSu");
             }
 
-            lichHen.TrangThai = "Đã hủy";
-
-            var lichLamViec = await _context.LichLamViec.FirstOrDefaultAsync(l =>
-                l.BacSiId == lichHen.BacSiId &&
-                l.NgayLamViec.Date == lichHen.NgayHen.Date &&
-                l.KhungGio == lichHen.GioHen);
-
-            if (lichLamViec != null)
+            try
             {
-                lichLamViec.IsTrong = true;
-                _context.LichLamViec.Update(lichLamViec);
+                lichHen.TrangThai = "Đã hủy";
+
+                var lichLamViec = await _context.LichLamViec.FirstOrDefaultAsync(l =>
+                    l.BacSiId == lichHen.BacSiId &&
+                    l.NgayLamViec.Date == lichHen.NgayHen.Date &&
+                    l.KhungGio == lichHen.GioHen);
+
+                if (lichLamViec != null)
+                {
+                    lichLamViec.IsTrong = true;
+                    _context.LichLamViec.Update(lichLamViec);
+                }
+
+                _context.LichHen.Update(lichHen);
+                await _context.SaveChangesAsync();
+
+                TempData["ThongBao"] = "Hủy lịch hẹn thành công!";
+            }
+            catch (Exception ex)
+            {
+                TempData["Loi"] = $"Có lỗi xảy ra: {ex.Message}";
             }
 
-            _context.LichHen.Update(lichHen);
-            await _context.SaveChangesAsync();
-
-            TempData["ThongBao"] = "Hủy lịch hẹn thành công!";
             return RedirectToAction("LichSu");
         }
     }

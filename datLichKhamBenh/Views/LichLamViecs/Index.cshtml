@@ -1,61 +1,85 @@
-﻿@model IEnumerable<datLichKhamBenh.Models.LichLamViec>
+﻿@model IEnumerable<datLichKhamBenh.Controllers.LichLamViecGomRowViewModel>
 
 @{
-    ViewData["Title"] = "Quản lý Lịch làm việc Bác sĩ";
+    ViewData["Title"] = "Quản Lý Lịch Làm Việc Bác Sĩ";
 }
 
-<h2 class="my-3">Quản Lý Lịch Làm Việc Bác Sĩ</h2>
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-dark mb-1">Quản Lý Lịch Làm Việc Bác Sĩ</h2>
+            <p class="text-muted mb-0">Mỗi bác sĩ trong một ngày hiển thị gộp thành 1 dòng</p>
+        </div>
+        <a asp-action="Create" class="btn btn-primary btn-lg shadow-sm fw-bold px-4 rounded-3" style="background: #0d6efd; border: none;">
+            + Thiết lập lịch làm việc mới
+        </a>
+    </div>
 
-@if (TempData["Message"] != null)
-{
-    <div class="alert alert-success">@TempData["Message"]</div>
-}
-@if (TempData["Error"] != null)
-{
-    <div class="alert alert-danger">@TempData["Error"]</div>
-}
-
-<p>
-    <a asp-action="Create" class="btn btn-primary">+ Thiết lập lịch làm việc mới</a>
-</p>
-
-<table class="table table-bordered table-hover">
-    <thead class="table-dark">
-        <tr>
-            <th>Bác sĩ</th>
-            <th>Ngày làm việc</th>
-            <th>Khung giờ</th>
-            <th>Trạng thái slot</th>
-            <th>Thao tác</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model)
-        {
-            <tr>
-                <td>@item.BacSi?.HoTen</td>
-                <td>@item.NgayLamViec.ToString("dd/MM/yyyy")</td>
-                <td>@item.KhungGio.ToString(@"hh\:mm")</td>
-                <td>
-                    @if (item.IsTrong)
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-dark text-white">
+                    <tr>
+                        <th class="py-3 ps-4 fs-6">Bác sĩ</th>
+                        <th class="py-3 fs-6">Ngày làm việc</th>
+                        <th class="py-3 fs-6">Các khung giờ ca làm</th>
+                        <th class="py-3 fs-6">Trạng thái slot</th>
+                        <th class="py-3 text-end pe-4 fs-6">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
                     {
-                        <span class="badge bg-success">Còn trống</span>
+                        <tr>
+                            <td colspan="5" class="text-center py-5 text-muted">
+                                Chưa có lịch làm việc nào được thiết lập.
+                            </td>
+                        </tr>
                     }
                     else
                     {
-                        <span class="badge bg-secondary">Đã được đặt</span>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="ps-4 fw-bold text-dark fs-6">
+                                    @item.TenBacSi
+                                </td>
+                                <td>
+                                    <span class="badge bg-light text-dark border px-3 py-2 rounded-2 fs-6 fw-normal">
+                                        📅 @item.NgayLamViec.ToString("dd/MM/yyyy")
+                                    </span>
+                                </td>
+                                <td>
+                                    <!-- Hiển thị tất cả các ca trong ngày trên cùng 1 row -->
+                                    <div class="d-flex flex-wrap gap-2">
+                                        @foreach (var khungGio in item.DanhSachKhungGio)
+                                        {
+                                            <span class="fw-bold text-primary fs-6 bg-primary-subtle px-3 py-1 rounded-pill border border-primary-subtle">
+                                                ⏰ @khungGio
+                                            </span>
+                                        }
+                                    </div>
+                                </td>
+                                <td>
+                                    @if (item.IsTrong)
+                                    {
+                                        <span class="badge bg-success px-3 py-2 rounded-pill fw-medium">Còn trống</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary px-3 py-2 rounded-pill fw-medium">Đã kín</span>
+                                    }
+                                </td>
+                                <td class="text-end pe-4">
+                                    <form asp-action="Delete" asp-route-id="@item.DanhSachId.FirstOrDefault()" method="post" class="d-inline" onsubmit="return confirm('Bạn có chắc muốn xóa lịch làm việc ngày này của bác sĩ?');">
+                                        <button type="submit" class="btn btn-danger btn-sm px-3 rounded-2 fw-semibold">Xóa</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
                     }
-                </td>
-                <td>
-                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Sửa</a>
-                    @if (item.IsTrong)
-                    {
-                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline" onsubmit="return confirm('Bạn có chắc muốn xóa lịch này?');">
-                            <button type="submit" class="btn btn-sm btn-danger">Xóa</button>
-                        </form>
-                    }
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -11,6 +11,17 @@ using Microsoft.AspNetCore.Authorization;
 
 namespace datLichKhamBenh.Controllers
 {
+    // ViewModel dùng để gộp nhóm dữ liệu hiển thị trên bảng Index (1 Bác sĩ / 1 Ngày = 1 Row)
+    public class LichLamViecGomRowViewModel
+    {
+        public int BacSiId { get; set; }
+        public string TenBacSi { get; set; } = "";
+        public DateTime NgayLamViec { get; set; }
+        public List<string> DanhSachKhungGio { get; set; } = new();
+        public bool IsTrong { get; set; }
+        public List<int> DanhSachId { get; set; } = new();
+    }
+
     [Authorize(Roles = "Admin,Doctor")]
     public class LichLamViecsController : Controller
     {
@@ -21,7 +32,23 @@ namespace datLichKhamBenh.Controllers
             _context = context;
         }
 
-        // GET: LichLamViecs
+        // Hàm phụ trợ: Load danh sách bác sĩ đổ vào DropdownList
+        private async Task LoadBacSiDropdownAsync(int? selectedId = null)
+        {
+            var username = User.Identity?.Name;
+            var query = _context.BacSi.Include(b => b.TaiKhoan).AsQueryable();
+
+            if (User.IsInRole("Doctor") && !string.IsNullOrEmpty(username))
+            {
+                query = query.Where(b => b.TaiKhoan.TenDangNhap == username);
+            }
+
+            var listBacSi = await query.ToListAsync();
+            // LƯU Ý: Đổi "HoTen" thành đúng tên thuộc tính Bác Sĩ trong Model BacSi của bạn nếu khác
+            ViewData["BacSiId"] = new SelectList(listBacSi, "Id", "HoTen", selectedId);
+        }
+
+        // GET: LichLamViecs (Đã gom nhóm 1 Bác sĩ / 1 Ngày = 1 Row)
         public async Task<IActionResult> Index()
         {
             var query = _context.LichLamViec
@@ -29,14 +56,60 @@ namespace datLichKhamBenh.Controllers
                 .ThenInclude(b => b.TaiKhoan)
                 .AsQueryable();
 
-            // Nếu người dùng đang đăng nhập là Doctor -> Chỉ lọc lấy lịch của chính Bác sĩ đó
             if (User.IsInRole("Doctor"))
             {
-                var username = User.Identity.Name;
-                query = query.Where(l => l.BacSi.TaiKhoan.TenDangNhap == username);
+                var username = User.Identity?.Name;
+                query = query.Where(l => l.BacSi != null && l.BacSi.TaiKhoan != null && l.BacSi.TaiKhoan.TenDangNhap == username);
             }
 
-            return View(await query.ToListAsync());
+            var listRaw = await query.ToListAsync();
+            var resultList = new List<LichLamViecGomRowViewModel>();
+
+            // Gom nhóm tuyệt đối: Mỗi (Bác sĩ + Ngày) = ĐÚNG 1 ROW
+            var groupedByDoctorAndDate = listRaw.GroupBy(l => new { l.BacSiId, l.NgayLamViec.Date });
+
+            foreach (var group in groupedByDoctorAndDate)
+            {
+                var sortedSlots = group.OrderBy(x => x.KhungGio).ToList();
+                if (!sortedSlots.Any()) continue;
+
+                var dsKhungGio = new List<string>();
+
+                TimeSpan currentStart = sortedSlots[0].KhungGio;
+                TimeSpan currentEnd = sortedSlots[0].KhungGio.Add(TimeSpan.FromHours(1));
+
+                for (int i = 1; i < sortedSlots.Count; i++)
+                {
+                    var slot = sortedSlots[i];
+                    TimeSpan slotStart = slot.KhungGio;
+                    TimeSpan slotEnd = slot.KhungGio.Add(TimeSpan.FromHours(1));
+
+                    // Nếu nối liền kề (ví dụ 08:30 nối tiếp 08:30)
+                    if (slotStart == currentEnd)
+                    {
+                        currentEnd = slotEnd;
+                    }
+                    else
+                    {
+                        dsKhungGio.Add($"{currentStart.ToString(@"hh\:mm")} - {currentEnd.ToString(@"hh\:mm")}");
+                        currentStart = slotStart;
+                        currentEnd = slotEnd;
+                    }
+                }
+                dsKhungGio.Add($"{currentStart.ToString(@"hh\:mm")} - {currentEnd.ToString(@"hh\:mm")}");
+
+                resultList.Add(new LichLamViecGomRowViewModel
+                {
+                    BacSiId = group.Key.BacSiId,
+                    TenBacSi = group.First().BacSi?.HoTen ?? "N/A",
+                    NgayLamViec = group.Key.Date,
+                    DanhSachKhungGio = dsKhungGio,
+                    IsTrong = group.Any(x => x.IsTrong),
+                    DanhSachId = group.Select(x => x.Id).ToList()
+                });
+            }
+
+            return View(resultList.OrderByDescending(x => x.NgayLamViec).ToList());
         }
 
         // GET: LichLamViecs/Details/5
@@ -51,8 +124,7 @@ namespace datLichKhamBenh.Controllers
 
             if (lichLamViec == null) return NotFound();
 
-            // Chống truy cập trái phép qua URL (nếu bác sĩ cố tình gõ id của bác sĩ khác)
-            if (User.IsInRole("Doctor") && lichLamViec.BacSi?.TaiKhoan?.TenDangNhap != User.Identity.Name)
+            if (User.IsInRole("Doctor") && lichLamViec.BacSi?.TaiKhoan?.TenDangNhap != User.Identity?.Name)
             {
                 return Forbid();
             }
@@ -63,56 +135,62 @@ namespace datLichKhamBenh.Controllers
         // GET: LichLamViecs/Create
         public async Task<IActionResult> Create()
         {
-            if (User.IsInRole("Doctor"))
-            {
-                // Nếu là Bác sĩ -> Chỉ cho chọn chính mình trong DropdownList
-                var username = User.Identity.Name;
-                var currentBacSi = await _context.BacSi
-                    .Include(b => b.TaiKhoan)
-                    .Where(b => b.TaiKhoan.TenDangNhap == username)
-                    .ToListAsync();
-
-                ViewData["BacSiId"] = new SelectList(currentBacSi, "Id", "HoTen");
-            }
-            else
-            {
-                // Admin xem toàn bộ
-                ViewData["BacSiId"] = new SelectList(await _context.BacSi.ToListAsync(), "Id", "HoTen");
-            }
-
+            await LoadBacSiDropdownAsync();
             return View();
         }
 
         // POST: LichLamViecs/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,BacSiId,NgayLamViec,KhungGio,TrangThaiSlot")] LichLamViec lichLamViec)
+        public async Task<IActionResult> Create([Bind("Id,BacSiId,NgayLamViec")] LichLamViec lichLamViec, List<string> selectedKhungGio)
         {
             ModelState.Remove("BacSi");
             ModelState.Remove("LichHens");
 
-            if (ModelState.IsValid)
+            if (selectedKhungGio == null || !selectedKhungGio.Any())
             {
-                _context.Add(lichLamViec);
-                await _context.SaveChangesAsync();
+                ModelState.AddModelError("", "Vui lòng chọn ít nhất một khung giờ làm việc!");
+            }
+
+            if (ModelState.IsValid && selectedKhungGio != null && selectedKhungGio.Any())
+            {
+                var danhSachLichMoi = new List<LichLamViec>();
+
+                foreach (var khungGio in selectedKhungGio)
+                {
+                    // Lấy thời gian bắt đầu (Ví dụ "07:30 - 08:30" -> lấy "07:30")
+                    var timeStr = khungGio.Split('-')[0].Trim();
+
+                    if (TimeSpan.TryParse(timeStr, out TimeSpan timeStart))
+                    {
+                        bool isExist = await _context.LichLamViec.AnyAsync(l =>
+                            l.BacSiId == lichLamViec.BacSiId &&
+                            l.NgayLamViec.Date == lichLamViec.NgayLamViec.Date &&
+                            l.KhungGio == timeStart);
+
+                        if (!isExist)
+                        {
+                            danhSachLichMoi.Add(new LichLamViec
+                            {
+                                BacSiId = lichLamViec.BacSiId,
+                                NgayLamViec = lichLamViec.NgayLamViec.Date,
+                                KhungGio = timeStart,
+                                IsTrong = true
+                            });
+                        }
+                    }
+                }
+
+                if (danhSachLichMoi.Any())
+                {
+                    _context.LichLamViec.AddRange(danhSachLichMoi);
+                    await _context.SaveChangesAsync();
+                }
+
                 return RedirectToAction(nameof(Index));
             }
 
-            if (User.IsInRole("Doctor"))
-            {
-                var username = User.Identity.Name;
-                var currentBacSi = await _context.BacSi
-                    .Include(b => b.TaiKhoan)
-                    .Where(b => b.TaiKhoan.TenDangNhap == username)
-                    .ToListAsync();
-
-                ViewData["BacSiId"] = new SelectList(currentBacSi, "Id", "HoTen", lichLamViec.BacSiId);
-            }
-            else
-            {
-                ViewData["BacSiId"] = new SelectList(await _context.BacSi.ToListAsync(), "Id", "HoTen", lichLamViec.BacSiId);
-            }
-
+            await LoadBacSiDropdownAsync(lichLamViec.BacSiId);
             return View(lichLamViec);
         }
 
@@ -128,84 +206,43 @@ namespace datLichKhamBenh.Controllers
 
             if (lichLamViec == null) return NotFound();
 
-            // Khóa không cho bác sĩ sửa lịch của người khác
-            if (User.IsInRole("Doctor") && lichLamViec.BacSi?.TaiKhoan?.TenDangNhap != User.Identity.Name)
+            if (User.IsInRole("Doctor") && lichLamViec.BacSi?.TaiKhoan?.TenDangNhap != User.Identity?.Name)
             {
                 return Forbid();
             }
 
-            ViewData["BacSiId"] = new SelectList(await _context.BacSi.ToListAsync(), "Id", "HoTen", lichLamViec.BacSiId);
+            await LoadBacSiDropdownAsync(lichLamViec.BacSiId);
             return View(lichLamViec);
         }
 
         // POST: LichLamViecs/Edit/5
-        // POST: LichLamViecs/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,BacSiId,NgayLamViec")] LichLamViec lichLamViec, List<string> selectedKhungGio)
+        public async Task<IActionResult> Edit(int id, [Bind("Id,BacSiId,NgayLamViec,KhungGio,IsTrong")] LichLamViec lichLamViec)
         {
+            if (id != lichLamViec.Id) return NotFound();
+
             ModelState.Remove("BacSi");
             ModelState.Remove("LichHens");
-            ModelState.Remove("KhungGio"); // Loại bỏ kiểm tra KhungGio bắt buộc trên Model gốc
 
-            // Kiểm tra xem người dùng có tích chọn khung giờ nào không
-            if (selectedKhungGio == null || !selectedKhungGio.Any())
+            if (ModelState.IsValid)
             {
-                ModelState.AddModelError("", "Vui lòng chọn ít nhất một khung giờ làm việc!");
-            }
-
-            if (ModelState.IsValid && selectedKhungGio != null && selectedKhungGio.Any())
-            {
-                var danhSachLichMoi = new List<LichLamViec>();
-
-                foreach (var khungGio in selectedKhungGio)
+                try
                 {
-                    // Parse khungGio string (e.g., "07:30 - 08:30") để lấy giờ bắt đầu
-                    var timeStart = TimeSpan.Parse(khungGio.Split(" - ")[0]);
-
-                    // Kiểm tra xem trùng lịch của bác sĩ này trong ngày và giờ đó chưa
-                    bool isExist = await _context.LichLamViec.AnyAsync(l =>
-                        l.BacSiId == lichLamViec.BacSiId &&
-                        l.NgayLamViec.Date == lichLamViec.NgayLamViec.Date &&
-                        l.KhungGio == timeStart);
-
-                    if (!isExist)
-                    {
-                        danhSachLichMoi.Add(new LichLamViec
-                        {
-                            BacSiId = lichLamViec.BacSiId,
-                            NgayLamViec = lichLamViec.NgayLamViec,
-                            KhungGio = timeStart,               // Lưu giờ bắt đầu
-                            IsTrong = true                      // Trạng thái slot mặc định
-                        });
-                    }
-                }
-
-                if (danhSachLichMoi.Any())
-                {
-                    _context.LichLamViec.AddRange(danhSachLichMoi);
+                    _context.Update(lichLamViec);
                     await _context.SaveChangesAsync();
                 }
-
+                catch (DbUpdateConcurrencyException)
+                {
+                    if (!_context.LichLamViec.Any(e => e.Id == lichLamViec.Id))
+                        return NotFound();
+                    else
+                        throw;
+                }
                 return RedirectToAction(nameof(Index));
             }
 
-            // Nếu có lỗi, load lại Dropdown Bác Sĩ đúng theo phân quyền Admin / Doctor
-            if (User.IsInRole("Doctor"))
-            {
-                var username = User.Identity.Name;
-                var currentBacSi = await _context.BacSi
-                    .Include(b => b.TaiKhoan)
-                    .Where(b => b.TaiKhoan.TenDangNhap == username)
-                    .ToListAsync();
-
-                ViewData["BacSiId"] = new SelectList(currentBacSi, "Id", "HoTen", lichLamViec.BacSiId);
-            }
-            else
-            {
-                ViewData["BacSiId"] = new SelectList(await _context.BacSi.ToListAsync(), "Id", "HoTen", lichLamViec.BacSiId);
-            }
-
+            await LoadBacSiDropdownAsync(lichLamViec.BacSiId);
             return View(lichLamViec);
         }
 
@@ -221,8 +258,7 @@ namespace datLichKhamBenh.Controllers
 
             if (lichLamViec == null) return NotFound();
 
-            // Khóa không cho bác sĩ xóa lịch của người khác
-            if (User.IsInRole("Doctor") && lichLamViec.BacSi?.TaiKhoan?.TenDangNhap != User.Identity.Name)
+            if (User.IsInRole("Doctor") && lichLamViec.BacSi?.TaiKhoan?.TenDangNhap != User.Identity?.Name)
             {
                 return Forbid();
             }
@@ -230,7 +266,7 @@ namespace datLichKhamBenh.Controllers
             return View(lichLamViec);
         }
 
-        // POST: LichLamViecs/Delete/5
+        // POST: LichLamViecs/Delete/5 (Xóa tất cả các slot trong ngày của Bác sĩ đó)
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
@@ -242,12 +278,17 @@ namespace datLichKhamBenh.Controllers
 
             if (lichLamViec != null)
             {
-                if (User.IsInRole("Doctor") && lichLamViec.BacSi?.TaiKhoan?.TenDangNhap != User.Identity.Name)
+                if (User.IsInRole("Doctor") && lichLamViec.BacSi?.TaiKhoan?.TenDangNhap != User.Identity?.Name)
                 {
                     return Forbid();
                 }
 
-                _context.LichLamViec.Remove(lichLamViec);
+                // Xóa tất cả slot của Bác sĩ trong ngày đó
+                var danhSachCanXoa = await _context.LichLamViec
+                    .Where(l => l.BacSiId == lichLamViec.BacSiId && l.NgayLamViec.Date == lichLamViec.NgayLamViec.Date)
+                    .ToListAsync();
+
+                _context.LichLamViec.RemoveRange(danhSachCanXoa);
                 await _context.SaveChangesAsync();
             }
 
