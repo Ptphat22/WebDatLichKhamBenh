@@ -153,5 +153,29 @@ namespace datLichKhamBenh.Controllers
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
+
+        // GET: BacSis/TraCuu - Cho bệnh nhân tra cứu bác sĩ (không cần Authorize)
+        [AllowAnonymous]
+        public async Task<IActionResult> TraCuu(string searchString)
+        {
+            var query = _context.BacSi
+                .Include(b => b.ChuyenKhoa)
+                .Where(b => b.TaiKhoan != null && !string.IsNullOrEmpty(b.TaiKhoan.TenDangNhap))
+                .AsQueryable();
+
+            if (!string.IsNullOrEmpty(searchString))
+            {
+                query = query.Where(b => 
+                    b.HoTen.Contains(searchString) || 
+                    b.SoDienThoai.Contains(searchString) ||
+                    b.Email.Contains(searchString) ||
+                    b.ChuyenKhoa.TenChuyenKhoa.Contains(searchString)
+                );
+                ViewBag.SearchString = searchString;
+            }
+
+            var bacSis = await query.OrderBy(b => b.HoTen).ToListAsync();
+            return View(bacSis);
+        }
     }
 }

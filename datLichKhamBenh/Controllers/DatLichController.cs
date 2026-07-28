@@ -19,9 +19,28 @@ namespace datLichKhamBenh.Controllers
         }
 
         // 1. TRANG GIAO DIỆN ĐẶT LỊCH
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(int? bacSiId)
         {
-            ViewBag.ChuyenKhoaList = new SelectList(await _context.ChuyenKhoa.ToListAsync(), "Id", "TenChuyenKhoa");
+            // Nếu có bacSiId từ trang Tra Cứu Bác Sĩ
+            if (bacSiId.HasValue)
+            {
+                var bacSi = await _context.BacSi
+                    .Include(b => b.ChuyenKhoa)
+                    .FirstOrDefaultAsync(b => b.Id == bacSiId.Value);
+
+                if (bacSi != null)
+                {
+                    ViewBag.BacSiId = bacSiId.Value;
+                    ViewBag.BacSiName = bacSi.HoTen;
+                    ViewBag.ChuyenKhoa = bacSi.ChuyenKhoa?.TenChuyenKhoa ?? "Chưa xác định";
+                }
+            }
+            else
+            {
+                // Nếu không có bacSiId, load danh sách chuyên khoa
+                ViewBag.ChuyenKhoaList = new SelectList(await _context.ChuyenKhoa.ToListAsync(), "Id", "TenChuyenKhoa");
+            }
+
             return View();
         }
 

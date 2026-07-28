@@ -1,18 +1,33 @@
+/* --- SITE.CSS (CSS DÙNG CHUNG TOÀN HỆ THỐNG) --- */
 html {
-  font-size: 14px;
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+    html {
+        font-size: 16px;
+    }
 }
 
 body {
-  margin-bottom: 60px;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main[role="main"] {
+    flex: 1 0 auto;
+}
+
+/* Ép Footer luôn nằm ở đáy trang, không nhảy lung tung */
+footer.footer {
+    flex-shrink: 0;
+    position: static !important;
+    width: 100%;
+    background-color: #ffffff;
+    clear: both;
 }

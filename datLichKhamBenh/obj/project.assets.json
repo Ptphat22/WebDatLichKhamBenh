@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "targets": {
     "net6.0": {
       "Humanizer/2.14.1": {
@@ -10747,23 +10747,23 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\tphat\\.nuget\\packages\\": {},
+    "C:\\Users\\Admin\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\datLichKhamBenh.csproj",
+      "projectUniqueName": "D:\\webdoan\\datLichKhamBenh\\datLichKhamBenh.csproj",
       "projectName": "datLichKhamBenh",
-      "projectPath": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\datLichKhamBenh.csproj",
-      "packagesPath": "C:\\Users\\tphat\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\tphat\\source\\repos\\datLichKhamBenh\\datLichKhamBenh\\obj\\",
+      "projectPath": "D:\\webdoan\\datLichKhamBenh\\datLichKhamBenh.csproj",
+      "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
+      "outputPath": "D:\\webdoan\\datLichKhamBenh\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\tphat\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\Admin\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
@@ -10776,6 +10776,7 @@
       },
       "frameworks": {
         "net6.0": {
+          "framework": "net6.0",
           "targetAlias": "net6.0",
           "projectReferences": {}
         }
@@ -10790,10 +10791,11 @@
         "auditLevel": "low",
         "auditMode": "direct"
       },
-      "SdkAnalysisLevel": "10.0.200"
+      "SdkAnalysisLevel": "10.0.300"
     },
     "frameworks": {
       "net6.0": {
+        "framework": "net6.0",
         "targetAlias": "net6.0",
         "dependencies": {
           "Microsoft.EntityFrameworkCore.Design": {
@@ -10840,7 +10842,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.201\\RuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.302\\RuntimeIdentifierGraph.json"
       }
     }
   }

@@ -1,8 +1,213 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Trang chủ";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://docs.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<div class="medical-banner-wrapper">
+    <div class="container position-relative">
+        <div class="row align-items-center">
+
+            <div class="col-lg-6 py-5">
+                <div class="banner-badge mb-3">
+                    <i class="bi bi-shield-plus me-1"></i> Chăm sóc sức khỏe toàn diện
+                </div>
+                <h1 class="banner-heading fw-bold mb-3">
+                    Đặt Lịch Khám Bệnh <br />
+                    <span class="text-primary-custom">Nhanh Chóng & Tiện Lợi</span>
+                </h1>
+                <p class="banner-subtext mb-4">
+                    Kết nối với đội ngũ bác sĩ chuyên khoa giỏi. Chủ động chọn giờ khám, đặt lịch trực tuyến chỉ trong vài thao tác đơn giản.
+                </p>
+
+                <!-- Thanh tìm kiếm nhanh -->
+                <div class="search-box-hero p-2 bg-white rounded-4 shadow-sm mb-4 border" style="max-width: 520px;">
+                    <form asp-controller="BacSi" asp-action="Index" method="get" class="d-flex align-items-center gap-2">
+                        <div class="input-group border-0">
+                            <span class="input-group-text bg-transparent border-0 text-primary">
+                                <i class="bi bi-search fs-5"></i>
+                            </span>
+                            <input type="text" name="searchString" class="form-control border-0 shadow-none ps-0" placeholder="Tìm tên bác sĩ, chuyên khoa...">
+                        </div>
+                        <button type="submit" class="btn btn-primary-custom px-4 text-nowrap rounded-3">
+                            Tìm kiếm
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Thống kê nhanh -->
+                <div class="row pt-2 g-3">
+                    <div class="col-6 col-sm-4">
+                        <h4 class="fw-bold mb-0 text-primary-custom">100+</h4>
+                        <small class="text-muted">Bác sĩ chuyên khoa</small>
+                    </div>
+                    <div class="col-6 col-sm-4">
+                        <h4 class="fw-bold mb-0 text-primary-custom">24/7</h4>
+                        <small class="text-muted">Hỗ trợ đặt lịch</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 text-center text-lg-end">
+                <div class="banner-img-container position-relative d-inline-block">
+                    <img src="~/image/doctor-banner.jpg" alt="Bác sĩ tư vấn" class="img-fluid main-banner-img" />
+
+                    <div class="floating-card shadow-sm rounded-3 p-3 bg-white text-start d-none">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="icon-circle bg-success text-white">
+                                <i class="bi bi-check-lg fs-4"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0 fw-bold">Đặt lịch thành công</h6>
+                                <small class="text-muted">Xác nhận ngay lập tức</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div> 
+
+<!-- SECTION: Quick Actions - Đặt Lịch và Tra Cứu Bác Sĩ -->
+<section class="quick-actions-section">
+    <div class="container">
+        <div class="quick-actions-title">
+            <h2>Dịch Vụ Của Chúng Tôi</h2>
+            <p>Chọn dịch vụ mà bạn cần - Đặt lịch khám hoặc Tra cứu thông tin bác sĩ chuyên khoa</p>
+        </div>
+
+        <div class="row g-5">
+            <!-- Card 1: Đặt Lịch Khám -->
+            <div class="col-lg-6 d-flex">
+                <a asp-controller="DatLich" asp-action="Index" class="action-card text-decoration-none w-100">
+                    <div class="action-card-icon">📋</div>
+                    <h3 class="action-card-title">Đặt Lịch Khám Bệnh</h3>
+                    <p class="action-card-desc">
+                        Đặt lịch khám trực tuyến một cách nhanh chóng và tiện lợi. Chọn chuyên khoa, bác sĩ, ngày giờ trong vài thao tác đơn giản.
+                    </p>
+                    <span class="action-card-btn">Đặt Lịch Ngay →</span>
+                </a>
+            </div>
+
+            <!-- Card 2: Tra Cứu Bác Sĩ -->
+            <div class="col-lg-6 d-flex">
+                <a asp-controller="BacSis" asp-action="TraCuu" class="action-card text-decoration-none w-100">
+                    <div class="action-card-icon">👨‍⚕️</div>
+                    <h3 class="action-card-title">Tra Cứu Bác Sĩ</h3>
+                    <p class="action-card-desc">
+                        Tìm kiếm và tìm hiểu chi tiết về bác sĩ chuyên khoa. Xem hồ sơ, chuyên ngành, giờ làm việc của các bác sĩ.
+                    </p>
+                    <span class="action-card-btn">Tra Cứu Ngay →</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-light">
+    <div class="container py-3">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold text-dark">Chuyên Khoa Nổi Bật</h2>
+            <p class="text-muted">Đa dạng các chuyên khoa phục vụ nhu cầu chăm sóc sức khỏe toàn diện</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-3 col-sm-6">
+                <a asp-controller="ChuyenKhoa" asp-action="Detail" asp-route-id="1" class="text-decoration-none">
+                    <div class="specialty-card">
+                        <div class="specialty-icon">
+                            <i class="bi bi-heart-pulse-fill"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark">Tim Mạch</h5>
+                        <p class="text-muted small m-0">Khám & điều trị các bệnh lý tim mạch, huyết áp</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <a asp-controller="ChuyenKhoa" asp-action="Detail" asp-route-id="2" class="text-decoration-none">
+                    <div class="specialty-card">
+                        <div class="specialty-icon">
+                            <i class="bi bi-activity"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark">Nội Khoa</h5>
+                        <p class="text-muted small m-0">Tư vấn, chẩn đoán các bệnh lý nội khoa tổng quát</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <a asp-controller="ChuyenKhoa" asp-action="Detail" asp-route-id="3" class="text-decoration-none">
+                    <div class="specialty-card">
+                        <div class="specialty-icon">
+                            <i class="bi bi-emoji-smile-fill"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark">Nhi Khoa</h5>
+                        <p class="text-muted small m-0">Chăm sóc sức khỏe toàn diện cho trẻ sơ sinh & trẻ nhỏ</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <a asp-controller="ChuyenKhoa" asp-action="Detail" asp-route-id="4" class="text-decoration-none">
+                    <div class="specialty-card">
+                        <div class="specialty-icon">
+                            <i class="bi bi-eye-fill"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark">Nhãn Khoa</h5>
+                        <p class="text-muted small m-0">Khám khúc xạ và điều trị các bệnh lý về mắt</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div class="text-center mt-5">
+            <a asp-controller="ChuyenKhoa" asp-action="Index" class="btn btn-outline-custom">
+                Xem Tất Cả Chuyên Khoa <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold text-dark">Quy Trình Đặt Lịch Dễ Dàng</h2>
+            <p class="text-muted">Chỉ với 4 bước đơn giản để hoàn tất lịch hẹn khám bệnh</p>
+        </div>
+        <div class="row g-4 text-center">
+            <div class="col-md-3 col-sm-6">
+                <div class="p-3">
+                    <div class="badge bg-primary fs-5 rounded-circle mb-3" style="width: 50px; height: 50px; line-height: 38px;">1</div>
+                    <h6 class="fw-bold">Chọn Chuyên Khoa</h6>
+                    <p class="text-muted small">Tìm kiếm bác sĩ hoặc chuyên khoa phù hợp</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="p-3">
+                    <div class="badge bg-primary fs-5 rounded-circle mb-3" style="width: 50px; height: 50px; line-height: 38px;">2</div>
+                    <h6 class="fw-bold">Chọn Giờ Khám</h6>
+                    <p class="text-muted small">Lựa chọn khung giờ rảnh phù hợp lịch cá nhân</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="p-3">
+                    <div class="badge bg-primary fs-5 rounded-circle mb-3" style="width: 50px; height: 50px; line-height: 38px;">3</div>
+                    <h6 class="fw-bold">Điền Thông Tin</h6>
+                    <p class="text-muted small">Cung cấp thông tin bệnh nhân & lý do khám</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="p-3">
+                    <div class="badge bg-primary fs-5 rounded-circle mb-3" style="width: 50px; height: 50px; line-height: 38px;">4</div>
+                    <h6 class="fw-bold">Xác Nhận Hẹn</h6>
+                    <p class="text-muted small">Nhận thông báo xác nhận và đến khám theo lịch</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/client-home.css" asp-append-version="true" />
+}

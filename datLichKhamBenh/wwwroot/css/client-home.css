@@ -1,0 +1,298 @@
+﻿
+.medical-banner-wrapper {
+    background: linear-gradient(135deg, #e2f1fc 0%, #f4f9fd 60%, #ffffff 100%);
+    padding: 50px 0 20px 0;
+    overflow: hidden;
+    width: 100%;
+}
+
+.text-primary-custom {
+    color: #0284c7 !important;
+}
+
+.banner-badge {
+    display: inline-block;
+    background-color: #d0e8f9;
+    color: #0284c7;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 8px 20px;
+    border-radius: 50px;
+}
+
+.banner-heading {
+    font-size: 3.2rem;
+    color: #0f172a;
+    line-height: 1.25;
+    font-weight: 700;
+}
+
+.banner-subtext {
+    font-size: 1.1rem;
+    color: #334155;
+    max-width: 600px;
+}
+
+.btn-primary-custom {
+    background-color: #0284c7;
+    color: #ffffff !important;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+    .btn-primary-custom:hover {
+        background-color: #0369a1;
+    }
+
+.btn-outline-custom {
+    background-color: transparent;
+    color: #0284c7 !important;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    border: 1.5px solid #0284c7;
+    transition: all 0.3s ease;
+}
+
+    .btn-outline-custom:hover {
+        background-color: #0284c7;
+        color: #ffffff !important;
+    }
+
+.banner-img-container {
+    max-width: 100%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.main-banner-img {
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+    max-height: 500px;
+    object-fit: contain;
+    vertical-align: bottom;
+}
+
+/* Ẩn cái popup thành công đè màn hình đi */
+.floating-card {
+    display: none;
+}
+
+.specialty-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    height: 100%;
+}
+
+    .specialty-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 24px rgba(2, 132, 199, 0.12);
+        border-color: #0284c7;
+    }
+
+.specialty-icon {
+    width: 60px;
+    height: 60px;
+    background: #e0f2fe;
+    color: #0284c7;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px auto;
+    font-size: 1.6rem;
+}
+
+/* Quick Action Cards Section */
+.quick-actions-section {
+    padding: 80px 0;
+    background: #ffffff;
+}
+
+.quick-actions-title {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.quick-actions-title h2 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 15px;
+    letter-spacing: -0.5px;
+}
+
+.quick-actions-title p {
+    font-size: 1rem;
+    color: #64748b;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Action Card */
+.action-card {
+    background: white;
+    border: none;
+    border-radius: 24px;
+    padding: 50px 35px;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.action-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(2, 132, 199, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
+    transition: left 0.4s ease;
+    z-index: -1;
+}
+
+.action-card:hover::before {
+    left: 0;
+}
+
+.action-card:hover {
+    transform: translateY(-15px) scale(1.02);
+    box-shadow: 0 24px 48px rgba(2, 132, 199, 0.25);
+}
+
+.action-card-icon {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 30px;
+    font-size: 3rem;
+    transition: all 0.4s ease;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.action-card:nth-child(1) .action-card-icon {
+    background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%);
+    color: #d97706;
+}
+
+.action-card:nth-child(2) .action-card-icon {
+    background: linear-gradient(135deg, #cffafe 0%, #a5f3fc 100%);
+    color: #0891b2;
+}
+
+.action-card:hover .action-card-icon {
+    transform: scale(1.15) rotate(-5deg);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+}
+
+.action-card-title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 15px;
+    letter-spacing: -0.3px;
+}
+
+.action-card-desc {
+    font-size: 0.95rem;
+    color: #64748b;
+    line-height: 1.7;
+    margin-bottom: 30px;
+    min-height: 70px;
+}
+
+.action-card-btn {
+    display: inline-block;
+    padding: 14px 40px;
+    background: #0284c7;
+    color: white;
+    border-radius: 10px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    border: 2px solid #0284c7;
+    font-size: 0.95rem;
+    letter-spacing: 0.3px;
+}
+
+.action-card:nth-child(2) .action-card-btn {
+    background: white;
+    color: #0284c7;
+    border: 2px solid #0284c7;
+}
+
+.action-card:hover .action-card-btn {
+    background: #0369a1;
+    border-color: #0369a1;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(2, 132, 199, 0.3);
+}
+
+.action-card:nth-child(2):hover .action-card-btn {
+    background: #0284c7;
+    color: white;
+}
+
+@@media (max-width: 768px) {
+    .action-card {
+        padding: 40px 25px;
+    }
+
+    .action-card-icon {
+        width: 90px;
+        height: 90px;
+        font-size: 2.5rem;
+        margin-bottom: 25px;
+    }
+
+    .action-card-title {
+        font-size: 1.4rem;
+        margin-bottom: 12px;
+    }
+
+    .action-card-desc {
+        font-size: 0.9rem;
+        margin-bottom: 25px;
+        min-height: auto;
+    }
+
+    .quick-actions-title h2 {
+        font-size: 2.2rem;
+        margin-bottom: 10px;
+    }
+
+    .quick-actions-title p {
+        font-size: 0.95rem;
+    }
+
+    .quick-actions-section {
+        padding: 60px 0;
+    }
+}
+

@@ -3,55 +3,372 @@
     ViewData["Title"] = "Đặt Lịch Khám Bệnh";
 }
 
-<div class="row justify-content-center" style="margin-top: 30px;">
-    <div class="col-md-6">
-        <h2 class="text-center text-primary mb-4">ĐẶT LỊCH KHÁM BỆNH</h2>
+<style>
+    .booking-container {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 40px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
 
-        @if (ViewBag.ThongBao != null)
-        {
-            <div class="alert alert-success" style="color: green; font-weight: bold; margin-bottom: 15px;">
-                @ViewBag.ThongBao
-            </div>
+    .booking-card {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        max-width: 600px;
+        width: 100%;
+    }
+
+    .booking-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 30px;
+        text-align: center;
+        color: white;
+    }
+
+    .booking-header h2 {
+        margin: 0;
+        font-size: 28px;
+        font-weight: bold;
+        letter-spacing: 1px;
+    }
+
+    .booking-header p {
+        margin: 10px 0 0 0;
+        font-size: 14px;
+        opacity: 0.9;
+    }
+
+    .booking-form {
+        padding: 30px;
+    }
+
+    .form-group {
+        margin-bottom: 25px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 8px;
+        display: block;
+        font-size: 14px;
+    }
+
+    .form-control {
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 12px 15px;
+        font-size: 14px;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        outline: none;
+    }
+
+    .form-control:disabled {
+        background-color: #f5f5f5;
+        border-color: #e0e0e0;
+    }
+
+    textarea.form-control {
+        resize: vertical;
+        font-family: inherit;
+    }
+
+    .alert {
+        border-radius: 8px;
+        border: none;
+        margin-bottom: 20px;
+        padding: 15px 20px;
+        font-weight: 500;
+    }
+
+    .alert-success {
+        background-color: #d4edda;
+        color: #155724;
+    }
+
+    .alert-danger {
+        background-color: #f8d7da;
+        color: #721c24;
+    }
+
+    .submit-btn {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        color: white;
+        padding: 14px 30px;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        width: 100%;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .submit-btn:hover {
+        background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+
+    .submit-btn:active {
+        transform: translateY(0);
+    }
+
+    .step-indicator {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid #f0f0f0;
+    }
+
+    .step {
+        flex: 1;
+        text-align: center;
+        position: relative;
+    }
+
+    .step-number {
+        width: 30px;
+        height: 30px;
+        background-color: #667eea;
+        color: white;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 12px;
+        margin-bottom: 5px;
+    }
+
+    .step-title {
+        font-size: 12px;
+        color: #666;
+        font-weight: 500;
+    }
+
+    .info-box {
+        background-color: #f8f9fa;
+        padding: 15px;
+        border-radius: 8px;
+        border-left: 4px solid #667eea;
+        margin-bottom: 25px;
+    }
+
+    .info-box-title {
+        font-weight: 600;
+        color: #667eea;
+        margin-bottom: 5px;
+    }
+
+    .info-box-content {
+        font-size: 13px;
+        color: #666;
+    }
+
+    @@media (max-width: 768px) {
+        .booking-header h2 {
+            font-size: 24px;
         }
-        @if (ViewBag.Loi != null)
-        {
-            <div class="alert alert-danger" style="color: red; font-weight: bold; margin-bottom: 15px;">
-                @ViewBag.Loi
-            </div>
+
+        .booking-form {
+            padding: 20px;
         }
 
-        <form asp-action="Index" method="post">
-            <div class="form-group mb-3">
-                <label class="form-label" style="font-weight: bold;">1. Chọn Chuyên Khoa</label>
-                <select id="chuyenKhoaSelect" class="form-control" asp-items="ViewBag.ChuyenKhoaList" required>
-                    <option value="">-- Vui lòng chọn chuyên khoa --</option>
-                </select>
+        .step-indicator {
+            gap: 5px;
+        }
+
+        .step-title {
+            font-size: 10px;
+        }
+    }
+</style>
+
+<div class="booking-container">
+    <div class="booking-card">
+        <!-- Header -->
+        <div class="booking-header">
+            <h2>🏥 Đặt Lịch Khám Bệnh</h2>
+            <p>Hệ thống quản lý lịch khám trực tuyến</p>
+        </div>
+
+        <!-- Form -->
+        <div class="booking-form">
+            <!-- Step Indicator -->
+            <div class="step-indicator">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-title">Chuyên Khoa</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-title">Bác Sĩ</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-title">Ngày Giờ</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-title">Lý Do</div>
+                </div>
             </div>
 
-            <div class="form-group mb-3">
-                <label class="form-label" style="font-weight: bold;">2. Chọn Bác Sĩ</label>
-                <select id="bacSiSelect" name="bacSiId" class="form-control" required disabled>
-                    <option value="">-- Vui lòng chọn chuyên khoa trước --</option>
-                </select>
+            <!-- Alert Messages -->
+            @if (ViewBag.ThongBao != null)
+            {
+                <div class="alert alert-success">
+                    ✓ @ViewBag.ThongBao
+                </div>
+            }
+            @if (ViewBag.Loi != null)
+            {
+                <div class="alert alert-danger">
+                    ✗ @ViewBag.Loi
+                </div>
+            }
+
+            <!-- Info Box -->
+            <div class="info-box">
+                <div class="info-box-title">💡 Mẹo nhỏ</div>
+                <div class="info-box-content">Vui lòng điền đầy đủ thông tin để chúng tôi có thể xếp lịch khám hợp lý nhất cho bạn.</div>
             </div>
 
-            <div class="form-group mb-3">
-                <label class="form-label" style="font-weight: bold;">3. Chọn Ngày Khám</label>
-                <input type="date" name="ngayKham" class="form-control" min="@DateTime.Now.ToString("yyyy-MM-dd")" required />
-            </div>
+            <!-- Booking Form -->
+            <form asp-action="Index" method="post">
+                @if (ViewBag.BacSiId == null)
+                {
+                    <!-- Step Indicator for Full Form -->
+                    <div class="step-indicator">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-title">Chuyên Khoa</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-title">Bác Sĩ</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-title">Ngày Giờ</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <div class="step-title">Lý Do</div>
+                        </div>
+                    </div>
 
-            <div class="form-group mb-3">
-                <label class="form-label" style="font-weight: bold;">4. Chọn Giờ Khám</label>
-                <input type="time" name="gioKham" class="form-control" required />
-            </div>
+                    <!-- Specialty Selection -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <span style="color: #667eea; font-weight: bold;">●</span> Chuyên Khoa
+                        </label>
+                        <select id="chuyenKhoaSelect" 
+                                class="form-control" 
+                                asp-items="ViewBag.ChuyenKhoaList" 
+                                required>
+                            <option value="">-- Vui lòng chọn chuyên khoa --</option>
+                        </select>
+                    </div>
 
-            <div class="form-group mb-3">
-                <label class="form-label" style="font-weight: bold;">5. Lý Do Khám / Triệu Chứng</label>
-                <textarea name="lyDoKham" class="form-control" rows="3" placeholder="Nhập lý do hoặc triệu chứng bạn đi khám bệnh..." required></textarea>
-            </div>
+                    <!-- Doctor Selection -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <span style="color: #667eea; font-weight: bold;">●</span> Bác Sĩ
+                        </label>
+                        <select id="bacSiSelect" 
+                                name="bacSiId" 
+                                class="form-control" 
+                                required disabled>
+                            <option value="">-- Vui lòng chọn chuyên khoa trước --</option>
+                        </select>
+                    </div>
+                }
+                else
+                {
+                    <!-- Step Indicator for Quick Form -->
+                    <div class="step-indicator">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-title">Ngày</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-title">Giờ</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-title">Triệu Chứng</div>
+                        </div>
+                    </div>
 
-            <button type="submit" class="btn btn-primary w-100 btn-lg" style="margin-top: 10px;">XÁC NHẬN ĐẶT LỊCH NGAY</button>
-        </form>
+                    <!-- Hidden bacSiId -->
+                    <input type="hidden" name="bacSiId" value="@ViewBag.BacSiId" />
+
+                    <!-- Doctor Info Display -->
+                    <div class="form-group" style="background: #f0f7ff; padding: 15px; border-radius: 8px; border-left: 4px solid #667eea;">
+                        <p style="margin: 0; color: #333;">
+                            <strong>👨‍⚕️ Bác Sĩ:</strong> @ViewBag.BacSiName<br>
+                            <strong>🏥 Chuyên Khoa:</strong> @ViewBag.ChuyenKhoa
+                        </p>
+                    </div>
+                }
+
+                <!-- Date Selection -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <span style="color: #667eea; font-weight: bold;">●</span> Ngày Khám
+                    </label>
+                    <input type="date" 
+                           name="ngayKham" 
+                           class="form-control" 
+                           min="@DateTime.Now.ToString("yyyy-MM-dd")" 
+                           required />
+                </div>
+
+                <!-- Time Selection -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <span style="color: #667eea; font-weight: bold;">●</span> Giờ Khám
+                    </label>
+                    <input type="time" 
+                           name="gioKham" 
+                           class="form-control" 
+                           required />
+                </div>
+
+                <!-- Reason Selection -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <span style="color: #667eea; font-weight: bold;">●</span> Lý Do Khám / Triệu Chứng
+                    </label>
+                    <textarea name="lyDoKham" 
+                              class="form-control" 
+                              rows="4" 
+                              placeholder="Mô tả chi tiết lý do khám hoặc các triệu chứng bạn đang gặp phải..."
+                              required></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="submit-btn">
+                    ✓ XÁC NHẬN ĐẶT LỊCH
+                </button>
+            </form>
+        </div>
     </div>
 </div>
 
@@ -59,29 +376,40 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script>
         $(document).ready(function () {
-        $("#chuyenKhoaSelect").change(function () {
-        var ckId = $(this).val();
-        var $bacSi = $("#bacSiSelect");
-                
-        if (ckId) {
-        $.ajax({
-        url: '/DatLich/LayBacSiTheoChuyenKhoa',
-        type: 'GET',
-        data: { chuyenKhoaId: ckId },
-        success: function (data) {
-        $bacSi.empty();
-        $bacSi.append('<option value="">-- Chọn bác sĩ khám --</option>');
-        $.each(data, function (i, item) {
-        $bacSi.append('<option value="' + item.id + '">' + item.hoTen + '</option>');
-        });
-        $bacSi.prop('disabled', false);
-        }
-        });
-        } else {
-        $bacSi.empty().append('<option value="">-- Vui lòng chọn chuyên khoa trước --</option>');
-        $bacSi.prop('disabled', true);
-        }
-        });
+            // Handle specialty change
+            $("#chuyenKhoaSelect").change(function () {
+                var ckId = $(this).val();
+                var $bacSi = $("#bacSiSelect");
+
+                if (ckId) {
+                    $bacSi.prop('disabled', true);
+                    $.ajax({
+                        url: '/DatLich/LayBacSiTheoChuyenKhoa',
+                        type: 'GET',
+                        data: { chuyenKhoaId: ckId },
+                        success: function (data) {
+                            $bacSi.empty();
+                            $bacSi.append('<option value="">-- Chọn bác sĩ khám --</option>');
+                            $.each(data, function (i, item) {
+                                $bacSi.append('<option value="' + item.id + '">' + item.hoTen + '</option>');
+                            });
+                            $bacSi.prop('disabled', false);
+                        },
+                        error: function () {
+                            $bacSi.empty();
+                            $bacSi.append('<option value="">-- Lỗi khi tải danh sách bác sĩ --</option>');
+                            $bacSi.prop('disabled', true);
+                        }
+                    });
+                } else {
+                    $bacSi.empty().append('<option value="">-- Vui lòng chọn chuyên khoa trước --</option>');
+                    $bacSi.prop('disabled', true);
+                }
+            });
+
+            // Set minimum date to today
+            var today = new Date().toISOString().split('T')[0];
+            $('input[name="ngayKham"]').attr('min', today);
         });
     </script>
-} 
+}   

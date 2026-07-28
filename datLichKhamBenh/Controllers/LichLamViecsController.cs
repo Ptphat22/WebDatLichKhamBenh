@@ -139,31 +139,73 @@ namespace datLichKhamBenh.Controllers
         }
 
         // POST: LichLamViecs/Edit/5
+        // POST: LichLamViecs/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,BacSiId,NgayLamViec,KhungGio,TrangThaiSlot")] LichLamViec lichLamViec)
+        public async Task<IActionResult> Create([Bind("Id,BacSiId,NgayLamViec")] LichLamViec lichLamViec, List<string> selectedKhungGio)
         {
-            if (id != lichLamViec.Id) return NotFound();
-
             ModelState.Remove("BacSi");
             ModelState.Remove("LichHens");
+            ModelState.Remove("KhungGio"); // Loại bỏ kiểm tra KhungGio bắt buộc trên Model gốc
 
-            if (ModelState.IsValid)
+            // Kiểm tra xem người dùng có tích chọn khung giờ nào không
+            if (selectedKhungGio == null || !selectedKhungGio.Any())
             {
-                try
+                ModelState.AddModelError("", "Vui lòng chọn ít nhất một khung giờ làm việc!");
+            }
+
+            if (ModelState.IsValid && selectedKhungGio != null && selectedKhungGio.Any())
+            {
+                var danhSachLichMoi = new List<LichLamViec>();
+
+                foreach (var khungGio in selectedKhungGio)
                 {
-                    _context.Update(lichLamViec);
+                    // Parse khungGio string (e.g., "07:30 - 08:30") để lấy giờ bắt đầu
+                    var timeStart = TimeSpan.Parse(khungGio.Split(" - ")[0]);
+
+                    // Kiểm tra xem trùng lịch của bác sĩ này trong ngày và giờ đó chưa
+                    bool isExist = await _context.LichLamViec.AnyAsync(l =>
+                        l.BacSiId == lichLamViec.BacSiId &&
+                        l.NgayLamViec.Date == lichLamViec.NgayLamViec.Date &&
+                        l.KhungGio == timeStart);
+
+                    if (!isExist)
+                    {
+                        danhSachLichMoi.Add(new LichLamViec
+                        {
+                            BacSiId = lichLamViec.BacSiId,
+                            NgayLamViec = lichLamViec.NgayLamViec,
+                            KhungGio = timeStart,               // Lưu giờ bắt đầu
+                            IsTrong = true                      // Trạng thái slot mặc định
+                        });
+                    }
+                }
+
+                if (danhSachLichMoi.Any())
+                {
+                    _context.LichLamViec.AddRange(danhSachLichMoi);
                     await _context.SaveChangesAsync();
                 }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!_context.LichLamViec.Any(e => e.Id == lichLamViec.Id)) return NotFound();
-                    else throw;
-                }
+
                 return RedirectToAction(nameof(Index));
             }
 
-            ViewData["BacSiId"] = new SelectList(await _context.BacSi.ToListAsync(), "Id", "HoTen", lichLamViec.BacSiId);
+            // Nếu có lỗi, load lại Dropdown Bác Sĩ đúng theo phân quyền Admin / Doctor
+            if (User.IsInRole("Doctor"))
+            {
+                var username = User.Identity.Name;
+                var currentBacSi = await _context.BacSi
+                    .Include(b => b.TaiKhoan)
+                    .Where(b => b.TaiKhoan.TenDangNhap == username)
+                    .ToListAsync();
+
+                ViewData["BacSiId"] = new SelectList(currentBacSi, "Id", "HoTen", lichLamViec.BacSiId);
+            }
+            else
+            {
+                ViewData["BacSiId"] = new SelectList(await _context.BacSi.ToListAsync(), "Id", "HoTen", lichLamViec.BacSiId);
+            }
+
             return View(lichLamViec);
         }
 
