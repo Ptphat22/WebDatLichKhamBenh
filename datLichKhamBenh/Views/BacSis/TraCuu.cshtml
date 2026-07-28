@@ -5,334 +5,375 @@
 }
 
 <style>
-    .search-banner {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        padding: 60px 20px;
-        color: white;
+    /* Biến màu chủ đạo Modern Minimalist Medical */
+    :root {
+        --med-primary: #0284C7;
+        --med-primary-hover: #0369A1;
+        --med-light-blue: #F0F9FF;
+        --med-border: #BAE6FD;
+        --med-card-border: #E2E8F0;
+        --med-text-main: #0F172A;
+        --med-text-muted: #64748B;
+        --med-bg-subtle: #F8FAFC;
+    }
+
+    /* Search Banner Styling */
+    .med-search-banner {
+        background: linear-gradient(135deg, #FFFFFF 0%, var(--med-light-blue) 100%);
+        border-bottom: 1px solid var(--med-card-border);
+        padding: 50px 20px;
         text-align: center;
-        margin-bottom: 50px;
+        margin-bottom: 40px;
+        border-radius: 0 0 24px 24px;
     }
 
-    .search-banner h1 {
-        font-size: 2.8rem;
-        font-weight: 800;
-        margin-bottom: 15px;
-        letter-spacing: -0.5px;
+        .med-search-banner h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: var(--med-text-main);
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .med-search-banner p {
+            font-size: 1rem;
+            color: var(--med-text-muted);
+            margin-bottom: 0;
+            line-height: 1.5;
+        }
+
+    /* Search Form Card */
+    .med-search-card {
+        background: #FFFFFF;
+        padding: 24px;
+        border-radius: 20px;
+        border: 1px solid var(--med-card-border);
+        box-shadow: 0 10px 30px rgba(2, 132, 199, 0.06);
+        max-width: 750px;
+        margin: -65px auto 40px auto;
+        position: relative;
+        z-index: 10;
     }
 
-    .search-banner p {
-        font-size: 1.1rem;
-        opacity: 0.95;
-        margin-bottom: 30px;
-        line-height: 1.6;
+    .med-input-group {
+        border: 1px solid var(--med-card-border);
+        border-radius: 14px;
+        overflow: hidden;
+        background-color: var(--med-bg-subtle);
+        transition: all 0.2s ease;
     }
 
-    .search-form {
-        background: white;
-        padding: 30px;
-        border-radius: 12px;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-        max-width: 700px;
-        margin: 0 auto;
-    }
+        .med-input-group:focus-within {
+            border-color: var(--med-primary);
+            background-color: #FFFFFF;
+            box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.12);
+        }
 
-    .search-input-group {
-        display: flex;
-        gap: 10px;
-        flex-wrap: wrap;
-    }
+        .med-input-group .input-group-text {
+            background-color: transparent;
+            border: none;
+            color: var(--med-text-muted);
+            padding-left: 1rem;
+            padding-right: 0.5rem;
+        }
 
-    .search-input-group input {
-        flex: 1;
-        min-width: 250px;
-        padding: 12px 16px;
-        border: 2px solid #e2e8f0;
-        border-radius: 8px;
-        font-size: 0.95rem;
-        transition: all 0.3s ease;
-    }
+        .med-input-group .form-control {
+            background-color: transparent;
+            border: none;
+            color: var(--med-text-main);
+            font-weight: 500;
+            padding: 0.75rem 1rem 0.75rem 0;
+        }
 
-    .search-input-group input:focus {
-        outline: none;
-        border-color: #667eea;
-        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-    }
+            .med-input-group .form-control:focus {
+                background-color: transparent;
+                box-shadow: none;
+            }
 
-    .search-btn {
-        padding: 12px 32px;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
+    /* Buttons */
+    .btn-med-primary {
+        background-color: var(--med-primary);
+        color: #FFFFFF;
         border: none;
-        border-radius: 8px;
+        border-radius: 12px;
         font-weight: 700;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        min-width: 120px;
+        padding: 0.75rem 1.5rem;
+        transition: all 0.25s ease;
+        white-space: nowrap;
     }
 
-    .search-btn:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 16px rgba(102, 126, 234, 0.4);
+        .btn-med-primary:hover {
+            background-color: var(--med-primary-hover);
+            color: #FFFFFF;
+            box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
+        }
+
+    .btn-med-outline {
+        border: 1px solid var(--med-card-border);
+        background-color: #FFFFFF;
+        color: var(--med-text-muted);
+        border-radius: 12px;
+        font-weight: 600;
+        padding: 0.75rem 1.25rem;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
     }
 
-    .clear-btn {
-        padding: 12px 24px;
-        background: white;
-        color: #667eea;
-        border: 2px solid #667eea;
-        border-radius: 8px;
-        font-weight: 700;
-        cursor: pointer;
-        transition: all 0.3s ease;
-    }
+        .btn-med-outline:hover {
+            background-color: var(--med-bg-subtle);
+            color: var(--med-text-main);
+            border-color: #CBD5E1;
+        }
 
-    .clear-btn:hover {
-        background: #667eea;
-        color: white;
-    }
-
-    /* Doctor Cards Grid */
-    .doctors-container {
-        padding: 40px 20px;
-    }
-
+    /* Filter Info */
     .filter-info {
         text-align: center;
         margin-bottom: 30px;
     }
 
-    .filter-info h3 {
-        color: #333;
-        font-weight: 700;
-        margin-bottom: 10px;
-    }
+        .filter-info h3 {
+            color: var(--med-text-main);
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-bottom: 6px;
+        }
 
-    .filter-info p {
-        color: #666;
-        margin: 0;
-    }
+        .filter-info p {
+            color: var(--med-text-muted);
+            margin: 0;
+            font-size: 0.95rem;
+        }
 
+    /* Doctor Cards Grid */
     .doctors-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-        gap: 30px;
-        margin-top: 30px;
+        gap: 24px;
+        margin-top: 20px;
     }
 
     .doctor-card {
-        background: white;
-        border: none;
-        border-radius: 16px;
+        background: #FFFFFF;
+        border: 1px solid var(--med-card-border);
+        border-radius: 20px;
         overflow: hidden;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-        transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-        cursor: pointer;
+        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        display: flex;
+        flex-direction: column;
     }
 
-    .doctor-card:hover {
-        transform: translateY(-12px);
-        box-shadow: 0 20px 48px rgba(102, 126, 234, 0.2);
-    }
+        .doctor-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 32px rgba(2, 132, 199, 0.12);
+            border-color: var(--med-border);
+        }
 
     .doctor-avatar-container {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        height: 180px;
+        background: linear-gradient(135deg, var(--med-light-blue) 0%, #E0F2FE 100%);
+        height: 140px;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 60px;
+        font-size: 3.5rem;
+        border-bottom: 1px solid var(--med-card-border);
     }
 
     .doctor-info {
-        padding: 25px;
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
     }
 
     .doctor-name {
-        font-size: 1.3rem;
-        font-weight: 800;
-        color: #0f172a;
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--med-text-main);
         margin-bottom: 8px;
-        display: flex;
-        align-items: center;
-        gap: 8px;
     }
 
     .doctor-specialty {
         display: inline-block;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
-        padding: 6px 14px;
+        background-color: var(--med-light-blue);
+        color: var(--med-primary);
+        border: 1px solid var(--med-border);
+        padding: 4px 12px;
         border-radius: 20px;
-        font-size: 0.8rem;
-        font-weight: 700;
-        margin-bottom: 15px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        margin-bottom: 16px;
+        align-self: flex-start;
     }
 
     .doctor-contact {
-        margin-bottom: 15px;
+        margin-bottom: 20px;
+        flex: 1;
     }
 
     .contact-item {
         display: flex;
         align-items: center;
-        gap: 10px;
-        color: #64748b;
-        font-size: 0.9rem;
-        margin-bottom: 8px;
+        gap: 8px;
+        color: var(--med-text-muted);
+        font-size: 0.88rem;
+        margin-bottom: 6px;
     }
 
-    .contact-item strong {
-        color: #0f172a;
-    }
+        .contact-item strong {
+            color: var(--med-text-main);
+        }
 
-    .contact-item i {
-        color: #667eea;
-        font-size: 1.1rem;
-    }
+        .contact-item i {
+            color: var(--med-primary);
+        }
 
     .doctor-actions {
         display: flex;
-        gap: 10px;
+        gap: 8px;
         padding-top: 15px;
-        border-top: 1px solid #f0f0f0;
+        border-top: 1px solid #F1F5F9;
+        margin-top: auto;
     }
 
     .btn-datlich, .btn-xemchi {
         flex: 1;
-        padding: 10px;
-        border: none;
-        border-radius: 8px;
-        font-weight: 700;
+        padding: 9px 12px;
+        border-radius: 12px;
+        font-weight: 600;
         cursor: pointer;
-        transition: all 0.3s ease;
+        transition: all 0.2s ease;
         text-align: center;
         text-decoration: none;
-        display: inline-block;
-        font-size: 0.9rem;
+        font-size: 0.85rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
     }
 
     .btn-datlich {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
+        background-color: var(--med-primary);
+        color: #FFFFFF;
+        border: none;
     }
 
-    .btn-datlich:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 12px rgba(102, 126, 234, 0.3);
-    }
+        .btn-datlich:hover {
+            background-color: var(--med-primary-hover);
+            color: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.2);
+        }
 
     .btn-xemchi {
-        background: #f0f0f0;
-        color: #667eea;
-        border: 1px solid #e2e8f0;
+        background-color: var(--med-bg-subtle);
+        color: var(--med-primary);
+        border: 1px solid var(--med-card-border);
     }
 
-    .btn-xemchi:hover {
-        background: #667eea;
-        color: white;
-    }
+        .btn-xemchi:hover {
+            background-color: var(--med-light-blue);
+            color: var(--med-primary-hover);
+            border-color: var(--med-border);
+        }
 
+    /* No Results Section */
     .no-results {
         text-align: center;
-        padding: 60px 20px;
+        padding: 50px 20px;
+        background: #FFFFFF;
+        border: 1px solid var(--med-card-border);
+        border-radius: 20px;
+        max-width: 600px;
+        margin: 20px auto;
+        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
     }
 
     .no-results-icon {
-        font-size: 4rem;
-        margin-bottom: 20px;
-        opacity: 0.5;
+        font-size: 3rem;
+        margin-bottom: 16px;
     }
 
     .no-results-text {
-        font-size: 1.2rem;
-        color: #666;
-        margin-bottom: 30px;
+        font-size: 1.05rem;
+        color: var(--med-text-muted);
+        margin-bottom: 24px;
     }
 
     .no-results-button {
-        padding: 12px 32px;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
-        border: none;
-        border-radius: 8px;
+        padding: 10px 24px;
+        background-color: var(--med-primary);
+        color: #FFFFFF;
+        border-radius: 12px;
         font-weight: 700;
-        cursor: pointer;
         text-decoration: none;
         display: inline-block;
+        transition: all 0.2s ease;
     }
 
+        .no-results-button:hover {
+            background-color: var(--med-primary-hover);
+            color: #FFFFFF;
+        }
+
     @@media (max-width: 768px) {
-        .search-banner h1 {
-            font-size: 2rem;
+        .med-search-banner h1 {
+            font-size: 1.8rem;
         }
 
-        .search-banner p {
-            font-size: 0.95rem;
-        }
-
-        .search-input-group {
-            flex-direction: column;
-        }
-
-        .search-input-group input {
-            width: 100%;
-            min-width: auto;
-        }
-
-        .search-btn {
-            width: 100%;
+        .med-search-card {
+            margin: -30px 15px 30px 15px;
+            padding: 18px;
         }
 
         .doctors-grid {
             grid-template-columns: 1fr;
         }
-
-        .doctor-card {
-            max-width: 100%;
-        }
-
-        .doctor-actions {
-            flex-direction: column;
-        }
-
-        .btn-datlich, .btn-xemchi {
-            width: 100%;
-        }
     }
 </style>
 
 <!-- Search Banner -->
-<div class="search-banner">
+<div class="med-search-banner">
     <h1>🔍 Tra Cứu Bác Sĩ</h1>
-    <p>Tìm kiếm bác sĩ chuyên khoa phù hợp với nhu cầu của bạn</p>
+    <p>Tìm kiếm nhanh chóng đội ngũ chuyên gia, bác sĩ y khoa giàu kinh nghiệm</p>
 </div>
 
 <!-- Search Form -->
 <div class="container">
-    <div class="search-form">
-        <form asp-action="TraCuu" method="get" class="search-input-group">
-            <input type="text" name="searchString" class="form-control"
-                   placeholder="Nhập tên bác sĩ hoặc chuyên khoa..."
-                   value="@ViewBag.SearchString" />
-            <button type="submit" class="search-btn">🔍 Tìm Kiếm</button>
-            @if (!string.IsNullOrEmpty(ViewBag.SearchString))
-            {
-                <a asp-action="TraCuu" class="clear-btn">Xóa Bộ Lọc</a>
-            }
+    <div class="med-search-card">
+        <form asp-action="TraCuu" method="get" class="row g-2 align-items-center">
+            <div class="col-md-8 col-lg-9">
+                <div class="input-group med-input-group">
+                    <span class="input-group-text">🔍</span>
+                    <input type="text" name="searchString" class="form-control"
+                           placeholder="Nhập tên bác sĩ hoặc chuyên khoa..."
+                           value="@ViewBag.SearchString" />
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-3 d-flex gap-2">
+                <button type="submit" class="btn btn-med-primary w-100">Tìm Kiếm</button>
+                @if (!string.IsNullOrEmpty(ViewBag.SearchString))
+                {
+                    <a asp-action="TraCuu" class="btn btn-med-outline" title="Xóa bộ lọc">✕</a>
+                }
+            </div>
         </form>
     </div>
 </div>
 
 <!-- Results Section -->
-<div class="container doctors-container">
+<div class="container pb-5">
     @if (Model.Any())
     {
         <div class="filter-info">
             <h3>✓ Tìm Thấy Bác Sĩ Phù Hợp</h3>
-            <p>Tìm thấy @Model.Count() bác sĩ
+            <p>
+                Đã tìm thấy @Model.Count() bác sĩ
                 @if (!string.IsNullOrEmpty(ViewBag.SearchString))
                 {
-                    <span>khớp với "<strong>@ViewBag.SearchString</strong>"</span>
+                    <span>khớp với từ khóa "<strong>@ViewBag.SearchString</strong>"</span>
                 }
             </p>
         </div>
@@ -362,7 +403,7 @@
                                 <div class="contact-item">
                                     <i class="bi bi-envelope-fill"></i>
                                     <strong>Email:</strong>
-                                    <span>@doctor.Email</span>
+                                    <span class="text-truncate">@doctor.Email</span>
                                 </div>
                             }
 
@@ -370,16 +411,20 @@
                             {
                                 <div class="contact-item">
                                     <i class="bi bi-telephone-fill"></i>
-                                    <strong>Điện Thoại:</strong>
+                                    <strong>Điện thoại:</strong>
                                     <span>@doctor.SoDienThoai</span>
                                 </div>
                             }
                         </div>
 
                         <div class="doctor-actions">
-                            <a asp-controller="DatLich" asp-action="Index" asp-route-bacSiId="@doctor.Id" 
-                               class="btn-datlich">📋 Đặt Lịch</a>
-                            <a asp-action="Details" asp-route-id="@doctor.Id" class="btn-xemchi">Xem Chi Tiết</a>
+                            <a asp-controller="DatLich" asp-action="Index" asp-route-bacSiId="@doctor.Id"
+                               class="btn-datlich">
+                                📋 Đặt Lịch
+                            </a>
+                            <a asp-action="Details" asp-route-id="@doctor.Id" class="btn-xemchi">
+                                Xem Chi Tiết
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -389,18 +434,18 @@
     else
     {
         <div class="no-results">
-            <div class="no-results-icon">😔</div>
+            <div class="no-results-icon">🩺</div>
             <div class="no-results-text">
                 @if (!string.IsNullOrEmpty(ViewBag.SearchString))
                 {
-                    <p>Không tìm thấy bác sĩ nào khớp với "<strong>@ViewBag.SearchString</strong>"</p>
+                    <p class="mb-0">Không tìm thấy bác sĩ nào khớp với từ khóa "<strong>@ViewBag.SearchString</strong>"</p>
                 }
                 else
                 {
-                    <p>Chưa có bác sĩ nào trong hệ thống</p>
+                    <p class="mb-0">Hiện tại chưa có thông tin bác sĩ nào trong hệ thống.</p>
                 }
             </div>
-            <a asp-action="TraCuu" class="no-results-button">🔄 Xem Tất Cả</a>
+            <a asp-action="TraCuu" class="no-results-button">🔄 Xem Tất Cả Bác Sĩ</a>
         </div>
     }
 </div>

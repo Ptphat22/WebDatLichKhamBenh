@@ -1,30 +1,149 @@
 ﻿@model datLichKhamBenh.Models.ChuyenKhoa
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Chi Tiết Chuyên Khoa";
 }
 
-<h1>Details</h1>
+<style>
+    /* Biến màu chủ đạo Modern Minimalist Medical */
+    :root {
+        --med-primary: #0284C7;
+        --med-primary-hover: #0369A1;
+        --med-light-blue: #F0F9FF;
+        --med-border: #BAE6FD;
+        --med-card-border: #E2E8F0;
+        --med-text-main: #0F172A;
+        --med-text-muted: #64748B;
+    }
 
-<div>
-    <h4>ChuyenKhoa</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.TenChuyenKhoa)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.TenChuyenKhoa)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.MoTa)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.MoTa)
-        </dd>
-    </dl>
-</div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+    /* Header Banner Styling */
+    .med-header-card {
+        background: linear-gradient(135deg, #FFFFFF 0%, var(--med-light-blue) 100%);
+        border: 1px solid var(--med-card-border);
+        border-radius: 20px;
+    }
+
+    /* Buttons */
+    .btn-med-primary {
+        background-color: var(--med-primary);
+        color: #FFFFFF;
+        border: none;
+        border-radius: 12px;
+        font-weight: 600;
+        transition: all 0.25s ease;
+    }
+
+        .btn-med-primary:hover {
+            background-color: var(--med-primary-hover);
+            color: #FFFFFF;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25);
+        }
+
+    .btn-med-outline {
+        border: 1px solid var(--med-card-border);
+        color: var(--med-text-muted);
+        background-color: #FFFFFF;
+        border-radius: 12px;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+
+        .btn-med-outline:hover {
+            background-color: #F8FAFC;
+            color: var(--med-text-main);
+        }
+
+    /* Avatar Container */
+    .avatar-icon-lg {
+        width: 56px;
+        height: 56px;
+        background-color: var(--med-light-blue);
+        color: var(--med-primary);
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+    }
+
+    /* Info Content Box */
+    .med-info-box {
+        background-color: #F8FAFC;
+        border: 1px solid var(--med-card-border);
+        border-radius: 16px;
+    }
+</style>
+
+<div class="container py-4">
+    <!-- Header Banner -->
+    <div class="med-header-card p-4 shadow-sm mb-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+        <div>
+            <div class="d-flex align-items-center gap-2 mb-1">
+                <span class="badge px-3 py-1.5 rounded-pill fw-semibold text-uppercase" style="background-color: #E0F2FE; color: var(--med-primary); font-size: 0.75rem; letter-spacing: 0.5px;">
+                    🏥 Thông Tin Chi Tiết
+                </span>
+            </div>
+            <h3 class="fw-bold mb-1" style="color: var(--med-text-main);">Chi Tiết Chuyên Khoa</h3>
+            <p class="mb-0 small" style="color: var(--med-text-muted);">
+                Xem đầy đủ thông tin định danh và mô tả chức năng của chuyên khoa khám bệnh
+            </p>
+        </div>
+    </div>
+
+    <!-- Main Details Card -->
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4" style="border: 1px solid var(--med-card-border) !important;">
+                <!-- Line trang trí màu xanh chủ đạo -->
+                <div style="height: 4px; background-color: var(--med-primary);"></div>
+
+                <div class="card-body p-4 p-md-5">
+
+                    <!-- Header Overview -->
+                    <div class="d-flex align-items-center gap-3 mb-4 pb-3 border-bottom" style="border-color: #F1F5F9 !important;">
+                        <div class="avatar-icon-lg flex-shrink-0">
+                            🩺
+                        </div>
+                        <div class="overflow-hidden">
+                            <span class="small fw-semibold text-uppercase" style="color: var(--med-text-muted); font-size: 0.75rem;">Chuyên Khoa</span>
+                            <h3 class="fw-bold mb-0 text-truncate" style="color: var(--med-text-main);">@Html.DisplayFor(model => model.TenChuyenKhoa)</h3>
+                            <span class="badge px-2.5 py-1 rounded-2 fw-medium mt-1" style="background-color: #F1F5F9; color: var(--med-text-muted); font-size: 0.75rem;">
+                                Mã ID: #@Model?.Id
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Description Box -->
+                    <div class="med-info-box p-4 mb-4">
+                        <h6 class="fw-bold mb-2 d-flex align-items-center gap-2" style="color: var(--med-text-main);">
+                            <span>📝</span> Mô Tả Chuyên Khoa
+                        </h6>
+                        @if (!string.IsNullOrEmpty(Model?.MoTa))
+                        {
+                            <p class="mb-0 small lh-base" style="color: var(--med-text-muted);">
+                                @Html.DisplayFor(model => model.MoTa)
+                            </p>
+                        }
+                        else
+                        {
+                            <span class="fst-italic small" style="color: var(--med-text-muted);">Chưa có thông tin mô tả chi tiết cho chuyên khoa này.</span>
+                        }
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-flex align-items-center justify-content-between pt-3 border-top gap-2" style="border-color: #F1F5F9 !important;">
+                        <a asp-action="Index" class="btn btn-med-outline px-4 py-2.5 d-inline-flex align-items-center gap-2">
+                            &leftarrow; Quay Lại Danh Sách
+                        </a>
+
+                        <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-med-primary px-4 py-2.5 d-inline-flex align-items-center gap-2">
+                            <span>✏️</span> Chỉnh Sửa
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
 </div>

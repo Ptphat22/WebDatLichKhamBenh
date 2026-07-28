@@ -1,5 +1,22 @@
 ﻿@{
     ViewData["Title"] = "Trang chủ";
+    // Tự động phân chia Layout dựa trên quyền của tài khoản đang đăng nhập
+    if (User.IsInRole("Admin"))
+    {
+        Layout = "_Layout"; // Hoặc layout dành riêng cho Admin của bạn
+    }
+    else if (User.IsInRole("Doctor"))
+    {
+        Layout = "_BacSiLayout"; // Layout chuyên biệt của bác sĩ
+    }
+    else if (User.IsInRole("Patient"))
+    {
+        Layout = "_BenhNhanLayout"; // Layout chuyên biệt của bác sĩ
+    }
+    else
+    {
+        Layout = "_Layout"; // Mặc định chung
+    }
 }
 
 <div class="medical-banner-wrapper">
@@ -66,7 +83,7 @@
 
         </div>
     </div>
-</div> 
+</div>
 
 <!-- SECTION: Quick Actions - Đặt Lịch và Tra Cứu Bác Sĩ -->
 <section class="quick-actions-section">
@@ -113,7 +130,8 @@
 
         <div class="row g-4">
             <div class="col-md-3 col-sm-6">
-                <a asp-controller="ChuyenKhoa" asp-action="Detail" asp-route-id="1" class="text-decoration-none">
+                <!-- ĐÃ SỬA: ChuyênKhoa thành ChuyênKhoas, Detail thành Details -->
+                <a asp-controller="ChuyenKhoas" asp-action="Details" asp-route-id="1" class="text-decoration-none">
                     <div class="specialty-card">
                         <div class="specialty-icon">
                             <i class="bi bi-heart-pulse-fill"></i>
@@ -125,7 +143,7 @@
             </div>
 
             <div class="col-md-3 col-sm-6">
-                <a asp-controller="ChuyenKhoa" asp-action="Detail" asp-route-id="2" class="text-decoration-none">
+                <a asp-controller="ChuyenKhoas" asp-action="Details" asp-route-id="2" class="text-decoration-none">
                     <div class="specialty-card">
                         <div class="specialty-icon">
                             <i class="bi bi-activity"></i>
@@ -137,7 +155,7 @@
             </div>
 
             <div class="col-md-3 col-sm-6">
-                <a asp-controller="ChuyenKhoa" asp-action="Detail" asp-route-id="3" class="text-decoration-none">
+                <a asp-controller="ChuyenKhoas" asp-action="Details" asp-route-id="3" class="text-decoration-none">
                     <div class="specialty-card">
                         <div class="specialty-icon">
                             <i class="bi bi-emoji-smile-fill"></i>
@@ -149,7 +167,7 @@
             </div>
 
             <div class="col-md-3 col-sm-6">
-                <a asp-controller="ChuyenKhoa" asp-action="Detail" asp-route-id="4" class="text-decoration-none">
+                <a asp-controller="ChuyenKhoas" asp-action="Details" asp-route-id="4" class="text-decoration-none">
                     <div class="specialty-card">
                         <div class="specialty-icon">
                             <i class="bi bi-eye-fill"></i>
@@ -162,7 +180,8 @@
         </div>
 
         <div class="text-center mt-5">
-            <a asp-controller="ChuyenKhoa" asp-action="Index" class="btn btn-outline-custom">
+            <!-- ĐÃ SỬA: ChuyênKhoa thành ChuyênKhoas -->
+            <a asp-controller="ChuyenKhoas" asp-action="Index" class="btn btn-outline-custom">
                 Xem Tất Cả Chuyên Khoa <i class="bi bi-arrow-right ms-1"></i>
             </a>
         </div>

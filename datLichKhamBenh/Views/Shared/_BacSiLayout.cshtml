@@ -1,0 +1,108 @@
+﻿@inject datLichKhamBenh.Data.datLichKhamBenhContext _context
+@using Microsoft.EntityFrameworkCore
+
+@{
+    // Tự động tìm ID của bác sĩ dựa trên tên đăng nhập hiện tại
+    var currentUserName = User.Identity != null ? User.Identity.Name : null;
+    int currentDoctorId = 0;
+
+    if (!string.IsNullOrEmpty(currentUserName))
+    {
+        var doctorEntity = await _context.BacSi
+            .Include(b => b.TaiKhoan)
+            .FirstOrDefaultAsync(b => b.TaiKhoan.TenDangNhap == currentUserName);
+
+        if (doctorEntity != null)
+        {
+            currentDoctorId = doctorEntity.Id;
+        }
+    }
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Cổng Bác Sĩ | datLichKhamBenh</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/datLichKhamBenh.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow">
+            <div class="container-fluid px-lg-5">
+                <a class="navbar-brand fw-bold text-primary fs-4" asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-hospital-fill me-1"></i>ĐẶT LỊCH KHÁM BỆNH
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <!-- Menu dành riêng cho Bác Sĩ -->
+                    <ul class="navbar-nav flex-grow-1 ms-lg-4">
+                        <li class="nav-item">
+                            <a class="nav-link text-primary fw-bold" asp-controller="Home" asp-action="Index">Trang Chủ</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-primary fw-bold" asp-controller="LichLamViecs" asp-action="Index">Lịch Làm Việc</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-primary fw-bold" asp-controller="LichHens" asp-action="LichHenCuaToi">Lịch Hẹn Của Tôi</a>
+                        </li>
+
+                        <!-- Sửa Hồ Sơ chuyển lên menu chính, nằm cạnh Lịch Hẹn Của Tôi -->
+                        @if (currentDoctorId > 0)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-primary fw-bold" asp-controller="BacSis" asp-action="Edit" asp-route-id="@currentDoctorId">
+                                    <i class="bi bi-pencil-square me-1"></i>Sửa Hồ Sơ
+                                </a>
+                            </li>
+                        }
+                    </ul>
+
+                    <!-- Khu vực Hiển thị tên tài khoản & Đăng xuất -->
+                    <ul class="navbar-nav align-items-center gap-2">
+                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                        {
+                            <li class="nav-item">
+                                <span class="text-primary fw-bold"><i class="bi bi-person-badge-fill me-1"></i>BS. @User.Identity.Name</span>
+                            </li>
+                            <li class="nav-item">
+                                <a class="btn btn-outline-danger btn-sm px-3 rounded-pill" asp-controller="XacThuc" asp-action="DangXuat">Đăng xuất</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Nội dung chính tràn viền -->
+    <main role="main" class="flex-grow-1">
+        @RenderBody()
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-top footer text-muted bg-white py-3 mt-auto">
+        <div class="container text-center text-md-start">
+            <div class="d-flex justify-content-between align-items-center flex-column flex-md-row">
+                <div>
+                    &copy; 2026 - <strong class="text-primary">datLichKhamBenh</strong> - Cổng Thông Tin Y Tế Bác Sĩ
+                </div>
+                <div>
+                    <a asp-controller="Home" asp-action="Privacy" class="text-decoration-none text-muted">Chính sách bảo mật</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)</body>
+</html>

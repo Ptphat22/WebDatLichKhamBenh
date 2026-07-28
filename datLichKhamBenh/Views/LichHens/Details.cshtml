@@ -4,51 +4,154 @@
     ViewData["Title"] = "Chi Tiết Lịch Hẹn";
 }
 
+<!-- CDN Bootstrap 5 & Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+
 <div class="container py-4">
-    <div class="card shadow col-md-8 mx-auto">
-        <div class="card-header bg-primary text-white">
-            <h4 class="mb-0">CHI TIẾT LỊCH HẸN KHÁM #@Model.Id</h4>
+    <!-- Header / Hero Section -->
+    <div class="p-4 mb-4 bg-light rounded-4 shadow-sm border border-0 position-relative overflow-hidden" style="background: linear-gradient(135deg, #e8f5e9 0%, #e0f2f1 100%);">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <span class="badge bg-success-subtle text-success border border-success-subtle mb-2 px-3 py-2 rounded-pill fw-semibold">
+                    <i class="bi bi-shield-check me-1"></i> Hệ thống Y tế
+                </span>
+                <h2 class="fw-bold text-dark mb-1">Chi Tiết Lịch Hẹn Khám</h2>
+                <p class="text-muted mb-0">Thông tin chi tiết cuộc hẹn khám bệnh của bệnh nhân và trạng thái xử lý.</p>
+            </div>
+            <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                <a asp-action="Index" class="btn btn-outline-secondary btn-md px-4 py-2 rounded-pill shadow-sm fw-medium d-inline-flex align-items-center gap-2">
+                    <i class="bi bi-arrow-left"></i>
+                    <span>Quay lại danh sách</span>
+                </a>
+            </div>
         </div>
-        <div class="card-body">
-            <dl class="row mb-0">
-                <dt class="col-sm-4">Bệnh Nhân:</dt>
-                <dd class="col-sm-8 fw-bold text-dark">@(Model.BenhNhan != null ? Model.BenhNhan.HoTen : "N/A")</dd>
+    </div>
 
-                <dt class="col-sm-4">Bác Sĩ Khám:</dt>
-                <dd class="col-sm-8 text-primary fw-bold">@(Model.BacSi != null ? Model.BacSi.HoTen : "N/A")</dd>
+    <!-- Main Content: Detailed Card UI -->
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 hover-shadow transition-all overflow-hidden">
+                <div class="card-body p-4 p-md-5">
 
-                <dt class="col-sm-4">Ngày Hẹn:</dt>
-                <dd class="col-sm-8">@Model.NgayHen.ToString("dd/MM/yyyy")</dd>
+                    <!-- Header Icon & Title -->
+                    <div class="text-center mb-4">
+                        <div class="rounded-circle bg-success-subtle text-success d-inline-flex align-items-center justify-content-center fw-bold display-6 mb-3 shadow-sm" style="width: 80px; height: 80px;">
+                            <i class="bi bi-file-earmark-medical"></i>
+                        </div>
+                        <h3 class="fw-bold text-dark mb-1">Thẻ Thông Tin Lịch Hẹn</h3>
+                        <span class="badge rounded-pill bg-light text-secondary border px-3 py-1">
+                            Mã lịch hẹn: #@Model?.Id
+                        </span>
+                    </div>
 
-                <dt class="col-sm-4">Giờ Hẹn:</dt>
-                <dd class="col-sm-8 text-danger fw-bold">@Model.GioHen.ToString(@"hh\:mm")</dd>
+                    <hr class="text-muted opacity-25 my-4" />
 
-                <dt class="col-sm-4">Ghi Chú / Triệu Chứng:</dt>
-                <dd class="col-sm-8">@(string.IsNullOrEmpty(Model.GhiChu) ? "Không có ghi chú" : Model.GhiChu)</dd>
+                    <!-- Details List -->
+                    <div class="d-flex flex-column gap-3 mb-4">
+                        <div class="p-3 rounded-3 bg-light d-flex justify-content-between align-items-center">
+                            <span class="text-muted small fw-medium">
+                                <i class="bi bi-person me-2 text-success"></i>Bệnh nhân
+                            </span>
+                            <span class="fw-bold text-dark">
+                                @(Model?.BenhNhan != null ? Model.BenhNhan.HoTen : "N/A")
+                            </span>
+                        </div>
 
-                <dt class="col-sm-4">Trạng Thái:</dt>
-                <dd class="col-sm-8">
-                    @if (Model.TrangThai == "Chờ duyệt" || Model.TrangThai == "Chờ xác nhận")
-                    {
-                        <span class="badge bg-warning text-dark">@Model.TrangThai</span>
-                    }
-                    else if (Model.TrangThai == "Đã duyệt")
-                    {
-                        <span class="badge bg-primary">Đã duyệt</span>
-                    }
-                    else if (Model.TrangThai == "Đã khám")
-                    {
-                        <span class="badge bg-success">Đã khám</span>
-                    }
-                    else
-                    {
-                        <span class="badge bg-danger">@Model.TrangThai</span>
-                    }
-                </dd>
-            </dl>
-        </div>
-        <div class="card-footer text-end">
-            <a asp-action="Index" class="btn btn-secondary">Quay lại danh sách</a>
+                        <div class="p-3 rounded-3 bg-light d-flex justify-content-between align-items-center">
+                            <span class="text-muted small fw-medium">
+                                <i class="bi bi-person-badge me-2 text-success"></i>Bác sĩ khám
+                            </span>
+                            <span class="fw-bold text-dark">
+                                @(Model?.BacSi != null ? Model.BacSi.HoTen : "N/A")
+                            </span>
+                        </div>
+
+                        <div class="p-3 rounded-3 bg-light d-flex justify-content-between align-items-center">
+                            <span class="text-muted small fw-medium">
+                                <i class="bi bi-calendar-event me-2 text-success"></i>Ngày hẹn
+                            </span>
+                            <span class="fw-semibold text-dark">
+                                @Model?.NgayHen.ToString("dd/MM/yyyy")
+                            </span>
+                        </div>
+
+                        <div class="p-3 rounded-3 bg-light d-flex justify-content-between align-items-center">
+                            <span class="text-muted small fw-medium">
+                                <i class="bi bi-clock me-2 text-success"></i>Giờ hẹn
+                            </span>
+                            <span class="fw-semibold text-dark font-monospace">
+                                @Model?.GioHen.ToString(@"hh\:mm")
+                            </span>
+                        </div>
+
+                        <div class="p-3 rounded-3 bg-light d-flex justify-content-between align-items-center">
+                            <span class="text-muted small fw-medium">
+                                <i class="bi bi-chat-left-text me-2 text-success"></i>Ghi chú / Triệu chứng
+                            </span>
+                            <span class="text-dark small fw-medium">
+                                @(string.IsNullOrEmpty(Model?.GhiChu) ? "Không có ghi chú" : Model.GhiChu)
+                            </span>
+                        </div>
+
+                        <div class="p-3 rounded-3 bg-light d-flex justify-content-between align-items-center">
+                            <span class="text-muted small fw-medium">
+                                <i class="bi bi-info-circle me-2 text-success"></i>Trạng thái
+                            </span>
+                            <div>
+                                @if (Model?.TrangThai == "Chờ duyệt" || Model?.TrangThai == "Chờ xác nhận")
+                                {
+                                    <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-pill px-3 py-2">
+                                        <i class="bi bi-hourglass-split me-1"></i>@Model.TrangThai
+                                    </span>
+                                }
+                                else if (Model?.TrangThai == "Đã duyệt")
+                                {
+                                    <span class="badge bg-info-subtle text-info-emphasis border border-info-subtle rounded-pill px-3 py-2">
+                                        <i class="bi bi-check2-circle me-1"></i>Đã duyệt
+                                    </span>
+                                }
+                                else if (Model?.TrangThai == "Đã khám")
+                                {
+                                    <span class="badge bg-success-subtle text-success-emphasis border border-success-subtle rounded-pill px-3 py-2">
+                                        <i class="bi bi-check-all me-1"></i>Đã khám
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger-subtle text-danger-emphasis border border-danger-subtle rounded-pill px-3 py-2">
+                                        <i class="bi bi-x-circle me-1"></i>@Model?.TrangThai
+                                    </span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="pt-4 mt-2 d-flex justify-content-end gap-2 border-top border-light">
+                        <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-primary rounded-pill px-4 py-2 d-inline-flex align-items-center gap-2 shadow-sm">
+                            <i class="bi bi-pencil"></i>
+                            <span>Chỉnh sửa</span>
+                        </a>
+                        <a asp-action="Index" class="btn btn-light rounded-pill px-4 py-2 d-inline-flex align-items-center gap-2 border">
+                            <i class="bi bi-x-circle"></i>
+                            <span>Đóng</span>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
         </div>
     </div>
 </div>
+
+<style>
+    .transition-all {
+        transition: all 0.25s ease-in-out;
+    }
+
+    .hover-shadow:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 24px rgba(0,0,0,0.08) !important;
+    }
+</style>

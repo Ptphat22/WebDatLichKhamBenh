@@ -1,59 +1,256 @@
 ﻿@model IEnumerable<datLichKhamBenh.Models.BenhNhan>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Danh Sách Bệnh Nhân";
 }
 
-<h1>Index</h1>
+<style>
+    /* Biến màu chủ đạo Modern Minimalist Medical */
+    :root {
+        --med-primary: #0284C7;
+        --med-primary-hover: #0369A1;
+        --med-light-blue: #F0F9FF;
+        --med-border: #BAE6FD;
+        --med-card-border: #E2E8F0;
+        --med-text-main: #0F172A;
+        --med-text-muted: #64748B;
+        --med-bg-subtle: #F8FAFC;
+    }
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.HoTen)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.NgaySinh)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.GioiTinh)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.SoDienThoai)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.TaiKhoan)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.HoTen)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.NgaySinh)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.GioiTinh)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.SoDienThoai)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.TaiKhoan.Id)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+    /* Header Banner Styling */
+    .med-header-card {
+        background: linear-gradient(135deg, #FFFFFF 0%, var(--med-light-blue) 100%);
+        border: 1px solid var(--med-card-border);
+        border-radius: 20px;
+    }
+
+    /* Patient Card Styling */
+    .med-patient-card {
+        border: 1px solid var(--med-card-border);
+        border-radius: 20px;
+        transition: all 0.25s ease;
+        background-color: #FFFFFF;
+    }
+
+        .med-patient-card:hover {
+            border-color: var(--med-border);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(2, 132, 199, 0.08) !important;
+        }
+
+    /* Buttons */
+    .btn-med-primary {
+        background-color: var(--med-primary);
+        color: #FFFFFF;
+        border: none;
+        border-radius: 12px;
+        font-weight: 700;
+        transition: all 0.25s ease;
+    }
+
+        .btn-med-primary:hover {
+            background-color: var(--med-primary-hover);
+            color: #FFFFFF;
+            box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
+        }
+
+    .btn-med-light {
+        background-color: var(--med-light-blue);
+        color: var(--med-primary);
+        border: 1px solid var(--med-border);
+        border-radius: 10px;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+
+        .btn-med-light:hover {
+            background-color: var(--med-primary);
+            color: #FFFFFF;
+            border-color: var(--med-primary);
+        }
+
+    .btn-med-action {
+        border: 1px solid var(--med-card-border);
+        background-color: #FFFFFF;
+        color: var(--med-text-muted);
+        border-radius: 10px;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+
+        .btn-med-action:hover {
+            background-color: var(--med-bg-subtle);
+            color: var(--med-text-main);
+            border-color: #CBD5E1;
+        }
+
+    .btn-med-action-danger {
+        border: 1px solid #FECDD3;
+        background-color: #FFF5F5;
+        color: #EF4444;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+
+        .btn-med-action-danger:hover {
+            background-color: #EF4444;
+            color: #FFFFFF;
+            border-color: #EF4444;
+        }
+
+    /* Avatar Container */
+    .med-avatar-box {
+        width: 52px;
+        height: 52px;
+        background-color: var(--med-light-blue);
+        color: var(--med-primary);
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        flex-shrink: 0;
+    }
+
+    /* Detail Sub-box */
+    .med-detail-box {
+        background-color: var(--med-bg-subtle);
+        border: 1px solid var(--med-card-border);
+        border-radius: 14px;
+    }
+</style>
+
+<div class="container py-4">
+    <!-- Header Banner -->
+    <div class="med-header-card p-4 shadow-sm mb-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+        <div>
+            <div class="d-flex align-items-center gap-2 mb-1">
+                <span class="badge px-3 py-1.5 rounded-pill fw-semibold text-uppercase" style="background-color: #E0F2FE; color: var(--med-primary); font-size: 0.75rem; letter-spacing: 0.5px;">
+                    👥 Quản Lý Hồ Sơ
+                </span>
+            </div>
+            <h3 class="fw-bold mb-1" style="color: var(--med-text-main);">Danh Sách Bệnh Nhân</h3>
+            <p class="mb-0 small" style="color: var(--med-text-muted);">
+                Quản lý và tra cứu thông tin lý lịch, số điện thoại và tài khoản bệnh nhân trong hệ thống
+            </p>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+            <a asp-action="Create" class="btn btn-med-primary px-3.5 py-2.5 fs-7 d-inline-flex align-items-center gap-2 text-nowrap shadow-sm">
+                <span>➕</span> Thêm Bệnh Nhân Mới
+            </a>
+        </div>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="d-flex justify-content-between align-items-center mb-4 px-1">
+        <div>
+            <span class="fw-semibold small" style="color: var(--med-text-muted);">
+                Tổng cộng: <strong style="color: var(--med-primary);">@Model.Count()</strong> bệnh nhân
+            </span>
+        </div>
+    </div>
+
+    <!-- Patient Grid -->
+    @if (Model.Any())
+    {
+        <div class="row g-4">
+            @foreach (var item in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="med-patient-card shadow-sm h-100 position-relative overflow-hidden p-4 d-flex flex-column">
+                        <!-- Top Accent Line -->
+                        <div class="position-absolute top-0 start-0 end-0" style="height: 4px; background-color: var(--med-primary);"></div>
+
+                        <!-- Card Header: Avatar & Main Info -->
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="med-avatar-box">
+                                👤
+                            </div>
+                            <div class="overflow-hidden">
+                                <h5 class="fw-bold mb-1 text-truncate" style="color: var(--med-text-main);">
+                                    @Html.DisplayFor(modelItem => item.HoTen)
+                                </h5>
+                                <div>
+                                    @if (item.GioiTinh == "Nam")
+                                    {
+                                        <span class="badge px-2.5 py-1 rounded-pill fw-medium" style="background-color: #E0F2FE; color: #0284C7; border: 1px solid #BAE6FD;">♂ Nam</span>
+                                    }
+                                    else if (item.GioiTinh == "Nữ")
+                                    {
+                                        <span class="badge px-2.5 py-1 rounded-pill fw-medium" style="background-color: #FCE7F3; color: #DB2777; border: 1px solid #FBCFE8;">♀ Nữ</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge px-2.5 py-1 rounded-pill fw-medium style-badge" style="background-color: #F1F5F9; color: #64748B; border: 1px solid #E2E8F0;">
+                                            @Html.DisplayFor(modelItem => item.GioiTinh)
+                                        </span>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Details Sub-box -->
+                        <div class="med-detail-box p-3 flex-grow-1 mb-3">
+                            <div class="d-flex align-items-center gap-2 mb-2 small">
+                                <span>📅</span>
+                                <span class="fw-semibold" style="color: var(--med-text-muted);">Ngày sinh:</span>
+                                <span class="fw-medium ms-auto" style="color: var(--med-text-main);">
+                                    @item.NgaySinh.ToString("dd/MM/yyyy")
+                                </span>
+                            </div>
+
+                            <div class="d-flex align-items-center gap-2 mb-2 small">
+                                <span>📞</span>
+                                <span class="fw-semibold" style="color: var(--med-text-muted);">SĐT:</span>
+                                <span class="fw-medium ms-auto" style="color: var(--med-text-main);">
+                                    @Html.DisplayFor(modelItem => item.SoDienThoai)
+                                </span>
+                            </div>
+
+                            <div class="d-flex align-items-center gap-2 small">
+                                <span>🔑</span>
+                                <span class="fw-semibold" style="color: var(--med-text-muted);">Tài khoản ID:</span>
+                                <span class="badge ms-auto px-2 py-1 rounded-2" style="background-color: #FFFFFF; color: var(--med-text-muted); border: 1px solid var(--med-card-border);">
+                                    @(item.TaiKhoan != null ? item.TaiKhoan.Id : "Chưa liên kết")
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="pt-2 border-top d-flex align-items-center justify-content-between gap-2" style="border-color: #F1F5F9 !important;">
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-med-light px-3 py-1.5 fs-7">
+                                Chi Tiết &rarr;
+                            </a>
+
+                            <div class="d-flex align-items-center gap-1">
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-med-action px-2.5 py-1.5 fs-7" title="Chỉnh sửa">
+                                    ✏️ Sửa
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-med-action-danger px-2.5 py-1.5 fs-7" title="Xóa">
+                                    🗑️ Xóa
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <!-- Empty State Card -->
+        <div class="card border-0 shadow-sm rounded-4 text-center py-5" style="border: 1px solid var(--med-card-border) !important; background-color: #FFFFFF;">
+            <div class="card-body p-4 p-md-5">
+                <div class="display-3 mb-3" style="opacity: 0.6;">👤</div>
+                <h5 class="fw-bold mb-2" style="color: var(--med-text-main);">Chưa có danh sách bệnh nhân</h5>
+                <p class="mb-4 small" style="color: var(--med-text-muted);">Hệ thống hiện tại chưa ghi nhận dữ liệu bệnh nhân nào.</p>
+                <a asp-action="Create" class="btn btn-med-primary px-4 py-2.5 fs-6 d-inline-flex align-items-center gap-2">
+                    <span>➕</span> Thêm Bệnh Nhân Mới
+                </a>
+            </div>
+        </div>
+    }
+</div>

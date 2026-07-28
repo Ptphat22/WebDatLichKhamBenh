@@ -1,36 +1,105 @@
 ﻿@model datLichKhamBenh.Models.TaiKhoan
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Chi tiết tài khoản";
 }
 
-<h1>Details</h1>
+<!-- CDN Bootstrap 5 & Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
 
-<div>
-    <h4>TaiKhoan</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.TenDangNhap)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.TenDangNhap)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.MatKhau)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.MatKhau)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.VaiTro)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.VaiTro)
-        </dd>
-    </dl>
+<div class="container py-4">
+    <!-- Header / Hero Section -->
+    <div class="p-4 mb-4 bg-light rounded-4 shadow-sm border border-0 position-relative overflow-hidden" style="background: linear-gradient(135deg, #e8f5e9 0%, #e0f2f1 100%);">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <span class="badge bg-success-subtle text-success border border-success-subtle mb-2 px-3 py-2 rounded-pill fw-semibold">
+                    <i class="bi bi-shield-check me-1"></i> Hệ thống Y tế
+                </span>
+                <h2 class="fw-bold text-dark mb-1">Thẻ Thông Tin Tài Khoản</h2>
+                <p class="text-muted mb-0">Xem chi tiết thông tin và phân quyền của người dùng trong hệ thống.</p>
+            </div>
+            <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                <a asp-action="Index" class="btn btn-outline-secondary btn-md px-4 py-2 rounded-pill shadow-sm fw-medium d-inline-flex align-items-center gap-2">
+                    <i class="bi bi-arrow-left"></i>
+                    <span>Quay lại danh sách</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content: Detailed Card UI -->
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 hover-shadow transition-all overflow-hidden">
+                <div class="card-body p-4 p-md-5">
+
+                    <!-- Profile Header Header -->
+                    <div class="text-center mb-4">
+                        <div class="rounded-circle bg-success-subtle text-success d-inline-flex align-items-center justify-content-center fw-bold display-6 mb-3 shadow-sm" style="width: 80px; height: 80px;">
+                            @Model?.TenDangNhap?.FirstOrDefault().ToString().ToUpper()
+                        </div>
+                        <h3 class="fw-bold text-dark mb-1">@Model?.TenDangNhap</h3>
+                        <span class="badge rounded-pill bg-light text-secondary border px-3 py-1">
+                            Mã tài khoản: #@Model?.Id
+                        </span>
+                    </div>
+
+                    <hr class="text-muted opacity-25 my-4" />
+
+                    <!-- Details List -->
+                    <div class="d-flex flex-column gap-3">
+                        <div class="p-3 rounded-3 bg-light d-flex justify-content-between align-items-center">
+                            <span class="text-muted small fw-medium">
+                                <i class="bi bi-person me-2 text-success"></i>Tên đăng nhập
+                            </span>
+                            <span class="fw-bold text-dark">@Model?.TenDangNhap</span>
+                        </div>
+
+                        <div class="p-3 rounded-3 bg-light d-flex justify-content-between align-items-center">
+                            <span class="text-muted small fw-medium">
+                                <i class="bi bi-person-badge me-2 text-success"></i>Vai trò hệ thống
+                            </span>
+                            <span class="fw-semibold badge bg-info-subtle text-info-emphasis border border-info-subtle rounded-pill px-3 py-2">
+                                @Model?.VaiTro
+                            </span>
+                        </div>
+
+                        <div class="p-3 rounded-3 bg-light d-flex justify-content-between align-items-center">
+                            <span class="text-muted small fw-medium">
+                                <i class="bi bi-key me-2 text-success"></i>Mật khẩu
+                            </span>
+                            <span class="text-muted font-monospace small">
+                                ••••••••
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="pt-4 mt-2 d-flex justify-content-end gap-2 border-top border-light">
+                        <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-primary rounded-pill px-4 py-2 d-inline-flex align-items-center gap-2 shadow-sm">
+                            <i class="bi bi-pencil"></i>
+                            <span>Chỉnh sửa</span>
+                        </a>
+                        <a asp-action="Index" class="btn btn-light rounded-pill px-4 py-2 d-inline-flex align-items-center gap-2 border">
+                            <i class="bi bi-x-circle"></i>
+                            <span>Đóng</span>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
-    <a asp-action="Index">Back to List</a>
-</div>
+
+<style>
+    .transition-all {
+        transition: all 0.25s ease-in-out;
+    }
+
+    .hover-shadow:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 24px rgba(0,0,0,0.08) !important;
+    }
+</style>

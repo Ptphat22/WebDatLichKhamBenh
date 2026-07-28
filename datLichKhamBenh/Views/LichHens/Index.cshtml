@@ -4,107 +4,328 @@
     ViewData["Title"] = "Quản Lý & Duyệt Lịch Hẹn Khám";
 }
 
-<div class="container mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2 class="text-primary fw-bold">QUẢN LÝ & TÌNH TRẠNG LỊCH HẸN</h2>
-        <a asp-action="Create" class="btn btn-success fw-bold">+ Đặt Lịch Mới</a>
+<style>
+    /* Biến màu chủ đạo Modern Minimalist Medical */
+    :root {
+        --med-primary: #0284C7;
+        --med-primary-hover: #0369A1;
+        --med-light-blue: #F0F9FF;
+        --med-border: #BAE6FD;
+        --med-card-border: #E2E8F0;
+        --med-text-main: #0F172A;
+        --med-text-muted: #64748B;
+    }
+
+    /* Container & Header Styling */
+    .med-header-card {
+        background: linear-gradient(135deg, #FFFFFF 0%, var(--med-light-blue) 100%);
+        border: 1px solid var(--med-card-border);
+        border-radius: 20px;
+    }
+
+    .btn-med-primary {
+        background-color: var(--med-primary);
+        color: #FFFFFF;
+        border: none;
+        border-radius: 12px;
+        font-weight: 600;
+        transition: all 0.25s ease;
+    }
+
+        .btn-med-primary:hover {
+            background-color: var(--med-primary-hover);
+            color: #FFFFFF;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25);
+        }
+
+    /* Minimalist Table Styling */
+    .table-med {
+        --bs-table-bg: transparent;
+    }
+
+        .table-med th {
+            background-color: #F8FAFC;
+            color: var(--med-text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.6px;
+            border-bottom: 1px solid var(--med-card-border);
+        }
+
+        .table-med td {
+            border-bottom: 1px solid #F1F5F9;
+            padding-top: 1.1rem;
+            padding-bottom: 1.1rem;
+        }
+
+    /* Status Badges */
+    .status-badge-pending {
+        background-color: #FFFBEB;
+        color: #D97706;
+        border: 1px solid #FDE68A;
+    }
+
+    .status-badge-approved {
+        background-color: var(--med-light-blue);
+        color: var(--med-primary);
+        border: 1px solid var(--med-border);
+    }
+
+    .status-badge-completed {
+        background-color: #ECFDF5;
+        color: #059669;
+        border: 1px solid #A7F3D0;
+    }
+
+    .status-badge-cancelled {
+        background-color: #FEF2F2;
+        color: #DC2626;
+        border: 1px solid #FCA5A5;
+    }
+
+    /* Action Buttons */
+    .btn-action-approve {
+        background-color: #ECFDF5;
+        color: #059669;
+        border: 1px solid #A7F3D0;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+
+        .btn-action-approve:hover {
+            background-color: #059669;
+            color: #FFFFFF;
+        }
+
+    .btn-action-reject {
+        background-color: #FFFBEB;
+        color: #D97706;
+        border: 1px solid #FDE68A;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+
+        .btn-action-reject:hover {
+            background-color: #D97706;
+            color: #FFFFFF;
+        }
+
+    .btn-action-info {
+        background-color: var(--med-light-blue);
+        color: var(--med-primary);
+        border: 1px solid var(--med-border);
+        border-radius: 8px;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+
+        .btn-action-info:hover {
+            background-color: var(--med-primary);
+            color: #FFFFFF;
+        }
+
+    .btn-action-delete {
+        background-color: #FEF2F2;
+        color: #EF4444;
+        border: 1px solid #FCA5A5;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+
+        .btn-action-delete:hover {
+            background-color: #EF4444;
+            color: #FFFFFF;
+        }
+
+    .avatar-icon {
+        width: 36px;
+        height: 36px;
+        background-color: var(--med-light-blue);
+        color: var(--med-primary);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.95rem;
+    }
+</style>
+
+<div class="container py-4">
+    <!-- Header Card -->
+    <div class="med-header-card p-4 shadow-sm mb-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+            <div class="d-flex align-items-center gap-2 mb-1">
+                <span class="fs-5">📋</span>
+                <h3 class="fw-bold mb-0" style="color: var(--med-text-main);">Quản Lý & Duyệt Lịch Hẹn Khám</h3>
+            </div>
+            <p class="mb-0 small" style="color: var(--med-text-muted);">
+                Theo dõi tình trạng, xác nhận cuộc hẹn và tiếp nhận bệnh nhân khám
+            </p>
+        </div>
+        <a asp-action="Create" class="btn btn-med-primary px-4 py-2.5 d-inline-flex align-items-center gap-2">
+            <span>+</span> Đặt Lịch Mới
+        </a>
     </div>
 
+    <!-- Notification Alert -->
     @if (TempData["Message"] != null)
     {
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
-            @TempData["Message"]
+        <div class="alert border-0 shadow-sm rounded-3 mb-4 d-flex align-items-center justify-content-between p-3" style="background-color: #ECFDF5; color: #059669; border: 1px solid #A7F3D0 !important;" role="alert">
+            <div class="d-flex align-items-center gap-2">
+                <span>✅</span>
+                <span class="fw-medium">@TempData["Message"]</span>
+            </div>
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     }
 
-    <div class="card shadow-sm">
-        <div class="card-body p-0">
-            <table class="table table-bordered table-hover align-middle mb-0 text-center">
-                <thead class="table-dark">
+    <!-- Main Table Card -->
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden" style="border: 1px solid var(--med-card-border) !important;">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 table-med">
+                <thead>
                     <tr>
-                        <th>STT</th>
-                        <th>Bệnh Nhân</th>
-                        <th>Bác Sĩ Khám</th>
-                        <th>Ngày Hẹn</th>
-                        <th>Giờ Hẹn</th>
-                        <th>Lý Do Khám</th>
-                        <th>Trạng Thái</th>
-                        <th>Thao Tác</th>
+                        <th class="py-3 ps-4 text-center" style="width: 60px;">STT</th>
+                        <th class="py-3">Bệnh Nhân</th>
+                        <th class="py-3">Bác Sĩ Khám</th>
+                        <th class="py-3">Thời Gian Hẹn</th>
+                        <th class="py-3">Lý Do Khám</th>
+                        <th class="py-3 text-center">Trạng Thái</th>
+                        <th class="py-3 text-end pe-4">Thao Tác</th>
                     </tr>
                 </thead>
                 <tbody>
                     @{
                         int stt = 1;
                     }
-                    @foreach (var item in Model)
+                    @if (!Model.Any())
                     {
                         <tr>
-                            <td>@(stt++)</td>
-                            <td class="fw-bold">@(item.BenhNhan != null ? item.BenhNhan.HoTen : "Chưa cập nhật")</td>
-                            <td>@(item.BacSi != null ? item.BacSi.HoTen : "Chưa cập nhật")</td>
-                            <td>@item.NgayHen.ToString("dd/MM/yyyy")</td>
-                            <td class="text-primary fw-bold">@item.GioHen.ToString(@"hh\:mm")</td>
-                            <td>@(string.IsNullOrEmpty(item.LyDoKham) ? "-" : item.LyDoKham)</td>
-                            
-                            <!-- Cột Trạng Thái Badge -->
-                            <td>
-                                @if (item.TrangThai == "Chờ duyệt" || item.TrangThai == "Chờ xác nhận")
-                                {
-                                    <span class="badge bg-warning text-dark">@item.TrangThai</span>
-                                }
-                                else if (item.TrangThai == "Đã duyệt" || item.TrangThai == "Đã xác nhận")
-                                {
-                                    <span class="badge bg-primary">@item.TrangThai</span>
-                                }
-                                else if (item.TrangThai == "Đã khám")
-                                {
-                                    <span class="badge bg-success">@item.TrangThai</span>
-                                }
-                                else
-                                {
-                                    <span class="badge bg-danger">@item.TrangThai</span>
-                                }
-                            </td>
-
-                            <!-- Cột Thao Tác -->
-                            <td>
-                                @if (item.TrangThai == "Chờ duyệt" || item.TrangThai == "Chờ xác nhận")
-                                {
-                                    <form asp-action="CapNhatTrangThai" method="post" style="display:inline;">
-                                        @Html.AntiForgeryToken()
-                                        <input type="hidden" name="id" value="@item.Id" />
-                                        <input type="hidden" name="trangThaiMoi" value="Đã duyệt" />
-                                        <button type="submit" class="btn btn-sm btn-success fw-bold">Duyệt</button>
-                                    </form>
-
-                                    <form asp-action="CapNhatTrangThai" method="post" style="display:inline;" onsubmit="return confirm('Bạn có chắc muốn từ chối lịch hẹn này?');">
-                                        @Html.AntiForgeryToken()
-                                        <input type="hidden" name="id" value="@item.Id" />
-                                        <input type="hidden" name="trangThaiMoi" value="Từ chối" />
-                                        <button type="submit" class="btn btn-sm btn-warning fw-bold text-white">Từ chối</button>
-                                    </form>
-                                }
-                                else if (item.TrangThai == "Đã duyệt" || item.TrangThai == "Đã xác nhận")
-                                {
-                                    <form asp-action="CapNhatTrangThai" method="post" style="display:inline;">
-                                        @Html.AntiForgeryToken()
-                                        <input type="hidden" name="id" value="@item.Id" />
-                                        <input type="hidden" name="trangThaiMoi" value="Đã khám" />
-                                        <button type="submit" class="btn btn-sm btn-info text-white fw-bold">Xác nhận đã khám</button>
-                                    </form>
-                                }
-
-                                <!-- Nút Xóa dành cho các trạng thái kết thúc (Đã khám, Từ chối, Đã hủy) -->
-                                @if (item.TrangThai == "Đã khám" || item.TrangThai == "Từ chối" || item.TrangThai == "Đã hủy")
-                                {
-                                    <form asp-action="Delete" asp-route-id="@item.Id" method="post" style="display:inline;" onsubmit="return confirm('Bạn có chắc chắn muốn xóa hẳn lịch hẹn này?');">
-                                        @Html.AntiForgeryToken()
-                                        <button type="submit" class="btn btn-sm btn-danger fw-bold">Xóa</button>
-                                    </form>
-                                }
+                            <td colspan="7" class="text-center py-5">
+                                <div class="py-4">
+                                    <div class="fs-2 mb-2" style="color: var(--med-primary);">🏥</div>
+                                    <h6 class="fw-bold" style="color: var(--med-text-main);">Chưa có lịch hẹn nào</h6>
+                                    <p class="small mb-0" style="color: var(--med-text-muted);">Các cuộc hẹn mới từ bệnh nhân sẽ hiển thị tại đây.</p>
+                                </div>
                             </td>
                         </tr>
+                    }
+                    else
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <!-- STT -->
+                                <td class="ps-4 text-center fw-medium text-muted small">
+                                    @(stt++)
+                                </td>
+
+                                <!-- Bệnh nhân -->
+                                <td>
+                                    <div class="d-flex align-items-center gap-2.5">
+                                        <div class="avatar-icon">👤</div>
+                                        <span class="fw-bold fs-6" style="color: var(--med-text-main);">
+                                            @(item.BenhNhan != null ? item.BenhNhan.HoTen : "Chưa cập nhật")
+                                        </span>
+                                    </div>
+                                </td>
+
+                                <!-- Bác sĩ -->
+                                <td>
+                                    <span class="fw-semibold" style="color: var(--med-text-main);">
+                                        👨‍⚕️ @(item.BacSi != null ? item.BacSi.HoTen : "Chưa cập nhật")
+                                    </span>
+                                </td>
+
+                                <!-- Ngày & Giờ Hẹn -->
+                                <td>
+                                    <div class="d-flex flex-column gap-1">
+                                        <span class="fw-semibold text-dark fs-6">⏰ @item.GioHen.ToString(@"hh\:mm")</span>
+                                        <small style="color: var(--med-text-muted);">🗓️ @item.NgayHen.ToString("dd/MM/yyyy")</small>
+                                    </div>
+                                </td>
+
+                                <!-- Lý do khám -->
+                                <td>
+                                    <span class="small" style="color: var(--med-text-muted);">
+                                        @(string.IsNullOrEmpty(item.LyDoKham) ? "-" : item.LyDoKham)
+                                    </span>
+                                </td>
+
+                                <!-- Trạng thái Badge -->
+                                <td class="text-center">
+                                    @if (item.TrangThai == "Chờ duyệt" || item.TrangThai == "Chờ xác nhận")
+                                    {
+                                        <span class="badge status-badge-pending px-3 py-2 rounded-pill fw-medium">
+                                            ⏳ @item.TrangThai
+                                        </span>
+                                    }
+                                    else if (item.TrangThai == "Đã duyệt" || item.TrangThai == "Đã xác nhận")
+                                    {
+                                        <span class="badge status-badge-approved px-3 py-2 rounded-pill fw-medium">
+                                            ● @item.TrangThai
+                                        </span>
+                                    }
+                                    else if (item.TrangThai == "Đã khám")
+                                    {
+                                        <span class="badge status-badge-completed px-3 py-2 rounded-pill fw-medium">
+                                            ✓ @item.TrangThai
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge status-badge-cancelled px-3 py-2 rounded-pill fw-medium">
+                                            ✕ @item.TrangThai
+                                        </span>
+                                    }
+                                </td>
+
+                                <!-- Thao tác -->
+                                <td class="text-end pe-4">
+                                    <div class="d-inline-flex gap-1.5 align-items-center">
+                                        @if (item.TrangThai == "Chờ duyệt" || item.TrangThai == "Chờ xác nhận")
+                                        {
+                                            <form asp-action="CapNhatTrangThai" method="post" class="d-inline">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="id" value="@item.Id" />
+                                                <input type="hidden" name="trangThaiMoi" value="Đã duyệt" />
+                                                <button type="submit" class="btn btn-action-approve btn-sm px-3 py-1.5">Duyệt</button>
+                                            </form>
+
+                                            <form asp-action="CapNhatTrangThai" method="post" class="d-inline" onsubmit="return confirm('Bạn có chắc muốn từ chối lịch hẹn này?');">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="id" value="@item.Id" />
+                                                <input type="hidden" name="trangThaiMoi" value="Từ chối" />
+                                                <button type="submit" class="btn btn-action-reject btn-sm px-3 py-1.5">Từ chối</button>
+                                            </form>
+                                        }
+                                        else if (item.TrangThai == "Đã duyệt" || item.TrangThai == "Đã xác nhận")
+                                        {
+                                            <form asp-action="CapNhatTrangThai" method="post" class="d-inline">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="id" value="@item.Id" />
+                                                <input type="hidden" name="trangThaiMoi" value="Đã khám" />
+                                                <button type="submit" class="btn btn-action-info btn-sm px-3 py-1.5">Đã khám</button>
+                                            </form>
+                                        }
+
+                                        <!-- Nút Xóa dành cho các trạng thái kết thúc -->
+                                        @if (item.TrangThai == "Đã khám" || item.TrangThai == "Từ chối" || item.TrangThai == "Đã hủy")
+                                        {
+                                            <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline" onsubmit="return confirm('Bạn có chắc chắn muốn xóa hẳn lịch hẹn này?');">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn btn-action-delete btn-sm px-3 py-1.5">Xóa</button>
+                                            </form>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
                     }
                 </tbody>
             </table>

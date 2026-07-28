@@ -120,7 +120,16 @@ namespace datLichKhamBenh.Controllers
                     if (!_context.BacSi.Any(e => e.Id == bacSi.Id)) return NotFound();
                     else throw;
                 }
-                return RedirectToAction(nameof(Index));
+
+                // Điều hướng thông minh sau khi lưu thành công theo vai trò:
+                if (User.IsInRole("Doctor"))
+                {
+                    return RedirectToAction("Index", "Home");
+                }
+                else
+                {
+                    return RedirectToAction(nameof(Index));
+                }
             }
 
             ViewData["ChuyenKhoaId"] = new SelectList(await _context.ChuyenKhoa.ToListAsync(), "Id", "TenChuyenKhoa", bacSi.ChuyenKhoaId);
@@ -165,8 +174,8 @@ namespace datLichKhamBenh.Controllers
 
             if (!string.IsNullOrEmpty(searchString))
             {
-                query = query.Where(b => 
-                    b.HoTen.Contains(searchString) || 
+                query = query.Where(b =>
+                    b.HoTen.Contains(searchString) ||
                     b.SoDienThoai.Contains(searchString) ||
                     b.Email.Contains(searchString) ||
                     b.ChuyenKhoa.TenChuyenKhoa.Contains(searchString)

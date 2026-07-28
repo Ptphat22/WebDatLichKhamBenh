@@ -4,39 +4,180 @@
     ViewData["Title"] = "Cập nhật lịch làm việc";
 }
 
-<h2>Cập nhật lịch làm việc</h2>
-<hr />
+<!-- CDN Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-<div class="row">
-    <div class="col-md-6">
-        <form asp-action="Edit">
-            <input type="hidden" asp-for="Id" />
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<style>
+    :root {
+        --med-primary: #0284C7;
+        --med-primary-hover: #0369A1;
+        --med-light-blue: #F0F9FF;
+        --med-border: #BAE6FD;
+        --med-card-border: #E2E8F0;
+        --med-text-main: #0F172A;
+        --med-text-muted: #64748B;
+    }
 
-            <div class="mb-3">
-                <label class="form-label">Bác sĩ</label>
-                <select asp-for="BacSiId" class="form-select" asp-items="ViewBag.BacSiId"></select>
+    body {
+        background-color: #F8FAFC;
+    }
+
+    /* Modern Card-based UI */
+    .med-card {
+        background: #FFFFFF;
+        border: 1px solid var(--med-card-border);
+        border-radius: 20px;
+        box-shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.05);
+    }
+
+    .med-header-banner {
+        background: linear-gradient(135deg, #FFFFFF 0%, var(--med-light-blue) 100%);
+        border-bottom: 1px solid var(--med-card-border);
+    }
+
+    /* Custom Form Controls */
+    .form-med-input, .form-med-select {
+        border: 1.5px solid var(--med-card-border);
+        border-radius: 12px;
+        padding: 0.75rem 1rem;
+        font-size: 0.95rem;
+        color: var(--med-text-main);
+        background-color: #FFFFFF;
+        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+        .form-med-input:focus, .form-med-select:focus {
+            border-color: var(--med-primary);
+            box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.1);
+            background-color: #FFFFFF;
+        }
+
+    /* Custom Checkbox Toggle Card */
+    .status-toggle-card {
+        background-color: var(--med-light-blue);
+        border: 1.5px solid var(--med-border);
+        border-radius: 12px;
+        padding: 1rem;
+        transition: all 0.2s ease;
+    }
+
+    .form-check-input-med {
+        width: 1.25em;
+        height: 1.25em;
+        cursor: pointer;
+    }
+
+        .form-check-input-med:checked {
+            background-color: var(--med-primary);
+            border-color: var(--med-primary);
+        }
+
+    /* Buttons */
+    .btn-med-primary {
+        background-color: var(--med-primary);
+        color: #FFFFFF;
+        border: none;
+        border-radius: 12px;
+        padding: 0.75rem 1.5rem;
+        font-weight: 600;
+        transition: all 0.25s ease;
+    }
+
+        .btn-med-primary:hover {
+            background-color: var(--med-primary-hover);
+            color: #FFFFFF;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25);
+        }
+
+    .btn-med-secondary {
+        background-color: #F1F5F9;
+        color: var(--med-text-muted);
+        border: 1px solid var(--med-card-border);
+        border-radius: 12px;
+        padding: 0.75rem 1.5rem;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+
+        .btn-med-secondary:hover {
+            background-color: #E2E8F0;
+            color: var(--med-text-main);
+        }
+</style>
+
+<div class="container py-5" style="max-width: 650px;">
+    <div class="med-card overflow-hidden">
+
+        <!-- Header Banner -->
+        <div class="med-header-banner p-4 text-center">
+            <div class="d-inline-flex align-items-center justify-content-center bg-white rounded-circle shadow-xs mb-2" style="width: 52px; height: 52px; border: 1px solid var(--med-border);">
+                <i class="bi bi-calendar-event text-primary fs-4"></i>
             </div>
+            <h4 class="fw-bold mb-1" style="color: var(--med-text-main);">Cập Nhật Lịch Làm Việc</h4>
+            <p class="mb-0 small" style="color: var(--med-text-muted);">Điều chỉnh thông tin bác sĩ, thời gian và trạng thái ca khám</p>
+        </div>
 
-            <div class="mb-3">
-                <label class="form-label">Ngày làm việc</label>
-                <input asp-for="NgayLamViec" type="date" class="form-control" asp-format="{0:yyyy-MM-dd}" />
-                <span asp-validation-for="NgayLamViec" class="text-danger"></span>
-            </div>
+        <!-- Form Body -->
+        <div class="p-4 p-md-5">
+            <form asp-action="Edit" method="post">
+                <input type="hidden" asp-for="Id" />
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3 mb-4 fs-6"></div>
 
-            <div class="mb-3">
-                <label class="form-label">Khung giờ</label>
-                <input asp-for="KhungGio" type="time" class="form-control" />
-                <span asp-validation-for="KhungGio" class="text-danger"></span>
-            </div>
+                <!-- Bác sĩ -->
+                <div class="mb-4">
+                    <label class="form-label fw-bold small text-uppercase" style="color: var(--med-text-muted); letter-spacing: 0.5px;">
+                        <i class="bi bi-person-badge me-1"></i> Bác Sĩ Phụ Trách
+                    </label>
+                    <select asp-for="BacSiId" class="form-select form-med-select" asp-items="ViewBag.BacSiId"></select>
+                </div>
 
-            <div class="mb-3 form-check">
-                <input class="form-check-input" asp-for="IsTrong" />
-                <label class="form-check-label" asp-for="IsTrong">Trạng thái slot còn trống</label>
-            </div>
+                <div class="row g-3 mb-4">
+                    <!-- Ngày làm việc -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold small text-uppercase" style="color: var(--med-text-muted); letter-spacing: 0.5px;">
+                            <i class="bi bi-calendar3 me-1"></i> Ngày Làm Việc
+                        </label>
+                        <input asp-for="NgayLamViec" type="date" class="form-control form-med-input" asp-format="{0:yyyy-MM-dd}" />
+                        <span asp-validation-for="NgayLamViec" class="text-danger small mt-1 d-block"></span>
+                    </div>
 
-            <button type="submit" class="btn btn-primary">Cập nhật</button>
-            <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
-        </form>
+                    <!-- Khung giờ -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold small text-uppercase" style="color: var(--med-text-muted); letter-spacing: 0.5px;">
+                            <i class="bi bi-clock me-1"></i> Khung Giờ
+                        </label>
+                        <input asp-for="KhungGio" type="time" class="form-control form-med-input" />
+                        <span asp-validation-for="KhungGio" class="text-danger small mt-1 d-block"></span>
+                    </div>
+                </div>
+
+                <!-- Trạng thái Slot Card -->
+                <div class="mb-4">
+                    <div class="status-toggle-card d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="bi bi-check-circle-fill text-primary fs-5"></i>
+                            <div>
+                                <label class="form-check-label fw-semibold mb-0 d-block" asp-for="IsTrong" style="color: var(--med-text-main); cursor: pointer;">
+                                    Trạng thái slot còn trống
+                                </label>
+                                <small style="color: var(--med-text-muted);">Tích chọn nếu bệnh nhân vẫn có thể đăng ký ca khám này</small>
+                            </div>
+                        </div>
+                        <input class="form-check-input form-check-input-med" asp-for="IsTrong" />
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="d-flex align-items-center justify-content-end gap-2 pt-2">
+                    <a asp-action="Index" class="btn btn-med-secondary px-4">
+                        <i class="bi bi-arrow-left me-1"></i> Quay lại
+                    </a>
+                    <button type="submit" class="btn btn-med-primary px-4">
+                        <i class="bi bi-check-lg me-1"></i> Cập nhật
+                    </button>
+                </div>
+            </form>
+        </div>
     </div>
 </div>

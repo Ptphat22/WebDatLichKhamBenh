@@ -1,25 +1,126 @@
 ﻿@model datLichKhamBenh.Models.LichHen
 
 @{
-    ViewData["Title"] = "Hủy Lịch Hẹn";
+    ViewData["Title"] = "Hủy lịch hẹn";
 }
 
-<div class="row justify-content-center" style="margin-top: 50px;">
-    <div class="col-md-5 text-center">
-        <h3 class="text-danger mb-4">Bạn có chắc chắn muốn hủy lịch hẹn khám này không?</h3>
-        
-        <div class="card p-4 shadow-sm mb-4">
-            <p class="mb-2"><strong>Bệnh nhân:</strong> @(Model.BenhNhan != null ? Model.BenhNhan.HoTen : "N/A")</p>
-            <p class="mb-2"><strong>Bác sĩ khám:</strong> @(Model.BacSi != null ? Model.BacSi.HoTen : "N/A")</p>
-            <p class="mb-2"><strong>Ngày hẹn:</strong> @Model.NgayHen.ToString("dd/MM/yyyy")</p>
-            <p class="mb-2"><strong>Khung giờ:</strong> @Model.GioHen.ToString(@"hh\:mm")</p>
-            <p class="mb-0"><strong>Ghi chú:</strong> @(string.IsNullOrEmpty(Model.GhiChu) ? "-" : Model.GhiChu)</p>
-        </div>
+<!-- CDN Bootstrap 5 & Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
 
-        <form asp-action="Delete">
-            <input type="hidden" asp-for="Id" />
-            <button type="submit" class="btn btn-danger btn-lg w-100">XÁC NHẬN HỦY LỊCH HẸN</button>
-            <a asp-action="Index" class="btn btn-secondary w-100 mt-2">Quay lại danh sách</a>
-        </form>
+<div class="container py-4">
+    <!-- Header / Hero Section (Tone Đỏ Cảnh Báo Soft) -->
+    <div class="p-4 mb-4 rounded-4 shadow-sm border border-0 position-relative overflow-hidden" style="background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <span class="badge bg-danger-subtle text-danger border border-danger-subtle mb-2 px-3 py-2 rounded-pill fw-semibold">
+                    <i class="bi bi-exclamation-triangle-fill me-1"></i> Xác Nhận Hủy Lịch
+                </span>
+                <h2 class="fw-bold text-dark mb-1">Hủy Lịch Hẹn Khám</h2>
+                <p class="text-muted mb-0">Hành động này sẽ hủy lịch hẹn khám bệnh và cập nhật trạng thái trên hệ thống.</p>
+            </div>
+            <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                <a asp-action="Index" class="btn btn-outline-secondary btn-md px-4 py-2 rounded-pill shadow-sm fw-medium d-inline-flex align-items-center gap-2">
+                    <i class="bi bi-arrow-left"></i>
+                    <span>Quay lại danh sách</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content: Warning Card UI -->
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 hover-shadow transition-all overflow-hidden">
+                <div class="card-body p-4 p-md-5">
+
+                    <!-- Alert Header -->
+                    <div class="text-center mb-4">
+                        <div class="rounded-circle bg-danger-subtle text-danger d-inline-flex align-items-center justify-content-center fw-bold display-6 mb-3 shadow-sm" style="width: 80px; height: 80px;">
+                            <i class="bi bi-calendar-x"></i>
+                        </div>
+                        <h4 class="fw-bold text-danger mb-2">Bạn có chắc chắn muốn hủy lịch hẹn khám này?</h4>
+                        <p class="text-muted small mb-0">Vui lòng kiểm tra kỹ chi tiết cuộc hẹn của bệnh nhân trước khi xác nhận.</p>
+                    </div>
+
+                    <hr class="text-muted opacity-25 my-4" />
+
+                    <!-- Appointment Details Container -->
+                    <div class="d-flex flex-column gap-3 mb-4">
+                        <div class="p-3 rounded-3 bg-light d-flex justify-content-between align-items-center">
+                            <span class="text-muted small fw-medium">
+                                <i class="bi bi-person me-2 text-success"></i>Bệnh nhân
+                            </span>
+                            <span class="fw-bold text-dark">
+                                @(Model?.BenhNhan != null ? Model.BenhNhan.HoTen : "N/A")
+                            </span>
+                        </div>
+
+                        <div class="p-3 rounded-3 bg-light d-flex justify-content-between align-items-center">
+                            <span class="text-muted small fw-medium">
+                                <i class="bi bi-person-badge me-2 text-success"></i>Bác sĩ khám
+                            </span>
+                            <span class="fw-bold text-dark">
+                                @(Model?.BacSi != null ? Model.BacSi.HoTen : "N/A")
+                            </span>
+                        </div>
+
+                        <div class="p-3 rounded-3 bg-light d-flex justify-content-between align-items-center">
+                            <span class="text-muted small fw-medium">
+                                <i class="bi bi-calendar-event me-2 text-success"></i>Ngày hẹn
+                            </span>
+                            <span class="fw-semibold text-dark">
+                                @Model?.NgayHen.ToString("dd/MM/yyyy")
+                            </span>
+                        </div>
+
+                        <div class="p-3 rounded-3 bg-light d-flex justify-content-between align-items-center">
+                            <span class="text-muted small fw-medium">
+                                <i class="bi bi-clock me-2 text-success"></i>Khung giờ
+                            </span>
+                            <span class="fw-semibold text-dark font-monospace">
+                                @Model?.GioHen.ToString(@"hh\:mm")
+                            </span>
+                        </div>
+
+                        <div class="p-3 rounded-3 bg-light d-flex justify-content-between align-items-center">
+                            <span class="text-muted small fw-medium">
+                                <i class="bi bi-chat-left-text me-2 text-success"></i>Ghi chú
+                            </span>
+                            <span class="text-dark small fw-medium">
+                                @(string.IsNullOrEmpty(Model?.GhiChu) ? "-" : Model.GhiChu)
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Action Form Buttons -->
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="Id" />
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-danger btn-lg rounded-pill fw-medium shadow-sm d-flex align-items-center justify-content-center gap-2">
+                                <i class="bi bi-trash"></i>
+                                <span>Xác Nhận Hủy Lịch Hẹn</span>
+                            </button>
+                            <a asp-action="Index" class="btn btn-light rounded-pill py-2 border text-secondary fw-medium d-flex align-items-center justify-content-center gap-2 mt-1">
+                                <i class="bi bi-x-circle"></i>
+                                <span>Hủy bỏ</span>
+                            </a>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
     </div>
 </div>
+
+<style>
+    .transition-all {
+        transition: all 0.25s ease-in-out;
+    }
+
+    .hover-shadow:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 24px rgba(0,0,0,0.08) !important;
+    }
+</style>

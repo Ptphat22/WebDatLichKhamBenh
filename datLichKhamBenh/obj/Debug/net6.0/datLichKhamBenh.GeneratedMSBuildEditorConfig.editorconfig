@@ -12,181 +12,193 @@ build_property.EntryPointFilePath =
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = datLichKhamBenh
 build_property.RootNamespace = datLichKhamBenh
-build_property.ProjectDir = D:\webdoan\datLichKhamBenh\
+build_property.ProjectDir = C:\Users\tphat\WebDatLichKhamBenh\datLichKhamBenh\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.RazorLangVersion = 6.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = D:\webdoan\datLichKhamBenh
+build_property.MSBuildProjectDirectory = C:\Users\tphat\WebDatLichKhamBenh\datLichKhamBenh
 build_property._RazorSourceGeneratorDebug = 
 build_property.EffectiveAnalysisLevelStyle = 6.0
 build_property.EnableCodeStyleSeverity = 
 
-[D:/webdoan/datLichKhamBenh/Views/BacSis/Create.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/BacSis/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmFjU2lzXENyZWF0ZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/BacSis/Delete.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/BacSis/Delete.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmFjU2lzXERlbGV0ZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/BacSis/Details.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/BacSis/Details.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmFjU2lzXERldGFpbHMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/BacSis/Edit.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/BacSis/Edit.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmFjU2lzXEVkaXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/BacSis/Index.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/BacSis/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmFjU2lzXEluZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/BacSis/TraCuu.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/BacSis/TraCuu.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmFjU2lzXFRyYUN1dS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/BenhNhans/Create.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/BenhNhans/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmVuaE5oYW5zXENyZWF0ZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/BenhNhans/Delete.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/BenhNhans/Delete.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmVuaE5oYW5zXERlbGV0ZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/BenhNhans/Details.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/BenhNhans/Details.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmVuaE5oYW5zXERldGFpbHMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/BenhNhans/Edit.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/BenhNhans/Edit.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmVuaE5oYW5zXEVkaXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/BenhNhans/Index.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/BenhNhans/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmVuaE5oYW5zXEluZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/ChuyenKhoas/Create.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/ChuyenKhoas/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2h1eWVuS2hvYXNcQ3JlYXRlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/ChuyenKhoas/Delete.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/ChuyenKhoas/Delete.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2h1eWVuS2hvYXNcRGVsZXRlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/ChuyenKhoas/Details.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/ChuyenKhoas/Details.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2h1eWVuS2hvYXNcRGV0YWlscy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/ChuyenKhoas/Edit.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/ChuyenKhoas/Edit.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2h1eWVuS2hvYXNcRWRpdC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/ChuyenKhoas/Index.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/ChuyenKhoas/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2h1eWVuS2hvYXNcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/DatLich/Index.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/DatLich/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGF0TGljaFxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/DatLich/LichSu.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/DatLich/LichSu.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGF0TGljaFxMaWNoU3UuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/Home/Index.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/Home/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/Home/Privacy.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/Home/Privacy.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/LichHens/Create.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/LichHens/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGljaEhlbnNcQ3JlYXRlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/LichHens/Delete.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/LichHens/Delete.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGljaEhlbnNcRGVsZXRlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/LichHens/Details.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/LichHens/Details.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGljaEhlbnNcRGV0YWlscy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/LichHens/Edit.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/LichHens/Edit.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGljaEhlbnNcRWRpdC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/LichHens/Index.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/LichHens/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGljaEhlbnNcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/LichLamViecs/Create.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/LichHens/LichHenCuaToi.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGljaEhlbnNcTGljaEhlbkN1YVRvaS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/LichLamViecs/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGljaExhbVZpZWNzXENyZWF0ZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/LichLamViecs/Delete.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/LichLamViecs/Delete.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGljaExhbVZpZWNzXERlbGV0ZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/LichLamViecs/Details.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/LichLamViecs/Details.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGljaExhbVZpZWNzXERldGFpbHMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/LichLamViecs/Edit.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/LichLamViecs/Edit.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGljaExhbVZpZWNzXEVkaXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/LichLamViecs/Index.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/LichLamViecs/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGljaExhbVZpZWNzXEluZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/Shared/Error.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/Shared/Error.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/Shared/_ValidationScriptsPartial.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/Shared/_BacSiLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9CYWNTaUxheW91dC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/Shared/_BenhNhanLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9CZW5oTmhhbkxheW91dC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/Shared/_ValidationScriptsPartial.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/TaiKhoans/Create.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/TaiKhoans/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGFpS2hvYW5zXENyZWF0ZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/TaiKhoans/Delete.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/TaiKhoans/Delete.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGFpS2hvYW5zXERlbGV0ZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/TaiKhoans/Details.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/TaiKhoans/Details.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGFpS2hvYW5zXERldGFpbHMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/TaiKhoans/Edit.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/TaiKhoans/Edit.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGFpS2hvYW5zXEVkaXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/TaiKhoans/Index.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/TaiKhoans/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGFpS2hvYW5zXEluZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/XacThuc/DangKy.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/XacThuc/DangKy.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcWGFjVGh1Y1xEYW5nS3kuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/XacThuc/DangNhap.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/XacThuc/DangNhap.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcWGFjVGh1Y1xEYW5nTmhhcC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/_ViewImports.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/_ViewImports.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/_ViewStart.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/webdoan/datLichKhamBenh/Views/Shared/_Layout.cshtml]
+[C:/Users/tphat/WebDatLichKhamBenh/datLichKhamBenh/Views/Shared/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = b-os3w7xz06o

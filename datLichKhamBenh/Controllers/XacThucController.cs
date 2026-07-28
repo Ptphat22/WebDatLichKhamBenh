@@ -122,16 +122,17 @@ namespace datLichKhamBenh.Controllers
             switch (vaiTro)
             {
                 case "Admin":
-                    return RedirectToAction("Index", "TaiKhoans");
+                    return RedirectToAction("Index", "Home");
 
                 case "Receptionist":
-                    return RedirectToAction("Index", "LichHens");
+                    return RedirectToAction("Index", "Home");
 
                 case "Doctor":
-                    return RedirectToAction("Index", "LichLamViecs");
+                    // Chuyển thẳng về trang Lịch hẹn của bác sĩ
+                    return RedirectToAction("Index", "Home");
 
                 case "Patient":
-                    return RedirectToAction("Index", "DatLich");
+                    return RedirectToAction("Index", "Home");
 
                 default:
                     return RedirectToAction("Index", "Home");

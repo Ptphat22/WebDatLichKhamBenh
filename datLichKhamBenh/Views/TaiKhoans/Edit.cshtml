@@ -1,44 +1,74 @@
 ﻿@model datLichKhamBenh.Models.TaiKhoan
 
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "Chỉnh sửa tài khoản";
 }
 
-<h1>Edit</h1>
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <!-- Modern Card UI -->
+            <div class="card border-0 shadow-sm rounded-4 bg-white">
+                <div class="card-body p-4 p-md-5">
 
-<h4>TaiKhoan</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Edit">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="Id" />
-            <div class="form-group">
-                <label asp-for="TenDangNhap" class="control-label"></label>
-                <input asp-for="TenDangNhap" class="form-control" />
-                <span asp-validation-for="TenDangNhap" class="text-danger"></span>
+                    <!-- Header -->
+                    <div class="text-center mb-4">
+                        <div class="d-inline-flex align-items-center justify-content-center bg-success-subtle text-success rounded-circle mb-3" style="width: 56px; height: 56px;">
+                            <i class="bi bi-person-gear fs-3"></i>
+                        </div>
+                        <h3 class="fw-bold text-dark mb-1">Cập Nhật Tài Khoản</h3>
+                        <p class="text-muted small">Chỉnh sửa thông tin tài khoản người dùng</p>
+                    </div>
+
+                    <!-- Form -->
+                    <form asp-action="Edit">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger border-0 rounded-3 small py-2 mb-3"></div>
+
+                        <input type="hidden" asp-for="Id" />
+
+                        <!-- Tên đăng nhập -->
+                        <div class="mb-3">
+                            <label asp-for="TenDangNhap" class="form-label text-secondary fw-medium small mb-1">Tên đăng nhập</label>
+                            <input asp-for="TenDangNhap" class="form-control form-control-lg bg-light border-0 fs-6 rounded-3" placeholder="Nhập tên đăng nhập" />
+                            <span asp-validation-for="TenDangNhap" class="text-danger small ms-1"></span>
+                        </div>
+
+                        <!-- Mật khẩu -->
+                        <div class="mb-3">
+                            <label asp-for="MatKhau" class="form-label text-secondary fw-medium small mb-1">Mật khẩu</label>
+                            <input asp-for="MatKhau" type="password" class="form-control form-control-lg bg-light border-0 fs-6 rounded-3" placeholder="Nhập mật khẩu mới" />
+                            <span asp-validation-for="MatKhau" class="text-danger small ms-1"></span>
+                        </div>
+
+                        <!-- Vai trò -->
+                        <div class="mb-4">
+                            <label asp-for="VaiTro" class="form-label text-secondary fw-medium small mb-1">Vai trò</label>
+                            <input asp-for="VaiTro" class="form-control form-control-lg bg-light border-0 fs-6 rounded-3" placeholder="Nhập vai trò" />
+                            <span asp-validation-for="VaiTro" class="text-danger small ms-1"></span>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="d-grid gap-2 mb-3">
+                            <button type="submit" class="btn btn-success btn-lg fs-6 fw-medium rounded-3 shadow-sm py-2">
+                                Lưu thay đổi
+                            </button>
+                        </div>
+
+                        <div class="text-center">
+                            <a asp-action="Index" class="text-decoration-none text-muted small hover-underline">
+                                &larr; Quay lại danh sách
+                            </a>
+                        </div>
+                    </form>
+
+                </div>
             </div>
-            <div class="form-group">
-                <label asp-for="MatKhau" class="control-label"></label>
-                <input asp-for="MatKhau" class="form-control" />
-                <span asp-validation-for="MatKhau" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="VaiTro" class="control-label"></label>
-                <input asp-for="VaiTro" class="form-control" />
-                <span asp-validation-for="VaiTro" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
-            </div>
-        </form>
+        </div>
     </div>
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
-
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }

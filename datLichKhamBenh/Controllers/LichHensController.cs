@@ -71,7 +71,6 @@ namespace datLichKhamBenh.Controllers
                 return View();
             }
 
-            // Tạo mới lịch hẹn và gán đúng thuộc tính LyDoKham
             var lichHen = new LichHen
             {
                 BacSiId = lichLamViec.BacSiId,
@@ -79,11 +78,9 @@ namespace datLichKhamBenh.Controllers
                 NgayHen = lichLamViec.NgayLamViec,
                 GioHen = lichLamViec.KhungGio,
                 TrangThai = "Chờ duyệt",
-                // ĐÃ SỬA: Gán vào LyDoKham và kiểm tra nếu rỗng thì truyền chuỗi mặc định để không bị NULL
                 LyDoKham = string.IsNullOrWhiteSpace(ghiChu) ? "Đăng ký khám" : ghiChu
             };
 
-            // Đánh dấu lịch làm việc đã được đặt
             lichLamViec.IsTrong = false;
 
             _context.Add(lichHen);
@@ -136,7 +133,7 @@ namespace datLichKhamBenh.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // 7. CẬP NHẬT TRẠNG THÁI (Đã duyệt / Đã khám / Từ chối)
+        // 7. CẬP NHẬT TRẠNG THÁI (Đã duyệt / Đã khám / Bị từ chối)
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> CapNhatTrangThai(int id, string trangThaiMoi)
@@ -147,9 +144,14 @@ namespace datLichKhamBenh.Controllers
                 return NotFound();
             }
 
+            if (trangThaiMoi == "Từ chối")
+            {
+                trangThaiMoi = "Bị từ chối";
+            }
+
             lichHen.TrangThai = trangThaiMoi;
 
-            if (trangThaiMoi == "Đã hủy" || trangThaiMoi == "Từ chối")
+            if (trangThaiMoi == "Đã hủy" || trangThaiMoi == "Bị từ chối")
             {
                 var lichLamViec = await _context.LichLamViec.FirstOrDefaultAsync(l =>
                     l.BacSiId == lichHen.BacSiId &&
@@ -168,6 +170,37 @@ namespace datLichKhamBenh.Controllers
 
             TempData["Message"] = $"Đã cập nhật trạng thái lịch hẹn thành: {trangThaiMoi}";
             return RedirectToAction(nameof(Index));
+        }
+
+        // 8. XEM LỊCH HẸN PHỤ TRÁCH CỦA BÁC SĨ (LichHenCuaToi)
+        public async Task<IActionResult> LichHenCuaToi(int? bacSiId)
+        {
+            if (bacSiId == null)
+            {
+                var bsDauTien = await _context.BacSi.FirstOrDefaultAsync();
+                if (bsDauTien != null)
+                {
+                    bacSiId = bsDauTien.Id;
+                }
+                else
+                {
+                    return NotFound("Không tìm thấy thông tin bác sĩ trong hệ thống.");
+                }
+            }
+
+            var danhSachLich = await _context.LichHen
+                .Include(l => l.BenhNhan)
+                .Include(l => l.BacSi)
+                .ThenInclude(b => b.ChuyenKhoa)
+                .Where(l => l.BacSiId == bacSiId)
+                .OrderByDescending(l => l.NgayHen)
+                .ThenBy(l => l.GioHen)
+                .ToListAsync();
+
+            var bacSi = await _context.BacSi.FindAsync(bacSiId);
+            ViewData["TenBacSi"] = bacSi?.HoTen ?? "Bác sĩ";
+
+            return View(danhSachLich);
         }
 
         // Hàm phụ trợ nạp danh sách lịch trống & bệnh nhân cho View Create

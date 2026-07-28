@@ -1,39 +1,63 @@
 ﻿@model datLichKhamBenh.Models.TaiKhoan
 
 @{
-    ViewData["Title"] = "Delete";
+    ViewData["Title"] = "Xóa tài khoản";
 }
 
-<h1>Delete</h1>
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <!-- Card Container -->
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4 text-center">
 
-<h3>Are you sure you want to delete this?</h3>
-<div>
-    <h4>TaiKhoan</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.TenDangNhap)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.TenDangNhap)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.MatKhau)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.MatKhau)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.VaiTro)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.VaiTro)
-        </dd>
-    </dl>
-    
-    <form asp-action="Delete">
-        <input type="hidden" asp-for="Id" />
-        <input type="submit" value="Delete" class="btn btn-danger" /> |
-        <a asp-action="Index">Back to List</a>
-    </form>
+                    <!-- Icon Cảnh Báo -->
+                    <div class="bg-danger-subtle text-danger rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" class="bi bi-exclamation-triangle" viewBox="0 0 16 16">
+                            <path d="M7.938 2.016A.13.13 0 0 1 8 2c.025 0 .051.005.062.016l7 12a.07.07 0 0 1-.006.094l-.001.002A.07.07 0 0 1 15 14H1c-.027 0-.05-.01-.061-.028a.07.07 0 0 1-.006-.094l7-12zM8 1a.999.999 0 0 0-.862.498l-7 12A1 1 0 0 0 1 15h14a1 1 0 0 0 .862-1.502l-7-12A1 1 0 0 0 8 1z" />
+                            <path d="M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0zM7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 4.995z" />
+                        </svg>
+                    </div>
+
+                    <!-- Tiêu đề -->
+                    <h4 class="fw-bold text-dark mb-1">Xác Nhận Xóa</h4>
+                    <p class="text-muted small mb-4">Bạn có chắc chắn muốn xóa tài khoản này khỏi hệ thống không?</p>
+
+                    <!-- Khối thông tin chi tiết -->
+                    <div class="bg-light rounded-3 p-3 text-start mb-4 border border-light-subtle">
+                        <div class="mb-3">
+                            <small class="text-muted d-block mb-1">@Html.DisplayNameFor(model => model.TenDangNhap)</small>
+                            <span class="fw-semibold text-dark">@Html.DisplayFor(model => model.TenDangNhap)</span>
+                        </div>
+
+                        <div class="mb-3">
+                            <small class="text-muted d-block mb-1">@Html.DisplayNameFor(model => model.MatKhau)</small>
+                            <span class="text-dark">••••••••</span>
+                        </div>
+
+                        <div>
+                            <small class="text-muted d-block mb-1">@Html.DisplayNameFor(model => model.VaiTro)</small>
+                            <span class="badge bg-primary-subtle text-primary px-2.5 py-1.5 rounded-pill border border-primary-subtle fw-medium">
+                                @Html.DisplayFor(model => model.VaiTro)
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Form Thao Tác -->
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="Id" />
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-danger py-2 rounded-3 fw-semibold">
+                                Xóa Tài Khoản
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary py-2 rounded-3 fw-medium">
+                                Quay lại danh sách
+                            </a>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
 </div>

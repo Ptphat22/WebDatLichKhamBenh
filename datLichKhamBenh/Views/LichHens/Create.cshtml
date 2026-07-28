@@ -2,34 +2,130 @@
     ViewData["Title"] = "Đăng Ký Đặt Lịch Khám";
 }
 
-<div class="row justify-content-center" style="margin-top: 30px;">
-    <div class="col-md-6">
-        <h2 class="text-center text-success mb-4 fw-bold">ĐĂNG KÝ ĐẶT LỊCH KHÁM</h2>
+<!-- CDN Bootstrap Icons (Nếu dự án của bạn chưa tích hợp Icons) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-        <form asp-action="Create" method="post">
-            <div class="form-group mb-3">
-                <label class="form-label fw-bold">Chọn Bệnh Nhân Đặt Lịch</label>
-                <select name="benhNhanId" class="form-control" asp-items="ViewBag.BenhNhanId" required>
-                    <option value="">-- Chọn bệnh nhân --</option>
-                </select>
+<style>
+    body {
+        background-color: #f4f7f6;
+    }
+
+    .medical-card {
+        border: none;
+        border-radius: 1rem;
+        background: #ffffff;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .form-control, .form-select {
+        border-radius: 0.5rem;
+        padding: 0.75rem 1rem;
+        border: 1px solid #e0e6ed;
+        background-color: #f8fafc;
+        transition: all 0.2s ease-in-out;
+    }
+
+        .form-control:focus, .form-select:focus {
+            background-color: #ffffff;
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.1);
+        }
+
+    .btn-medical {
+        background-color: #0d6efd;
+        border: none;
+        padding: 0.8rem 1.5rem;
+        border-radius: 0.5rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        transition: all 0.2s ease;
+    }
+
+        .btn-medical:hover {
+            background-color: #0b5ed7;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(13, 110, 253, 0.25);
+        }
+
+    .btn-outline-medical {
+        border: 1px solid #ced4da;
+        color: #6c757d;
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.5rem;
+        font-weight: 500;
+    }
+
+        .btn-outline-medical:hover {
+            background-color: #f8f9fa;
+            color: #212529;
+        }
+</style>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7 col-md-9">
+
+            <!-- Header Section Minimalist -->
+            <div class="text-center mb-4">
+                <div class="d-inline-flex align-items-center justify-content-center bg-primary bg-opacity-10 text-primary rounded-circle mb-3" style="width: 60px; height: 60px;">
+                    <i class="bi bi-calendar2-check fs-3"></i>
+                </div>
+                <h2 class="fw-bold text-dark mb-1">Đăng Ký Đặt Lịch Khám</h2>
+                <p class="text-muted small">Vui lòng điền thông tin bên dưới để hoàn tất việc hẹn lịch</p>
             </div>
 
-            <div class="form-group mb-3">
-                <label class="form-label fw-bold">Chọn Lịch Khám Còn Trống</label>
-                <select name="lichLamViecId" class="form-control" asp-items="ViewBag.LichLamViecId" required>
-                    <option value="">-- Chọn bác sĩ & khung giờ còn trống --</option>
-                </select>
+            <!-- Card UI -->
+            <div class="card medical-card p-4 p-md-5">
+                <form asp-action="Create" method="post">
+
+                    <!-- Form Group 1: Bệnh nhân -->
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold text-secondary small mb-2">
+                            <i class="bi bi-person me-1"></i> BỆNH NHÂN ĐẶT LỊCH
+                        </label>
+                        <select name="benhNhanId" class="form-select" asp-items="ViewBag.BenhNhanId" required>
+                            <option value="">-- Chọn bệnh nhân --</option>
+                        </select>
+                    </div>
+
+                    <!-- Form Group 2: Lịch khám -->
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold text-secondary small mb-2">
+                            <i class="bi bi-clock-history me-1"></i> LỊCH KHÁM CÒN TRỐNG
+                        </label>
+                        <select name="lichLamViecId" class="form-select" asp-items="ViewBag.LichLamViecId" required>
+                            <option value="">-- Chọn bác sĩ & khung giờ còn trống --</option>
+                        </select>
+                    </div>
+
+                    <!-- Form Group 3: Ghi chú -->
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold text-secondary small mb-2">
+                            <i class="bi bi-chat-square-text me-1"></i> GHI CHÚ TRIỆU CHỨNG <span class="fw-normal text-muted">(Không bắt buộc)</span>
+                        </label>
+                        <textarea name="ghiChu" class="form-control" rows="3" placeholder="Nhập tóm tắt tình trạng sức khỏe hoặc yêu cầu thêm..."></textarea>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="pt-2">
+                        <button type="submit" class="btn btn-primary btn-medical w-100 text-uppercase mb-3">
+                            <i class="bi bi-check-circle me-1"></i> Xác Nhận Đăng Ký Khám
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-medical w-100 text-center text-decoration-none d-block">
+                            <i class="bi bi-arrow-left me-1"></i> Quay lại danh sách lịch hẹn
+                        </a>
+                    </div>
+
+                </form>
             </div>
 
-            <div class="form-group mb-3">
-                <label class="form-label fw-bold">Ghi chú triệu chứng (nếu có)</label>
-                <textarea name="ghiChu" class="form-control" rows="3" placeholder="Nhập tình trạng sức khỏe ngắn gọn..."></textarea>
+            <!-- Footer Note -->
+            <div class="text-center mt-4">
+                <p class="text-muted small">
+                    <i class="bi bi-shield-check text-success me-1"></i> Thông tin của bạn được bảo mật tuyệt đối theo chính sách y tế.
+                </p>
             </div>
 
-            <div class="mt-4">
-                <button type="submit" class="btn btn-success w-100 fw-bold">XÁC NHẬN ĐĂNG KÝ KHÁM</button>
-                <a asp-action="Index" class="btn btn-secondary w-100 mt-2">Quay lại danh sách lịch hẹn</a>
-            </div>
-        </form>
+        </div>
     </div>
 </div>

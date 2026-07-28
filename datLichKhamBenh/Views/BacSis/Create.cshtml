@@ -4,52 +4,248 @@
     ViewData["Title"] = "Thêm Mới Bác Sĩ";
 }
 
-<div class="row justify-content-center" style="margin-top: 30px;">
-    <div class="col-md-6">
-        <h2 class="text-center text-primary mb-4">THÊM MỚI BÁC SĨ</h2>
+<style>
+    /* Biến màu chủ đạo Modern Minimalist Medical */
+    :root {
+        --med-primary: #0284C7;
+        --med-primary-hover: #0369A1;
+        --med-light-blue: #F0F9FF;
+        --med-border: #BAE6FD;
+        --med-card-border: #E2E8F0;
+        --med-text-main: #0F172A;
+        --med-text-muted: #64748B;
+        --med-bg-subtle: #F8FAFC;
+    }
 
-        <form asp-action="Create" method="post">
-            <div asp-validation-summary="All" class="text-danger mb-3" style="font-weight: bold;"></div>
+    /* Header Banner Styling */
+    .med-header-card {
+        background: linear-gradient(135deg, #FFFFFF 0%, var(--med-light-blue) 100%);
+        border: 1px solid var(--med-card-border);
+        border-radius: 20px;
+    }
 
-            <div class="form-group mb-3">
-                <label class="form-label" style="font-weight: bold;">Họ và Tên</label>
-                <input asp-for="HoTen" class="form-control" placeholder="Nhập họ tên bác sĩ..." required />
-                <span asp-validation-for="HoTen" class="text-danger"></span>
+    /* Form Card Styling */
+    .med-form-card {
+        border: 1px solid var(--med-card-border);
+        border-radius: 20px;
+        background-color: #FFFFFF;
+    }
+
+    /* Input Group & Controls Styling */
+    .med-input-group {
+        border: 1px solid var(--med-card-border);
+        border-radius: 12px;
+        overflow: hidden;
+        background-color: var(--med-bg-subtle);
+        transition: all 0.2s ease;
+    }
+
+        .med-input-group:focus-within {
+            border-color: var(--med-primary);
+            background-color: #FFFFFF;
+            box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.12);
+        }
+
+        .med-input-group .input-group-text {
+            background-color: transparent;
+            border: none;
+            color: var(--med-text-muted);
+            padding-left: 0.9rem;
+            padding-right: 0.5rem;
+        }
+
+        .med-input-group .form-control,
+        .med-input-group .form-select {
+            background-color: transparent;
+            border: none;
+            color: var(--med-text-main);
+            font-weight: 500;
+            padding: 0.65rem 0.75rem 0.65rem 0.25rem;
+        }
+
+            .med-input-group .form-control:focus,
+            .med-input-group .form-select:focus {
+                background-color: transparent;
+                box-shadow: none;
+            }
+
+    /* Buttons */
+    .btn-med-primary {
+        background-color: var(--med-primary);
+        color: #FFFFFF;
+        border: none;
+        border-radius: 12px;
+        font-weight: 700;
+        padding: 0.65rem 1.5rem;
+        transition: all 0.25s ease;
+    }
+
+        .btn-med-primary:hover {
+            background-color: var(--med-primary-hover);
+            color: #FFFFFF;
+            box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
+        }
+
+    .btn-med-outline {
+        border: 1px solid var(--med-card-border);
+        background-color: #FFFFFF;
+        color: var(--med-text-muted);
+        border-radius: 12px;
+        font-weight: 600;
+        padding: 0.65rem 1.25rem;
+        transition: all 0.2s ease;
+    }
+
+        .btn-med-outline:hover {
+            background-color: var(--med-bg-subtle);
+            color: var(--med-text-main);
+            border-color: #CBD5E1;
+        }
+
+    /* Avatar Box */
+    .med-avatar-box {
+        width: 52px;
+        height: 52px;
+        background-color: var(--med-light-blue);
+        color: var(--med-primary);
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.35rem;
+        flex-shrink: 0;
+    }
+
+    /* Label Styling */
+    .med-label {
+        color: var(--med-text-main);
+        font-weight: 600;
+        font-size: 0.85rem;
+        margin-bottom: 0.35rem;
+    }
+</style>
+
+<div class="container py-4">
+    <!-- Header Banner -->
+    <div class="med-header-card p-4 shadow-sm mb-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+        <div>
+            <div class="d-flex align-items-center gap-2 mb-1">
+                <span class="badge px-3 py-1.5 rounded-pill fw-semibold text-uppercase" style="background-color: #E0F2FE; color: var(--med-primary); font-size: 0.75rem; letter-spacing: 0.5px;">
+                    👨‍⚕️ Quản Lý Nhân Sự
+                </span>
+            </div>
+            <h3 class="fw-bold mb-1" style="color: var(--med-text-main);">Thêm Mới Bác Sĩ</h3>
+            <p class="mb-0 small" style="color: var(--med-text-muted);">
+                Khai báo thông tin hồ sơ, chuyên khoa và cấp tài khoản cho bác sĩ mới
+            </p>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+
+            <!-- Main Form Card -->
+            <div class="med-form-card shadow-sm overflow-hidden position-relative mb-4">
+                <!-- Top Accent Line -->
+                <div class="position-absolute top-0 start-0 end-0" style="height: 4px; background-color: var(--med-primary);"></div>
+
+                <div class="card-body p-4 p-md-5">
+
+                    <div class="d-flex align-items-center gap-3 mb-4 pb-3 border-bottom" style="border-color: #F1F5F9 !important;">
+                        <div class="med-avatar-box">
+                            ➕
+                        </div>
+                        <div>
+                            <h5 class="fw-bold mb-0" style="color: var(--med-text-main);">Tạo Hồ Sơ Bác Sĩ Mới</h5>
+                            <small style="color: var(--med-text-muted);">Điền đầy đủ thông tin bên dưới để hoàn tất đăng ký</small>
+                        </div>
+                    </div>
+
+                    <form asp-action="Create" method="post">
+                        <!-- Validation Summary -->
+                        <div asp-validation-summary="All" class="text-danger mb-3 small fw-bold"></div>
+
+                        <!-- Row 1: Họ tên & Số điện thoại -->
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="HoTen" class="med-label d-block">
+                                    Họ Và Tên <span class="text-danger">*</span>
+                                </label>
+                                <div class="input-group med-input-group">
+                                    <span class="input-group-text">👨‍⚕️</span>
+                                    <input asp-for="HoTen" class="form-control" placeholder="Nhập họ tên bác sĩ..." required />
+                                </div>
+                                <span asp-validation-for="HoTen" class="text-danger small mt-1 d-block"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="SoDienThoai" class="med-label d-block">
+                                    Số Điện Thoại <span class="text-danger">*</span>
+                                </label>
+                                <div class="input-group med-input-group">
+                                    <span class="input-group-text">📞</span>
+                                    <input asp-for="SoDienThoai" class="form-control" placeholder="Nhập số điện thoại..." required />
+                                </div>
+                                <span asp-validation-for="SoDienThoai" class="text-danger small mt-1 d-block"></span>
+                            </div>
+                        </div>
+
+                        <!-- Row 2: Email -->
+                        <div class="mb-3">
+                            <label asp-for="Email" class="med-label d-block">
+                                Địa Chỉ Email <span class="text-danger">*</span>
+                            </label>
+                            <div class="input-group med-input-group">
+                                <span class="input-group-text">✉️</span>
+                                <input asp-for="Email" type="email" class="form-control" placeholder="Nhập email..." required />
+                            </div>
+                            <span asp-validation-for="Email" class="text-danger small mt-1 d-block"></span>
+                        </div>
+
+                        <!-- Row 3: Chuyên Khoa & Tài Khoản -->
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label asp-for="ChuyenKhoaId" class="med-label d-block">
+                                    Chuyên Khoa <span class="text-danger">*</span>
+                                </label>
+                                <div class="input-group med-input-group">
+                                    <span class="input-group-text">🏥</span>
+                                    <select asp-for="ChuyenKhoaId" class="form-select" asp-items="ViewBag.ChuyenKhoaId" required>
+                                        <option value="">-- Chọn chuyên khoa --</option>
+                                    </select>
+                                </div>
+                                <span asp-validation-for="ChuyenKhoaId" class="text-danger small mt-1 d-block"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="TaiKhoanId" class="med-label d-block">
+                                    Tài Khoản Hệ Thống <span class="text-danger">*</span>
+                                </label>
+                                <div class="input-group med-input-group">
+                                    <span class="input-group-text">🔑</span>
+                                    <select asp-for="TaiKhoanId" class="form-select" asp-items="ViewBag.TaiKhoanId" required>
+                                        <option value="">-- Liên kết với tài khoản --</option>
+                                    </select>
+                                </div>
+                                <span asp-validation-for="TaiKhoanId" class="text-danger small mt-1 d-block"></span>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="d-flex align-items-center justify-content-between pt-3 border-top gap-2" style="border-color: #F1F5F9 !important;">
+                            <a asp-action="Index" class="btn btn-med-outline d-inline-flex align-items-center gap-1.5">
+                                &leftarrow; Quay Lại Danh Sách
+                            </a>
+                            <button type="submit" class="btn btn-med-primary shadow-sm d-inline-flex align-items-center gap-2">
+                                <span>💾</span> Lưu Thông Tin
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
             </div>
 
-            <div class="form-group mb-3">
-                <label class="form-label" style="font-weight: bold;">Số điện thoại</label>
-                <input asp-for="SoDienThoai" class="form-control" placeholder="Nhập số điện thoại..." required />
-                <span asp-validation-for="SoDienThoai" class="text-danger"></span>
-            </div>
-
-            <div class="form-group mb-3">
-                <label class="form-label" style="font-weight: bold;">Email</label>
-                <input asp-for="Email" type="email" class="form-control" placeholder="Nhập email..." required />
-                <span asp-validation-for="Email" class="text-danger"></span>
-            </div>
-
-            <div class="form-group mb-3">
-                <label class="form-label" style="font-weight: bold;">Chuyên Khoa</label>
-                <select asp-for="ChuyenKhoaId" class="form-control" asp-items="ViewBag.ChuyenKhoaId" required>
-                    <option value="">-- Chọn chuyên khoa --</option>
-                </select>
-                <span asp-validation-for="ChuyenKhoaId" class="text-danger"></span>
-            </div>
-
-            <div class="form-group mb-3">
-                <label class="form-label" style="font-weight: bold;">Tài Khoản Hệ Thống</label>
-                <select asp-for="TaiKhoanId" class="form-control" asp-items="ViewBag.TaiKhoanId" required>
-                    <option value="">-- Liên kết với tài khoản đăng nhập --</option>
-                </select>
-                <span asp-validation-for="TaiKhoanId" class="text-danger"></span>
-            </div>
-
-            <div class="mt-4">
-                <button type="submit" class="btn btn-primary w-100">Lưu Thông Tin</button>
-                <a asp-action="Index" class="btn btn-secondary w-100 mt-2">Quay lại danh sách</a>
-            </div>
-        </form>
+        </div>
     </div>
 </div>
 

@@ -4,20 +4,201 @@
     ViewData["Title"] = "Xóa Bác Sĩ";
 }
 
-<div class="row justify-content-center" style="margin-top: 50px;">
-    <div class="col-md-5 text-center">
-        <h3 class="text-danger mb-4">Bạn có chắc chắn muốn xóa bác sĩ này không?</h3>
-        <div class="card p-4 shadow-sm mb-4">
-            <h4 class="text-primary font-weight-bold">@Model.HoTen</h4>
-            <p class="mb-1"><strong>Chuyên khoa:</strong> @(Model.ChuyenKhoa != null ? Model.ChuyenKhoa.TenChuyenKhoa : "N/A")</p>
-            <p class="mb-1"><strong>Số điện thoại:</strong> @Model.SoDienThoai</p>
-            <p class="mb-0"><strong>Email:</strong> @Model.Email</p>
-        </div>
+<style>
+    /* Biến màu chủ đạo Modern Minimalist Medical */
+    :root {
+        --med-primary: #0284C7;
+        --med-primary-hover: #0369A1;
+        --med-light-blue: #F0F9FF;
+        --med-border: #BAE6FD;
+        --med-card-border: #E2E8F0;
+        --med-text-main: #0F172A;
+        --med-text-muted: #64748B;
+        --med-bg-subtle: #F8FAFC;
+        --med-danger: #EF4444;
+        --med-danger-hover: #DC2626;
+        --med-danger-light: #FEF2F2;
+        --med-danger-border: #FECDD3;
+    }
 
-        <form asp-action="Delete">
-            <input type="hidden" asp-for="Id" />
-            <button type="submit" class="btn btn-danger btn-lg w-100">XÁC NHẬN XÓA</button>
-            <a asp-action="Index" class="btn btn-secondary w-100 mt-2">Quay lại danh sách</a>
-        </form>
+    /* Header Banner Styling */
+    .med-header-card {
+        background: linear-gradient(135deg, #FFFFFF 0%, var(--med-danger-light) 100%);
+        border: 1px solid var(--med-danger-border);
+        border-radius: 20px;
+    }
+
+    /* Main Delete Card Styling */
+    .med-delete-card {
+        border: 1px solid var(--med-card-border);
+        border-radius: 20px;
+        background-color: #FFFFFF;
+    }
+
+    /* Alert Box */
+    .med-alert-danger {
+        background-color: var(--med-danger-light);
+        border: 1px solid var(--med-danger-border);
+        border-left: 4px solid var(--med-danger) !important;
+        border-radius: 14px;
+    }
+
+    /* Detail Sub-box Styling */
+    .med-detail-box {
+        background-color: var(--med-bg-subtle);
+        border: 1px solid var(--med-card-border);
+        border-radius: 14px;
+        transition: all 0.2s ease;
+    }
+
+        .med-detail-box:hover {
+            border-color: var(--med-border);
+            background-color: #FFFFFF;
+        }
+
+    /* Buttons */
+    .btn-med-danger {
+        background-color: var(--med-danger);
+        color: #FFFFFF;
+        border: none;
+        border-radius: 12px;
+        font-weight: 700;
+        padding: 0.65rem 1.5rem;
+        transition: all 0.25s ease;
+    }
+
+        .btn-med-danger:hover {
+            background-color: var(--med-danger-hover);
+            color: #FFFFFF;
+            box-shadow: 0 6px 16px rgba(239, 68, 68, 0.25);
+        }
+
+    .btn-med-outline {
+        border: 1px solid var(--med-card-border);
+        background-color: #FFFFFF;
+        color: var(--med-text-muted);
+        border-radius: 12px;
+        font-weight: 600;
+        padding: 0.65rem 1.25rem;
+        transition: all 0.2s ease;
+    }
+
+        .btn-med-outline:hover {
+            background-color: var(--med-bg-subtle);
+            color: var(--med-text-main);
+            border-color: #CBD5E1;
+        }
+
+    /* Avatar Box */
+    .med-avatar-box-danger {
+        width: 56px;
+        height: 56px;
+        background-color: #FEE2E2;
+        color: var(--med-danger);
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        flex-shrink: 0;
+    }
+</style>
+
+<div class="container py-4">
+    <!-- Header Banner -->
+    <div class="med-header-card p-4 shadow-sm mb-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+        <div>
+            <div class="d-flex align-items-center gap-2 mb-1">
+                <span class="badge px-3 py-1.5 rounded-pill fw-semibold text-uppercase" style="background-color: #FEE2E2; color: var(--med-danger); font-size: 0.75rem; letter-spacing: 0.5px;">
+                    ⚠️ Cảnh Báo Thao Tác
+                </span>
+            </div>
+            <h3 class="fw-bold mb-1" style="color: var(--med-text-main);">Xác Nhận Xóa Bác Sĩ</h3>
+            <p class="mb-0 small" style="color: var(--med-text-muted);">
+                Hành động này sẽ xóa hoàn toàn hồ sơ bác sĩ khỏi hệ thống
+            </p>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+
+            <!-- Main Delete Card -->
+            <div class="med-delete-card shadow-sm overflow-hidden position-relative mb-4">
+                <!-- Top Accent Line -->
+                <div class="position-absolute top-0 start-0 end-0" style="height: 4px; background-color: var(--med-danger);"></div>
+
+                <div class="card-body p-4 p-md-5">
+
+                    <!-- Alert Box -->
+                    <div class="med-alert-danger p-3 mb-4 d-flex align-items-center gap-3">
+                        <div class="fs-3">⚠️</div>
+                        <div>
+                            <h6 class="fw-bold mb-1" style="color: #991B1B;">Bạn có chắc chắn muốn xóa bác sĩ này không?</h6>
+                            <p class="small mb-0" style="color: #B91C1C;">Dữ liệu sau khi xóa sẽ không thể phục hồi. Hãy kiểm tra kỹ thông tin bên dưới.</p>
+                        </div>
+                    </div>
+
+                    <!-- Doctor Information Preview -->
+                    <div class="p-4 rounded-4 mb-4" style="background-color: var(--med-bg-subtle); border: 1px solid var(--med-card-border);">
+                        <div class="d-flex align-items-center gap-3 mb-4 pb-3 border-bottom" style="border-color: #E2E8F0 !important;">
+                            <div class="med-avatar-box-danger">
+                                👨‍⚕️
+                            </div>
+                            <div>
+                                <span class="small text-uppercase fw-semibold" style="color: var(--med-text-muted); font-size: 0.75rem; letter-spacing: 0.5px;">Bác Sĩ</span>
+                                <h4 class="fw-bold mb-0" style="color: var(--med-text-main);">@Model?.HoTen</h4>
+                            </div>
+                        </div>
+
+                        <!-- Details Grid -->
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <div class="med-detail-box p-3">
+                                    <span class="small d-block mb-1 fw-semibold" style="color: var(--med-text-muted); font-size: 0.8rem;">🏥 Chuyên Khoa</span>
+                                    <span class="fw-bold fs-6" style="color: var(--med-text-main);">
+                                        @(Model?.ChuyenKhoa != null ? Model.ChuyenKhoa.TenChuyenKhoa : "N/A")
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6">
+                                <div class="med-detail-box p-3">
+                                    <span class="small d-block mb-1 fw-semibold" style="color: var(--med-text-muted); font-size: 0.8rem;">📞 Số Điện Thoại</span>
+                                    <span class="fw-bold fs-6" style="color: var(--med-text-main);">
+                                        @Model?.SoDienThoai
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="med-detail-box p-3">
+                                    <span class="small d-block mb-1 fw-semibold" style="color: var(--med-text-muted); font-size: 0.8rem;">✉️ Địa Chỉ Email</span>
+                                    <span class="fw-bold fs-6" style="color: var(--med-text-main);">
+                                        @Model?.Email
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Delete Form & Actions -->
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="d-flex align-items-center justify-content-between pt-2 border-top gap-2" style="border-color: #F1F5F9 !important;">
+                            <a asp-action="Index" class="btn btn-med-outline d-inline-flex align-items-center gap-1.5">
+                                &leftarrow; Hủy &amp; Quay Lại
+                            </a>
+                            <button type="submit" class="btn btn-med-danger shadow-sm d-inline-flex align-items-center gap-2">
+                                <span>🗑️</span> Xác Nhận Xóa
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
     </div>
 </div>
