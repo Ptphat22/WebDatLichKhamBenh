@@ -8,6 +8,7 @@ using Microsoft.EntityFrameworkCore;
 using datLichKhamBenh.Data;
 using datLichKhamBenh.Models;
 using Microsoft.AspNetCore.Authorization;
+using System.Text.Json;
 
 namespace datLichKhamBenh.Controllers
 {
@@ -16,6 +17,7 @@ namespace datLichKhamBenh.Controllers
     {
         public int BacSiId { get; set; }
         public string TenBacSi { get; set; } = "";
+        public string TenChuyenKhoa { get; set; } = "";
         public DateTime NgayLamViec { get; set; }
         public List<string> DanhSachKhungGio { get; set; } = new();
         public bool IsTrong { get; set; }
@@ -43,9 +45,13 @@ namespace datLichKhamBenh.Controllers
                 query = query.Where(b => b.TaiKhoan.TenDangNhap == username);
             }
 
-            var listBacSi = await query.ToListAsync();
+            var listBacSi = await query.Include(b => b.ChuyenKhoa).ToListAsync();
             // LƯU Ý: Đổi "HoTen" thành đúng tên thuộc tính Bác Sĩ trong Model BacSi của bạn nếu khác
             ViewData["BacSiId"] = new SelectList(listBacSi, "Id", "HoTen", selectedId);
+
+            // Tạo bản đồ Id -> Tên chuyên khoa để client có thể hiển thị khi chọn Bác sĩ
+            var map = listBacSi.ToDictionary(b => b.Id, b => b.ChuyenKhoa?.TenChuyenKhoa ?? "Chưa xếp chuyên khoa");
+            ViewData["BacSiKhoaJson"] = JsonSerializer.Serialize(map);
         }
 
         // GET: LichLamViecs (Đã gom nhóm 1 Bác sĩ / 1 Ngày = 1 Row)
@@ -53,7 +59,9 @@ namespace datLichKhamBenh.Controllers
         {
             var query = _context.LichLamViec
                 .Include(l => l.BacSi)
-                .ThenInclude(b => b.TaiKhoan)
+                    .ThenInclude(b => b.TaiKhoan)
+                .Include(l => l.BacSi)
+                    .ThenInclude(b => b.ChuyenKhoa)
                 .AsQueryable();
 
             if (User.IsInRole("Doctor"))
@@ -102,6 +110,7 @@ namespace datLichKhamBenh.Controllers
                 {
                     BacSiId = group.Key.BacSiId,
                     TenBacSi = group.First().BacSi?.HoTen ?? "N/A",
+                    TenChuyenKhoa = group.First().BacSi?.ChuyenKhoa?.TenChuyenKhoa ?? "",
                     NgayLamViec = group.Key.Date,
                     DanhSachKhungGio = dsKhungGio,
                     IsTrong = group.Any(x => x.IsTrong),

@@ -135,6 +135,30 @@
             <div class="d-inline-flex align-items-center justify-content-center bg-white rounded-circle shadow-xs mb-2" style="width: 48px; height: 48px; border: 1px solid var(--med-border);">
                 <span class="fs-4">🩺</span>
             </div>
+
+                <script>
+                    // Parse the JSON map passed from controller
+                    var bacSiKhoaMap = {};
+                    try {
+                        bacSiKhoaMap = JSON.parse('@Html.Raw(ViewData["BacSiKhoaJson"] ?? "{}")');
+                    } catch (e) { bacSiKhoaMap = {}; }
+
+                    function updateKhoaDisplay() {
+                        var sel = document.querySelector('select[name="BacSiId"]');
+                        var display = document.getElementById('chuyenKhoaDisplay');
+                        if (!sel || !display) return;
+                        var val = sel.value;
+                        display.value = bacSiKhoaMap[val] || '';
+                    }
+
+                    document.addEventListener('DOMContentLoaded', function() {
+                        var sel = document.querySelector('select[name="BacSiId"]');
+                        if (sel) {
+                            sel.addEventListener('change', updateKhoaDisplay);
+                        }
+                        updateKhoaDisplay();
+                    });
+                </script>
             <h4 class="fw-bold mb-1" style="color: var(--med-text-main);">Thiết Lập Lịch Làm Việc Bác Sĩ</h4>
             <p class="mb-0 small" style="color: var(--med-text-muted);">Lựa chọn thông tin bác sĩ, ngày khám và kích hoạt các khung giờ phục vụ</p>
         </div>
@@ -149,6 +173,12 @@
                     <div class="col-md-6">
                         <label class="form-label fw-bold small text-uppercase" style="color: var(--med-text-muted); letter-spacing: 0.5px;">Bác Sĩ Cung Cấp Lịch</label>
                         <select asp-for="BacSiId" class="form-select form-med-input" asp-items="ViewBag.BacSiId"></select>
+                    </div>
+
+                    <!-- Chuyên khoa (hiển thị tự động theo bác sĩ) -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold small text-uppercase" style="color: var(--med-text-muted); letter-spacing: 0.5px;">Chuyên Khoa</label>
+                        <input id="chuyenKhoaDisplay" type="text" class="form-control form-med-input" readonly />
                     </div>
 
                     <!-- Ngày -->

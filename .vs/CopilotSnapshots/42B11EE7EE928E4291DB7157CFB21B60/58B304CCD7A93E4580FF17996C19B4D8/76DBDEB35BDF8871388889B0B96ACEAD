@@ -1,0 +1,234 @@
+﻿@model IEnumerable<datLichKhamBenh.Controllers.LichLamViecGomRowViewModel>
+
+@{
+    ViewData["Title"] = "Quản Lý Lịch Làm Việc Bác Sĩ";
+    // Tự động phân chia Layout dựa trên quyền của tài khoản đang đăng nhập
+    if (User.IsInRole("Admin"))
+    {
+        Layout = "_Layout"; // Hoặc layout dành riêng cho Admin của bạn
+    }
+    else if (User.IsInRole("Doctor"))
+    {
+        Layout = "_BacSiLayout"; // Layout chuyên biệt của bác sĩ
+    }
+    else
+    {
+        Layout = "_Layout"; // Mặc định chung
+    }
+}
+
+<style>
+    /* Biến màu chủ đạo Modern Minimalist Medical */
+    :root {
+        --med-primary: #0284C7;
+        --med-primary-hover: #0369A1;
+        --med-light-blue: #F0F9FF;
+        --med-border: #BAE6FD;
+        --med-card-border: #E2E8F0;
+        --med-text-main: #0F172A;
+        --med-text-muted: #64748B;
+    }
+
+    /* Container & Header Styling */
+    .med-header-card {
+        background: linear-gradient(135deg, #FFFFFF 0%, var(--med-light-blue) 100%);
+        border: 1px solid var(--med-card-border);
+        border-radius: 20px;
+    }
+
+    .btn-med-primary {
+        background-color: var(--med-primary);
+        color: #FFFFFF;
+        border: none;
+        border-radius: 12px;
+        font-weight: 600;
+        transition: all 0.25s ease;
+    }
+
+        .btn-med-primary:hover {
+            background-color: var(--med-primary-hover);
+            color: #FFFFFF;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25);
+        }
+
+    /* Minimalist Table Styling */
+    .table-med {
+        --bs-table-bg: transparent;
+    }
+
+        .table-med th {
+            background-color: #F8FAFC;
+            color: var(--med-text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.6px;
+            border-bottom: 1px solid var(--med-card-border);
+        }
+
+        .table-med td {
+            border-bottom: 1px solid #F1F5F9;
+            padding-top: 1.1rem;
+            padding-bottom: 1.1rem;
+        }
+
+    /* Medical Chips & Badges */
+    .time-chip-med {
+        background-color: var(--med-light-blue);
+        color: var(--med-primary);
+        border: 1px solid var(--med-border);
+        font-size: 0.85rem;
+        font-weight: 600;
+        border-radius: 8px;
+    }
+
+    .status-badge-open {
+        background-color: #ECFDF5;
+        color: #059669;
+        border: 1px solid #A7F3D0;
+    }
+
+    .status-badge-full {
+        background-color: #F8FAFC;
+        color: #64748B;
+        border: 1px solid var(--med-card-border);
+    }
+
+    .btn-delete-subtle {
+        color: #EF4444;
+        background-color: #FEF2F2;
+        border: 1px solid #FCA5A5;
+        border-radius: 8px;
+        transition: all 0.2s ease;
+    }
+
+        .btn-delete-subtle:hover {
+            background-color: #EF4444;
+            color: #FFFFFF;
+        }
+
+    .avatar-icon {
+        width: 40px;
+        height: 40px;
+        background-color: var(--med-light-blue);
+        color: var(--med-primary);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+    }
+</style>
+
+<div class="container py-4">
+    <!-- Header Card -->
+    <div class="med-header-card p-4 shadow-sm mb-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+            <div class="d-flex align-items-center gap-2 mb-1">
+                <span class="fs-5">🩺</span>
+                <h3 class="fw-bold mb-0" style="color: var(--med-text-main);">Quản Lý Lịch Làm Việc Bác Sĩ</h3>
+            </div>
+            <p class="mb-0 small" style="color: var(--med-text-muted);">
+                Theo dõi, sắp xếp và điều phối các ca khám bệnh theo ngày
+            </p>
+        </div>
+        <a asp-action="Create" class="btn btn-med-primary px-4 py-2.5 d-inline-flex align-items-center gap-2">
+            <span>+</span> Thiết lập lịch làm việc mới
+        </a>
+    </div>
+
+    <!-- Card Chứa Bảng -->
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden" style="border: 1px solid var(--med-card-border) !important;">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 table-med">
+                <thead>
+                    <tr>
+                        <th class="py-3 ps-4">Bác sĩ</th>
+                        <th class="py-3">Ngày làm việc</th>
+                        <th class="py-3">Khung giờ ca khám</th>
+                        <th class="py-3">Trạng thái slot</th>
+                        <th class="py-3 text-end pe-4">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center py-5">
+                                <div class="py-4">
+                                    <div class="fs-2 mb-2" style="color: var(--med-primary);">📅</div>
+                                    <h6 class="fw-bold" style="color: var(--med-text-main);">Chưa có lịch làm việc nào được thiết lập</h6>
+                                    <p class="small mb-0" style="color: var(--med-text-muted);">Vui lòng chọn nút thiết lập phía trên để thêm khung giờ làm việc mới.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <!-- Bác sĩ -->
+                                <td class="ps-4">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="avatar-icon">
+                                            👨‍⚕️
+                                        </div>
+                                        <div>
+                                            <span class="fw-bold fs-6 d-block" style="color: var(--med-text-main);">@item.TenBacSi</span>
+                                        </div>
+                                    </div>
+                                </td>
+
+                                <!-- Ngày làm việc -->
+                                <td>
+                                    <span class="badge bg-white text-dark border px-3 py-2 rounded-2 fw-medium shadow-2xs" style="border-color: var(--med-card-border) !important;">
+                                        🗓️ @item.NgayLamViec.ToString("dd/MM/yyyy")
+                                    </span>
+                                </td>
+
+                                <!-- Danh sách ca khám -->
+                                <td>
+                                    <div class="d-flex flex-wrap gap-2">
+                                        @foreach (var khungGio in item.DanhSachKhungGio)
+                                        {
+                                            <span class="time-chip-med px-3 py-1 d-inline-flex align-items-center gap-1">
+                                                ⏰ @khungGio
+                                            </span>
+                                        }
+                                    </div>
+                                </td>
+
+                                <!-- Trạng thái -->
+                                <td>
+                                    @if (item.IsTrong)
+                                    {
+                                        <span class="badge status-badge-open px-3 py-2 rounded-pill fw-medium">
+                                            ● Còn trống
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge status-badge-full px-3 py-2 rounded-pill fw-medium">
+                                            ● Đã kín
+                                        </span>
+                                    }
+                                </td>
+
+                                <!-- Thao tác xóa -->
+                                <td class="text-end pe-4">
+                                    <form asp-action="Delete" asp-route-id="@item.DanhSachId.FirstOrDefault()" method="post" class="d-inline" onsubmit="return confirm('Bạn có chắc muốn xóa lịch làm việc ngày này của bác sĩ?');">
+                                        <button type="submit" class="btn btn-delete-subtle btn-sm px-3 py-1.5 fw-semibold">
+                                            Xóa
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

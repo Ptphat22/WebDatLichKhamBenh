@@ -11,7 +11,7 @@
     }
     else if (User.IsInRole("Patient"))
     {
-        Layout = "_BenhNhanLayout"; // Layout chuyên biệt của bác sĩ
+        Layout = "_BenhNhanLayout"; // Layout chuyên biệt của bệnh nhân
     }
     else
     {
@@ -53,7 +53,7 @@
                 <!-- Thống kê nhanh -->
                 <div class="row pt-2 g-3">
                     <div class="col-6 col-sm-4">
-                        <h4 class="fw-bold mb-0 text-primary-custom">100+</h4>
+                        <h4 class="fw-bold mb-0 text-primary-custom">30+</h4>
                         <small class="text-muted">Bác sĩ chuyên khoa</small>
                     </div>
                     <div class="col-6 col-sm-4">
@@ -130,7 +130,6 @@
 
         <div class="row g-4">
             <div class="col-md-3 col-sm-6">
-                <!-- ĐÃ SỬA: ChuyênKhoa thành ChuyênKhoas, Detail thành Details -->
                 <a asp-controller="ChuyenKhoas" asp-action="Details" asp-route-id="1" class="text-decoration-none">
                     <div class="specialty-card">
                         <div class="specialty-icon">
@@ -180,7 +179,6 @@
         </div>
 
         <div class="text-center mt-5">
-            <!-- ĐÃ SỬA: ChuyênKhoa thành ChuyênKhoas -->
             <a asp-controller="ChuyenKhoas" asp-action="Index" class="btn btn-outline-custom">
                 Xem Tất Cả Chuyên Khoa <i class="bi bi-arrow-right ms-1"></i>
             </a>
@@ -227,6 +225,118 @@
     </div>
 </section>
 
+<div id="chat-widget-button" style="position: fixed; bottom: 25px; right: 25px; background: #0d6efd; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.25); z-index: 9999; font-size: 26px; transition: transform 0.2s;">
+    💬
+</div>
+
+<div id="chat-window" style="position: fixed; bottom: 95px; right: 25px; width: 360px; height: 480px; background: white; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.2); display: none; flex-direction: column; z-index: 9999; overflow: hidden; border: 1px solid #e0e0e0;">
+    <div style="background: #0d6efd; color: white; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 16px;">
+        <span>🤖 Hỗ Trợ Khách Hàng</span>
+        <span id="close-chat" style="cursor: pointer; font-size: 22px; font-weight: bold; line-height: 1;">&times;</span>
+    </div>
+
+    <div id="chat-messages" style="flex: 1; padding: 15px; overflow-y: auto; background: #f8f9fa; display: flex; flex-direction: column; gap: 10px;">
+        <div style="background: #e9ecef; color: #333; padding: 10px 14px; border-radius: 10px; max-width: 85%; align-self: flex-start; font-size: 14px; line-height: 1.4;">
+            Xin chào! Tôi có thể giúp gì cho việc tra cứu bác sĩ hoặc đặt lịch khám của bạn hôm nay?
+        </div>
+    </div>
+
+    <div style="padding: 12px; border-top: 1px solid #e0e0e0; display: flex; gap: 8px; background: white;">
+        <input type="text" id="chat-input" placeholder="Nhập câu hỏi của bạn..." style="flex: 1; padding: 10px 12px; border: 1px solid #ced4da; border-radius: 6px; outline: none; font-size: 14px;" />
+        <button id="send-btn" style="background: #0d6efd; color: white; border: none; padding: 0 16px; border-radius: 6px; cursor: pointer; font-weight: 600;">Gửi</button>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const chatBtn = document.getElementById('chat-widget-button');
+        const chatWindow = document.getElementById('chat-window');
+        const closeChat = document.getElementById('close-chat');
+        const sendBtn = document.getElementById('send-btn');
+        const chatInput = document.getElementById('chat-input');
+        const chatMessages = document.getElementById('chat-messages');
+
+        chatBtn.addEventListener('mouseenter', () => chatBtn.style.transform = 'scale(1.08)');
+        chatBtn.addEventListener('mouseleave', () => chatBtn.style.transform = 'scale(1)');
+
+        chatBtn.addEventListener('click', () => {
+            chatWindow.style.display = chatWindow.style.display === 'flex' ? 'none' : 'flex';
+            if (chatWindow.style.display === 'flex') {
+                chatInput.focus();
+            }
+        });
+
+        closeChat.addEventListener('click', () => {
+            chatWindow.style.display = 'none';
+        });
+
+        async function sendMessage() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+
+            appendMessage(text, 'user');
+            chatInput.value = '';
+
+            const loadingId = appendMessage('Đang trả lời...', 'bot', true);
+
+            try {
+                const response = await fetch('/Chat/SendMessage', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ message: text })
+                });
+
+                const data = await response.json();
+
+                const loadingElement = document.getElementById(loadingId);
+                if (loadingElement) loadingElement.remove();
+
+                appendMessage(data.reply || 'Xin lỗi, hệ thống chưa nhận được phản hồi.', 'bot');
+            } catch (error) {
+                const loadingElement = document.getElementById(loadingId);
+                if (loadingElement) loadingElement.remove();
+                appendMessage('Đã xảy ra lỗi kết nối với máy chủ.', 'bot');
+            }
+        }
+
+        sendBtn.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        function appendMessage(text, sender, isLoading = false) {
+            const msgDiv = document.createElement('div');
+            const msgId = 'msg-' + Date.now();
+            if (isLoading) msgDiv.id = msgId;
+
+            msgDiv.style.padding = '10px 14px';
+            msgDiv.style.borderRadius = '10px';
+            msgDiv.style.maxWidth = '85%';
+            msgDiv.style.fontSize = '14px';
+            msgDiv.style.lineHeight = '1.4';
+
+            if (sender === 'user') {
+                msgDiv.style.background = '#0d6efd';
+                msgDiv.style.color = 'white';
+                msgDiv.style.alignSelf = 'flex-end';
+            } else {
+                msgDiv.style.background = '#e9ecef';
+                msgDiv.style.color = '#333';
+                msgDiv.style.alignSelf = 'flex-start';
+                if (isLoading) msgDiv.style.fontStyle = 'italic';
+            }
+
+            msgDiv.textContent = text;
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            return msgId;
+        }
+    });
+</script>
+<!-- ================= END CHAT WIDGET ================= -->
 @section Styles {
     <link rel="stylesheet" href="~/css/client-home.css" asp-append-version="true" />
 }

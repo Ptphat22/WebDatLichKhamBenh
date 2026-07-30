@@ -1,0 +1,255 @@
+﻿@model datLichKhamBenh.Models.LichLamViec
+
+@{
+    ViewData["Title"] = "Thiết Lập Lịch Làm Việc";
+}
+
+<style>
+    :root {
+        --med-primary: #0284C7;
+        --med-primary-hover: #0369A1;
+        --med-light-blue: #F0F9FF;
+        --med-border: #BAE6FD;
+        --med-card-border: #E2E8F0;
+        --med-text-main: #0F172A;
+        --med-text-muted: #64748B;
+    }
+
+    /* Style khung chọn giờ kiểu Modern Minimalist Badge */
+    .time-checkbox {
+        display: none;
+    }
+
+    .time-label {
+        display: block;
+        padding: 12px 10px;
+        background-color: #FFFFFF;
+        border: 1.5px solid var(--med-card-border);
+        border-radius: 12px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: var(--med-text-muted);
+        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        user-select: none;
+        text-align: center;
+    }
+
+        .time-label:hover {
+            border-color: var(--med-border);
+            background-color: var(--med-light-blue);
+            color: var(--med-primary);
+        }
+
+    .time-checkbox:checked + .time-label {
+        background-color: var(--med-light-blue);
+        border-color: var(--med-primary);
+        color: var(--med-primary);
+        box-shadow: 0 4px 12px rgba(2, 132, 199, 0.12);
+    }
+
+    /* Input & Select Customization */
+    .form-med-input {
+        border: 1.5px solid var(--med-card-border);
+        border-radius: 12px;
+        padding: 10px 14px;
+        font-size: 0.95rem;
+        color: var(--med-text-main);
+        transition: all 0.2s ease;
+    }
+
+        .form-med-input:focus {
+            border-color: var(--med-primary);
+            box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.1);
+        }
+
+    /* Buttons */
+    .btn-med-primary {
+        background-color: var(--med-primary);
+        color: #FFFFFF;
+        border: none;
+        border-radius: 12px;
+        font-weight: 600;
+        transition: all 0.25s ease;
+    }
+
+        .btn-med-primary:hover {
+            background-color: var(--med-primary-hover);
+            color: #FFFFFF;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25);
+        }
+
+    .btn-med-secondary {
+        background-color: #F1F5F9;
+        color: var(--med-text-muted);
+        border: 1px solid var(--med-card-border);
+        border-radius: 12px;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+
+        .btn-med-secondary:hover {
+            background-color: #E2E8F0;
+            color: var(--med-text-main);
+        }
+
+    .btn-med-pill {
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        padding: 6px 14px;
+        border: 1px solid var(--med-border);
+        background-color: #FFFFFF;
+        color: var(--med-primary);
+        transition: all 0.2s ease;
+    }
+
+        .btn-med-pill:hover {
+            background-color: var(--med-primary);
+            color: #FFFFFF;
+        }
+
+    .btn-med-pill-muted {
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        padding: 6px 14px;
+        border: 1px solid var(--med-card-border);
+        background-color: #FFFFFF;
+        color: var(--med-text-muted);
+        transition: all 0.2s ease;
+    }
+
+        .btn-med-pill-muted:hover {
+            background-color: #FEF2F2;
+            color: #EF4444;
+            border-color: #FCA5A5;
+        }
+</style>
+
+<div class="container py-4" style="max-width: 800px;">
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden" style="border: 1px solid var(--med-card-border) !important;">
+        <!-- Header Banner -->
+        <div class="p-4 text-center border-bottom" style="background: linear-gradient(135deg, #FFFFFF 0%, var(--med-light-blue) 100%);">
+            <div class="d-inline-flex align-items-center justify-content-center bg-white rounded-circle shadow-xs mb-2" style="width: 48px; height: 48px; border: 1px solid var(--med-border);">
+                <span class="fs-4">🩺</span>
+            </div>
+            <h4 class="fw-bold mb-1" style="color: var(--med-text-main);">Thiết Lập Lịch Làm Việc Bác Sĩ</h4>
+            <p class="mb-0 small" style="color: var(--med-text-muted);">Lựa chọn thông tin bác sĩ, ngày khám và kích hoạt các khung giờ phục vụ</p>
+        </div>
+
+        <!-- Form Content -->
+        <div class="card-body p-4 p-md-5 bg-white">
+            <form asp-action="Create" method="post">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3 mb-4 fs-6"></div>
+
+                <div class="row g-3 mb-4">
+                    <!-- Bác sĩ -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold small text-uppercase" style="color: var(--med-text-muted); letter-spacing: 0.5px;">Bác Sĩ Cung Cấp Lịch</label>
+                        <select asp-for="BacSiId" class="form-select form-med-input" asp-items="ViewBag.BacSiId"></select>
+                    </div>
+
+                    <!-- Chuyên khoa (hiển thị tự động theo bác sĩ) -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold small text-uppercase" style="color: var(--med-text-muted); letter-spacing: 0.5px;">Chuyên Khoa</label>
+                        <input id="chuyenKhoaDisplay" type="text" class="form-control form-med-input" readonly />
+                    </div>
+
+                    <!-- Ngày -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold small text-uppercase" style="color: var(--med-text-muted); letter-spacing: 0.5px;">Ngày Làm Việc</label>
+                        <input asp-for="NgayLamViec" type="date" class="form-control form-med-input" value="@DateTime.Now.ToString("yyyy-MM-dd")" required />
+                    </div>
+                </div>
+
+                <!-- Section Chọn Khung Giờ Khám -->
+                <div class="p-4 rounded-4 mb-4" style="background-color: #F8FAFC; border: 1px solid var(--med-card-border);">
+                    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3 pb-3 border-bottom">
+                        <div>
+                            <h6 class="fw-bold mb-0" style="color: var(--med-text-main);">Khung Giờ Khám Bệnh</h6>
+                            <small style="color: var(--med-text-muted);">Chọn nhanh ca khám hoặc tích chọn từng giờ</small>
+                        </div>
+                        <div class="d-flex flex-wrap gap-1">
+                            <button type="button" class="btn btn-med-pill" onclick="selectShift('morning')">☀️ Ca sáng</button>
+                            <button type="button" class="btn btn-med-pill" onclick="selectShift('afternoon')">🌤️ Ca chiều</button>
+                            <button type="button" class="btn btn-med-pill-muted" onclick="deselectAll()">✕ Bỏ chọn</button>
+                        </div>
+                    </div>
+
+                    <!-- Ca Sáng -->
+                    <div class="mb-4">
+                        <span class="badge mb-2 px-2.5 py-1.5 rounded-2 fw-semibold" style="background-color: var(--med-light-blue); color: var(--med-primary); font-size: 0.75rem;">
+                            ☀️ CA SÁNG (07:30 - 11:30)
+                        </span>
+                        <div class="row g-2">
+                            <div class="col-6 col-sm-3">
+                                <input type="checkbox" name="selectedKhungGio" value="07:30 - 08:30" id="t1" class="time-checkbox slot-morning">
+                                <label for="t1" class="time-label">07:30 - 08:30</label>
+                            </div>
+                            <div class="col-6 col-sm-3">
+                                <input type="checkbox" name="selectedKhungGio" value="08:30 - 09:30" id="t2" class="time-checkbox slot-morning">
+                                <label for="t2" class="time-label">08:30 - 09:30</label>
+                            </div>
+                            <div class="col-6 col-sm-3">
+                                <input type="checkbox" name="selectedKhungGio" value="09:30 - 10:30" id="t3" class="time-checkbox slot-morning">
+                                <label for="t3" class="time-label">09:30 - 10:30</label>
+                            </div>
+                            <div class="col-6 col-sm-3">
+                                <input type="checkbox" name="selectedKhungGio" value="10:30 - 11:30" id="t4" class="time-checkbox slot-morning">
+                                <label for="t4" class="time-label">10:30 - 11:30</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ca Chiều -->
+                    <div>
+                        <span class="badge mb-2 px-2.5 py-1.5 rounded-2 fw-semibold" style="background-color: #FFFBEB; color: #D97706; font-size: 0.75rem;">
+                            🌤️ CA CHIỀU (13:30 - 17:30)
+                        </span>
+                        <div class="row g-2">
+                            <div class="col-6 col-sm-3">
+                                <input type="checkbox" name="selectedKhungGio" value="13:30 - 14:30" id="t5" class="time-checkbox slot-afternoon">
+                                <label for="t5" class="time-label">13:30 - 14:30</label>
+                            </div>
+                            <div class="col-6 col-sm-3">
+                                <input type="checkbox" name="selectedKhungGio" value="14:30 - 15:30" id="t6" class="time-checkbox slot-afternoon">
+                                <label for="t6" class="time-label">14:30 - 15:30</label>
+                            </div>
+                            <div class="col-6 col-sm-3">
+                                <input type="checkbox" name="selectedKhungGio" value="15:30 - 16:30" id="t7" class="time-checkbox slot-afternoon">
+                                <label for="t7" class="time-label">15:30 - 16:30</label>
+                            </div>
+                            <div class="col-6 col-sm-3">
+                                <input type="checkbox" name="selectedKhungGio" value="16:30 - 17:30" id="t8" class="time-checkbox slot-afternoon">
+                                <label for="t8" class="time-label">16:30 - 17:30</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="d-flex justify-content-end align-items-center gap-2 pt-2">
+                    <a asp-action="Index" class="btn btn-med-secondary px-4 py-2.5">Hủy bỏ</a>
+                    <button type="submit" class="btn btn-med-primary px-4 py-2.5">Lưu Lịch Làm Việc</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function selectShift(shift) {
+            if (shift === 'morning') {
+                document.querySelectorAll('.slot-morning').forEach(cb => cb.checked = true);
+            } else if (shift === 'afternoon') {
+                document.querySelectorAll('.slot-afternoon').forEach(cb => cb.checked = true);
+            }
+        }
+        function deselectAll() {
+            document.querySelectorAll('.time-checkbox').forEach(cb => cb.checked = false);
+        }
+    </script>
+}
