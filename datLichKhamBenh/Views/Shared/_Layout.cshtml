@@ -46,13 +46,22 @@
                                 <li class="nav-item">
                                     <a class="nav-link text-dark" asp-controller="BenhNhans" asp-action="Index">Bệnh Nhân</a>
                                 </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-primary fw-bold" asp-controller="ThongKe" asp-action="Index">
+                                        <i class="bi bi-bar-chart-fill me-1"></i>Thống Kê
+                                    </a>
+                                </li>
                             }
 
-                            @* 2. Quyền Admin & Receptionist *@
                             @if (User.IsInRole("Admin") || User.IsInRole("Receptionist"))
                             {
                                 <li class="nav-item">
                                     <a class="nav-link text-dark" asp-controller="LichHens" asp-action="Index">Lịch Hẹn Khám</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-primary fw-semibold" asp-controller="ThanhToan" asp-action="TraCuuThanhToan">
+                                        <i class="bi bi-cash-coin me-1"></i>Thanh Toán
+                                    </a>
                                 </li>
                             }
 

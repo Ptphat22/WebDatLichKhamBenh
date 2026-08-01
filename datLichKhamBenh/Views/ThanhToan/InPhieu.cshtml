@@ -1,0 +1,107 @@
+﻿@model datLichKhamBenh.Models.LichHen
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Phiếu Xác Nhận Thanh Toán";
+    decimal tienKham = Model.SoTien > 0 ? Model.SoTien : (Model.BacSi?.ChuyenKhoa?.GiaKham ?? 100000);
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <title>Phiếu Khám Bệnh - #@Model.Id</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+            body {
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                background: #fff;
+                color: #000;
+            }
+
+            .invoice-box {
+                max-width: 700px;
+                margin: auto;
+                padding: 30px;
+                border: 1px solid #eee;
+                box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+                margin-top: 50px;
+            }
+
+            @@media print {
+                .no-print {
+                    display: none;
+                }
+
+                .invoice-box {
+                    border: none;
+                    box-shadow: none;
+                    margin-top: 0;
+                }
+            }
+    </style>
+</head>
+<body>
+    <div class="invoice-box">
+        <div class="text-center mb-4">
+            <h3 class="fw-bold text-uppercase">PHÒNG KHÁM ĐA KHOA</h3>
+            <p class="text-muted mb-1">Địa chỉ: Hà Nội, Việt Nam | Hotline: 1900 xxxx</p>
+            <h4 class="fw-bold text-primary mt-3">PHIẾU XÁC NHẬN THANH TOÁN</h4>
+            <span class="text-muted">Mã lịch hẹn: <strong>#@Model.Id</strong></span>
+        </div>
+
+        <hr />
+
+        <div class="row mb-3">
+            <div class="col-6">
+                <p><strong>Họ tên bệnh nhân:</strong> @Model.BenhNhan?.HoTen</p>
+                <p><strong>Số điện thoại:</strong> @Model.BenhNhan?.SoDienThoai</p>
+            </div>
+            <div class="col-6 text-end">
+                <p><strong>Ngày khám:</strong> @Model.NgayHen.ToString("dd/MM/yyyy") - @Model.GioHen</p>
+                <p><strong>Thời gian TT:</strong> @(Model.ThoiGianThanhToan?.ToString("dd/MM/yyyy HH:mm") ?? DateTime.Now.ToString("dd/MM/yyyy HH:mm"))</p>
+            </div>
+        </div>
+
+        <table class="table table-bordered">
+            <thead class="table-light">
+                <tr>
+                    <th>Nội dung dịch vụ</th>
+                    <th>Chuyên khoa</th>
+                    <th class="text-end">Thành tiền</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Khám bệnh theo lịch hẹn</td>
+                    <td>@Model.BacSi?.ChuyenKhoa?.TenChuyenKhoa</td>
+                    <td class="text-end fw-bold">@tienKham.ToString("N0") VNĐ</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="text-end mb-4">
+            <h5>Tổng thanh toán: <span class="text-danger fw-bold">@tienKham.ToString("N0") VNĐ</span></h5>
+            <p class="text-success fw-semibold fst-italic">Trạng thái: Đã thanh toán</p>
+        </div>
+
+        <div class="row mt-5 text-center">
+            <div class="col-6">
+                <p class="fw-bold">Bệnh nhân ký tên</p>
+                <br /><br />
+            </div>
+            <div class="col-6">
+                <p class="fw-bold">Nhân viên thu ngân / Tiếp nhận</p>
+                <p class="text-muted small">(Ký và ghi rõ họ tên)</p>
+                <br /><br />
+                <p class="fw-semibold">@User.Identity?.Name</p>
+            </div>
+        </div>
+
+        <div class="text-center mt-4 no-print">
+            <button onclick="window.print()" class="btn btn-primary px-4">In Phiếu Ngay</button>
+            <a href="/ThanhToan/TraCuuThanhToan" class="btn btn-secondary px-4">Quay lại</a>
+        </div>
+    </div>
+</body>
+</html>

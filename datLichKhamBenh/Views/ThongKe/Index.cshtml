@@ -1,0 +1,96 @@
+﻿@{
+    ViewData["Title"] = "Thống kê lịch khám bệnh";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Bảng Thống Kê & Báo Cáo Hệ Thống</h2>
+
+    <!-- Các thẻ đếm tổng quan -->
+    <div class="row text-white mb-4">
+        <div class="col-md-3">
+            <div class="card bg-primary p-3">
+                <h5>Tổng số lịch hẹn</h5>
+                <h3>@ViewBag.TongSoLich</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-warning p-3">
+                <h5>Chờ duyệt</h5>
+                <h3>@ViewBag.ChoDuyet</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-success p-3">
+                <h5>Đã duyệt / Khám</h5>
+                <h3>@(ViewBag.DaDuyet + ViewBag.DaKham)</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-danger p-3">
+                <h5>Đã hủy / Từ chối</h5>
+                <h3>@(ViewBag.DaHuy + ViewBag.BiTuChoi)</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nút xuất CSV -->
+    <div class="mb-3">
+        <a asp-action="ExportCsv" class="btn btn-success">Xuất báo cáo CSV</a>
+    </div>
+
+    <div class="row">
+        <!-- Thống kê theo Bác sĩ -->
+        <div class="col-md-6">
+            <div class="card p-3 mb-3">
+                <h4>Thống kê theo Bác sĩ</h4>
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Bác sĩ</th>
+                            <th>Số lượng lịch hẹn</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (ViewBag.ThongKeBacSi != null)
+                        {
+                            foreach (var item in ViewBag.ThongKeBacSi)
+                            {
+                                <tr>
+                                    <td>@item.TenBacSi</td>
+                                    <td><strong>@item.SoLuot</strong></td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Thống kê theo Ngày -->
+        <div class="col-md-6">
+            <div class="card p-3 mb-3">
+                <h4>Thống kê theo Ngày</h4>
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Ngày hẹn</th>
+                            <th>Số lượng lịch hẹn</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (ViewBag.ThongKeTheoNgay != null)
+                        {
+                            foreach (var item in ViewBag.ThongKeTheoNgay)
+                            {
+                                <tr>
+                                    <td>@item.Ngay</td>
+                                    <td><strong>@item.SoLuot</strong></td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

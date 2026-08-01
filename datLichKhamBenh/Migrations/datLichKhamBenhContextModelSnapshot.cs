@@ -109,6 +109,9 @@ namespace datLichKhamBenh.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
 
+                    b.Property<decimal>("GiaKham")
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<string>("MoTa")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -125,12 +128,14 @@ namespace datLichKhamBenh.Migrations
                         new
                         {
                             Id = 1,
+                            GiaKham = 0m,
                             MoTa = "Khám nội tổng quát",
                             TenChuyenKhoa = "Khoa Nội"
                         },
                         new
                         {
                             Id = 2,
+                            GiaKham = 0m,
                             MoTa = "Chăm sóc sức khỏe trẻ em",
                             TenChuyenKhoa = "Khoa Nhi"
                         });
@@ -150,6 +155,9 @@ namespace datLichKhamBenh.Migrations
                     b.Property<int>("BenhNhanId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("ChuyenKhoaId")
+                        .HasColumnType("int");
+
                     b.Property<string>("GhiChu")
                         .HasColumnType("nvarchar(max)");
 
@@ -163,15 +171,32 @@ namespace datLichKhamBenh.Migrations
                     b.Property<DateTime>("NgayHen")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("NhanVienThuTien")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PhuongThucThanhToan")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("SoTien")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime?>("ThoiGianThanhToan")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("TrangThai")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("TrangThaiThanhToan")
+                        .HasColumnType("bit");
 
                     b.HasKey("Id");
 
                     b.HasIndex("BacSiId");
 
                     b.HasIndex("BenhNhanId");
+
+                    b.HasIndex("ChuyenKhoaId");
 
                     b.ToTable("LichHen");
                 });
@@ -295,6 +320,10 @@ namespace datLichKhamBenh.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("datLichKhamBenh.Models.ChuyenKhoa", null)
+                        .WithMany("LichHens")
+                        .HasForeignKey("ChuyenKhoaId");
+
                     b.Navigation("BacSi");
 
                     b.Navigation("BenhNhan");
@@ -326,6 +355,8 @@ namespace datLichKhamBenh.Migrations
             modelBuilder.Entity("datLichKhamBenh.Models.ChuyenKhoa", b =>
                 {
                     b.Navigation("BacSis");
+
+                    b.Navigation("LichHens");
                 });
 #pragma warning restore 612, 618
         }

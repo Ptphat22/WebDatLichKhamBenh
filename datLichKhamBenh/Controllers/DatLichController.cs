@@ -149,7 +149,15 @@ namespace datLichKhamBenh.Controllers
 
             try
             {
-                // Tạo lịch hẹn mới
+                // Lấy thông tin bác sĩ và chuyên khoa để xác định số tiền khám
+                var bacSi = await _context.BacSi.Include(b => b.ChuyenKhoa).FirstOrDefaultAsync(b => b.Id == bacSiId.Value);
+                decimal tienKham = 150000; // Giá mặc định nếu chưa cấu hình
+                if (bacSi?.ChuyenKhoa?.GiaKham > 0)
+                {
+                    tienKham = bacSi.ChuyenKhoa.GiaKham;
+                }
+
+                // Tạo lịch hẹn mới kèm theo thông tin thanh toán
                 var lichHen = new LichHen
                 {
                     BenhNhanId = benhNhan.Id,
@@ -157,7 +165,9 @@ namespace datLichKhamBenh.Controllers
                     NgayHen = ngayKham,
                     GioHen = gioHenTimeSpan,
                     TrangThai = "Chờ xác nhận",
-                    LyDoKham = lyDoKham
+                    LyDoKham = lyDoKham,
+                    TrangThaiThanhToan = false, // Mặc định chưa thanh toán
+                    SoTien = tienKham           // Gán số tiền khám theo chuyên khoa
                 };
 
                 // Cập nhật lịch làm việc - đánh dấu slot này không còn trống
@@ -167,8 +177,8 @@ namespace datLichKhamBenh.Controllers
                 _context.LichLamViec.Update(lichLamViec);
                 await _context.SaveChangesAsync();
 
-                TempData["ThongBao"] = "Đặt lịch khám thành công! Vui lòng chờ bệnh viện xác nhận.";
-                return RedirectToAction("LichSu");
+                // Chuyển hướng sang trang thanh toán QR riêng của bệnh nhân
+                return RedirectToAction("ThanhToanBenhNhan", "ThanhToan", new { id = lichHen.Id });
             }
             catch (Exception ex)
             {

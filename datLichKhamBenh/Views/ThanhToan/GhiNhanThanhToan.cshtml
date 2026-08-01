@@ -1,0 +1,40 @@
+﻿@model datLichKhamBenh.Models.LichHen
+
+@{
+    ViewData["Title"] = "Ghi Nhận Thanh Toán";
+}
+
+<div class="container py-4" style="max-width: 600px;">
+    <div class="card shadow border-0 p-4">
+        <h3 class="fw-bold mb-3 text-primary">Ghi Nhận Thanh Toán Lịch Hẹn #@Model.Id</h3>
+
+        <div class="mb-3">
+            <p><strong>Bệnh nhân:</strong> @Model.BenhNhan?.HoTen</p>
+            <p><strong>Chuyên khoa:</strong> @Model.BacSi?.ChuyenKhoa?.TenChuyenKhoa</p>
+            <p><strong>Khung giờ:</strong> @Model.GioHen ngày @Model.NgayHen.ToString("dd/MM/yyyy")</p>
+        </div>
+
+        <form asp-action="GhiNhanThanhToan" method="post">
+            <input type="hidden" name="id" value="@Model.Id" />
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Số tiền thu (VNĐ):</label>
+                <input type="number" name="soTien" class="form-control" value="@Model.SoTien" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Phương thức thanh toán:</label>
+                <select name="phuongThucThanhToan" class="form-select">
+                    <option value="Chuyển khoản online">Chuyển khoản online</option>
+                    <option value="Tiền mặt">Tiền mặt</option>
+                    <option value="MoMo">Ví MoMo</option>
+                </select>
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+                <a asp-action="TraCuuThanhToan" class="btn btn-secondary">Quay lại</a>
+                <button type="submit" class="btn btn-success px-4">Xác nhận thanh toán</button>
+            </div>
+        </form>
+    </div>
+</div>

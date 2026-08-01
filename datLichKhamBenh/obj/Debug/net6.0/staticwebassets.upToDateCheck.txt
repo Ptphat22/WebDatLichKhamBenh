@@ -1,7 +1,7 @@
-wwwroot\css\client-home.css
+wwwroot\image\doctor-banner.jpg
 wwwroot\css\site.css
 wwwroot\favicon.ico
-wwwroot\image\doctor-banner.jpg
+wwwroot\css\client-home.css
 wwwroot\js\site.js
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map

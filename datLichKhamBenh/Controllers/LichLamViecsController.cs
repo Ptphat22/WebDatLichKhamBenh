@@ -55,7 +55,7 @@ namespace datLichKhamBenh.Controllers
         }
 
         // GET: LichLamViecs (Đã gom nhóm 1 Bác sĩ / 1 Ngày = 1 Row)
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(int? bacSiId)
         {
             var query = _context.LichLamViec
                 .Include(l => l.BacSi)
@@ -68,6 +68,13 @@ namespace datLichKhamBenh.Controllers
             {
                 var username = User.Identity?.Name;
                 query = query.Where(l => l.BacSi != null && l.BacSi.TaiKhoan != null && l.BacSi.TaiKhoan.TenDangNhap == username);
+            }
+
+            // Allow admin (or others) to filter by BacSiId when coming from BacSi list
+            if (bacSiId.HasValue)
+            {
+                query = query.Where(l => l.BacSiId == bacSiId.Value);
+                ViewBag.FilterBacSiId = bacSiId.Value;
             }
 
             var listRaw = await query.ToListAsync();

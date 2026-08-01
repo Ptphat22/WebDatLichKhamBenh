@@ -1,0 +1,113 @@
+﻿@model IEnumerable<datLichKhamBenh.Models.LichHen>
+
+@{
+    ViewData["Title"] = "Tra Cứu & Thanh Toán Lịch Hẹn";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold text-primary">Quản Lý Thanh Toán Lịch Hẹn</h3>
+
+        <form asp-action="TraCuuThanhToan" method="get" class="d-flex gap-2">
+            <input type="text" name="searchString" class="form-control" placeholder="Tên bệnh nhân hoặc mã LH..." />
+            <button type="submit" class="btn btn-outline-primary">Tìm</button>
+        </form>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="card shadow border-0 p-3">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Mã LH</th>
+                    <th>Bệnh nhân</th>
+                    <th>Chuyên khoa & Tiền khám</th>
+                    <th>Mã QR thanh toán</th>
+                    <th>Trạng thái</th>
+                    <th class="text-center">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    decimal tienKham = item.SoTien > 0 ? item.SoTien : (item.BacSi?.ChuyenKhoa?.GiaKham ?? 150000);
+                    string noiDungCK = $"Thanh toan lich hen {item.Id}";
+
+                    // Cấu hình mã ngân hàng TPBank (970423) và số tài khoản 00004091082
+                    string bankId = "970423";
+                    string accountNumber = "00004091082";
+
+                    // Ép kiểu (int)tienKham để VietQR nhận đúng định dạng số nguyên không có dấu phẩy
+                    string qrUrl = $"https://img.vietqr.io/image/{bankId}-{accountNumber}-compact2.png?amount={((int)tienKham)}&addInfo={Uri.EscapeDataString(noiDungCK)}";
+
+                    <tr>
+                        <td class="fw-bold">#@item.Id</td>
+                        <td>
+                            <div>@item.BenhNhan?.HoTen</div>
+                            <small class="text-muted">@item.NgayHen.ToString("dd/MM/yyyy") - @item.GioHen</small>
+                        </td>
+                        <td>
+                            <div class="fw-semibold">@(item.BacSi?.ChuyenKhoa?.TenChuyenKhoa ?? "Khám chuyên khoa")</div>
+                            <span class="text-danger fw-bold">@tienKham.ToString("N0") VNĐ</span>
+                        </td>
+                        <td>
+                            @if (item.TrangThaiThanhToan == false)
+                            {
+                                <img src="@qrUrl" alt="QR Thanh Toan" style="width: 70px; height: 70px; cursor: pointer;" title="Quét mã QR chuyển khoản" data-bs-toggle="modal" data-bs-target="#qrModal-@item.Id" />
+
+                                <div class="modal fade" id="qrModal-@item.Id" tabindex="-1">
+                                    <div class="modal-dialog modal-dialog-centered text-center">
+                                        <div class="modal-content p-3">
+                                            <h5 class="fw-bold mb-3">Quét QR thanh toán lịch #@item.Id</h5>
+                                            <img src="@qrUrl" class="img-fluid mx-auto mb-3" style="max-width: 250px;" />
+                                            <p class="mb-1">Số tiền: <strong class="text-danger">@tienKham.ToString("N0") VNĐ</strong></p>
+                                            <p class="text-muted small">Nội dung: @noiDungCK</p>
+                                            <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Đóng</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                            else
+                            {
+                                <span class="text-success small"><i class="bi bi-check-all"></i> Đã chuyển khoản</span>
+                            }
+                        </td>
+                        <td>
+                            @if (item.TrangThaiThanhToan == true)
+                            {
+                                <span class="badge bg-success px-3 py-2">Đã thanh toán</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark px-3 py-2">Chưa thanh toán</span>
+                            }
+                        </td>
+                        <td class="text-center">
+                            @if (item.TrangThaiThanhToan == false)
+                            {
+                                <form asp-action="XacNhanNhanh" asp-route-id="@item.Id" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-success btn-sm" onclick="return confirm('Xác nhận lịch hẹn #@item.Id đã được thanh toán?')">
+                                        <i class="bi bi-check-circle"></i> Xác nhận
+                                    </button>
+                                </form>
+                            }
+                            else
+                            {
+                                <a asp-action="InPhieu" asp-route-id="@item.Id" target="_blank" class="btn btn-primary btn-sm">
+                                    <i class="bi bi-printer"></i> In phiếu
+                                </a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

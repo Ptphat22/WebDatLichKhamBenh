@@ -1,4 +1,6 @@
-﻿namespace datLichKhamBenh.Models
+﻿using System;
+
+namespace datLichKhamBenh.Models
 {
     public class LichHen
     {
@@ -12,5 +14,11 @@
         public string LyDoKham { get; set; }
         public string TrangThai { get; set; } = "ChoXacNhan";
         public string? GhiChu { get; set; }
+
+        public decimal SoTien { get; set; } 
+        public bool TrangThaiThanhToan { get; set; } = false;
+        public string? PhuongThucThanhToan { get; set; } 
+        public DateTime? ThoiGianThanhToan { get; set; }
+        public string? NhanVienThuTien { get; set; }
     }
 }

@@ -298,7 +298,7 @@
                                 </td>
                                 <td class="text-center">
                                     <div class="d-inline-flex gap-1">
-                                        <a asp-action="LichLamViec" asp-route-id="@item.Id" class="med-action-btn med-action-schedule" title="Lịch làm việc">
+                                        <a asp-controller="LichLamViecs" asp-action="Index" asp-route-bacSiId="@item.Id" class="med-action-btn med-action-schedule" title="Lịch làm việc">
                                             📅 <span>Lịch</span>
                                         </a>
                                         <a asp-action="Edit" asp-route-id="@item.Id" class="med-action-btn med-action-edit" title="Chỉnh sửa">

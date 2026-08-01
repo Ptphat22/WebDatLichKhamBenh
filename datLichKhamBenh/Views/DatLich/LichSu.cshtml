@@ -156,8 +156,18 @@
                                     }
                                 </div>
 
-                                <div>
-                                    <!-- Hiển thị badge trạng thái -->
+                                <div class="d-flex align-items-center gap-2">
+                                    <!-- Trạng thái thanh toán -->
+                                    @if (item.TrangThaiThanhToan == true)
+                                    {
+                                        <span class="badge bg-success bg-opacity-10 text-success rounded-pill px-3 py-2 fw-bold">Đã thanh toán</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger bg-opacity-10 text-danger rounded-pill px-3 py-2 fw-bold">Chưa thanh toán</span>
+                                    }
+
+                                    <!-- Hiển thị badge trạng thái lịch hẹn -->
                                     <span class="badge rounded-pill px-3 py-2 fw-bold text-uppercase @GetStatusClass(item.TrangThai)">
                                         @item.TrangThai
                                     </span>
@@ -168,9 +178,7 @@
                             <div class="row g-3 mb-3">
                                 <div class="col-md-4 col-6">
                                     <div class="d-flex align-items-center gap-2.5">
-                                        <div class="med-icon-box">
-                                            📅
-                                        </div>
+                                        <div class="med-icon-box">📅</div>
                                         <div>
                                             <div class="small fw-semibold" style="color: var(--med-text-muted); font-size: 0.75rem;">NGÀY HẸN KHÁM</div>
                                             <div class="fw-bold small" style="color: var(--med-text-main);">@item.NgayHen.ToString("dd/MM/yyyy")</div>
@@ -180,9 +188,7 @@
 
                                 <div class="col-md-4 col-6">
                                     <div class="d-flex align-items-center gap-2.5">
-                                        <div class="med-icon-box">
-                                            🕐
-                                        </div>
+                                        <div class="med-icon-box">🕐</div>
                                         <div>
                                             <div class="small fw-semibold" style="color: var(--med-text-muted); font-size: 0.75rem;">GIỜ HẸN KHÁM</div>
                                             <div class="fw-bold small" style="color: var(--med-text-main);">@item.GioHen.ToString(@"hh\:mm")</div>
@@ -192,9 +198,7 @@
 
                                 <div class="col-md-4 col-12">
                                     <div class="d-flex align-items-center gap-2.5">
-                                        <div class="med-icon-box">
-                                            📞
-                                        </div>
+                                        <div class="med-icon-box">📞</div>
                                         <div>
                                             <div class="small fw-semibold" style="color: var(--med-text-muted); font-size: 0.75rem;">SỐ ĐIỆN THOẠI BÁC SĨ</div>
                                             <div class="fw-bold small" style="color: var(--med-text-main);">@(item.BacSi?.SoDienThoai ?? "---")</div>
@@ -209,20 +213,29 @@
                                 <p class="mb-0 small" style="color: var(--med-text-main);">@item.LyDoKham</p>
                             </div>
 
-                            <!-- Action Buttons (Cho phép hủy nếu đang ở trạng thái Chờ duyệt) -->
-                            @if (item.TrangThai == "Chờ duyệt")
-                            {
-                                <div class="d-flex justify-content-end pt-1">
-                                    <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="m-0">
+                            <!-- Action Buttons -->
+                            <div class="d-flex justify-content-end gap-2 pt-1 flex-wrap">
+                                <!-- Nút Thanh toán QR (Hiện khi chưa thanh toán và lịch chưa bị hủy/từ chối) -->
+                                @if (item.TrangThaiThanhToan == false && item.TrangThai != "Đã hủy" && item.TrangThai != "Bị từ chối")
+                                {
+                                    <a asp-controller="ThanhToan" asp-action="ThanhToanBenhNhan" asp-route-id="@item.Id" class="btn btn-warning px-3 py-1.5 fs-7 fw-bold text-dark rounded-3 text-decoration-none d-flex align-items-center gap-1">
+                                        💳 Thanh Toán QR
+                                    </a>
+                                }
+
+                                <!-- Nút Hủy Lịch Hẹn (Hiện khi đang ở trạng thái Chờ xác nhận hoặc Chờ duyệt) -->
+                                @if (item.TrangThai == "Chờ xác nhận" || item.TrangThai == "Chờ duyệt")
+                                {
+                                    <form asp-action="HuyLich" asp-route-id="@item.Id" method="post" class="m-0">
                                         @Html.AntiForgeryToken()
                                         <button type="submit"
                                                 class="btn btn-med-outline-danger px-3 py-1.5 fs-7"
-                                                onclick="return confirm('Bạn có chắc chắn muốn hủy lịch hẹn khám này không?')">
+                                                onclick="return confirm('Bạn có chắc chắn muốn hủy lịch hẹn khám #@item.Id này không?')">
                                             ✕ Hủy Lịch Hẹn
                                         </button>
                                     </form>
-                                </div>
-                            }
+                                }
+                            </div>
                         </div>
                     }
                 </div>
@@ -247,13 +260,14 @@
 </div>
 
 @functions {
-    // Hàm cấu hình màu sắc trực tiếp cho từng trạng thái
     private string GetStatusClass(string status)
     {
         return status switch
         {
+            "Chờ xác nhận" => "bg-warning text-dark",
             "Chờ duyệt" => "bg-warning text-dark",
             "Đã duyệt" => "bg-success text-white",
+            "Đã xác nhận" => "bg-success text-white",
             "Đã khám" => "bg-info text-dark",
             "Bị từ chối" => "bg-danger text-white",
             "Đã hủy" => "bg-secondary text-white",

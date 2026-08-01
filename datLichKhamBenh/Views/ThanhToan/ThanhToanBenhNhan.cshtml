@@ -1,0 +1,46 @@
+﻿@model datLichKhamBenh.Models.LichHen
+
+@{
+    ViewData["Title"] = "Thanh Toán Lịch Khám";
+    decimal tienKham = Model.SoTien > 0 ? Model.SoTien : (Model.BacSi?.ChuyenKhoa?.GiaKham ?? 150000);
+    string noiDungCK = $"Thanh toan lich hen {Model.Id}";
+
+    // Cấu hình tài khoản TPBank của bạn (BIN: 970423, STK: 00004091082)
+    string bankId = "970423";
+    string accountNumber = "00004091082";
+    string qrUrl = $"https://img.vietqr.io/image/{bankId}-{accountNumber}-compact2.png?amount={((int)tienKham)}&addInfo={Uri.EscapeDataString(noiDungCK)}";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-0 p-4 text-center">
+                <div class="mb-3">
+                    <i class="bi bi-check-circle-fill text-success" style="font-size: 3rem;"></i>
+                    <h3 class="fw-bold text-primary mt-2">Đặt Lịch Hẹn Thành Công!</h3>
+                    <p class="text-muted">Vui lòng quét mã QR bên dưới bằng ứng dụng ngân hàng để hoàn tất thanh toán.</p>
+                </div>
+
+                <div class="card bg-light border-0 p-3 mb-3 text-start">
+                    <p class="mb-1"><strong>Mã lịch hẹn:</strong> <span class="text-danger">#@Model.Id</span></p>
+                    <p class="mb-1"><strong>Bệnh nhân:</strong> @Model.BenhNhan?.HoTen</p>
+                    <p class="mb-1"><strong>Chuyên khoa:</strong> @Model.BacSi?.ChuyenKhoa?.TenChuyenKhoa</p>
+                    <p class="mb-0"><strong>Số tiền cần thanh toán:</strong> <span class="text-danger fw-bold fs-5">@tienKham.ToString("N0") VNĐ</span></p>
+                </div>
+
+                <div class="my-3">
+                    <img src="@qrUrl" alt="QR Code Thanh Toan" class="img-fluid border p-2 bg-white rounded shadow-sm" style="max-width: 260px;" />
+                </div>
+
+                <div class="alert alert-warning small text-start">
+                    <i class="bi bi-info-circle-fill"></i> <strong>Lưu ý:</strong> Nội dung chuyển khoản mặc định: <code class="fw-bold">@noiDungCK</code>. Khi bạn chuyển khoản xong, nhân viên phòng khám sẽ đối soát, duyệt lịch và xác nhận thanh toán cho bạn.
+                </div>
+
+                <div class="d-grid gap-2 mt-3">
+                    <a asp-controller="DatLich" asp-action="LichSu" class="btn btn-outline-primary">Xem Lịch Sử Đặt Lịch</a>
+                    <a href="/" class="btn btn-primary">Về Trang Chủ</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
