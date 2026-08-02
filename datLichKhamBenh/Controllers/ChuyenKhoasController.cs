@@ -22,9 +22,30 @@ namespace datLichKhamBenh.Controllers
         // GET: ChuyenKhoas
         public async Task<IActionResult> Index()
         {
-              return _context.ChuyenKhoa != null ? 
-                          View(await _context.ChuyenKhoa.ToListAsync()) :
-                          Problem("Entity set 'datLichKhamBenhContext.ChuyenKhoa'  is null.");
+            return _context.ChuyenKhoa != null ?
+                        View(await _context.ChuyenKhoa.ToListAsync()) :
+                        Problem("Entity set 'datLichKhamBenhContext.ChuyenKhoa'  is null.");
+        }
+
+        // GET: ChuyenKhoas/TraCuu
+        public async Task<IActionResult> TraCuu(string searchString)
+        {
+            if (_context.ChuyenKhoa == null)
+            {
+                return Problem("Entity set 'datLichKhamBenhContext.ChuyenKhoa' is null.");
+            }
+
+            var chuyenKhoas = from c in _context.ChuyenKhoa
+                              select c;
+
+            if (!String.IsNullOrEmpty(searchString))
+            {
+                chuyenKhoas = chuyenKhoas.Where(s => s.TenChuyenKhoa!.Contains(searchString));
+            }
+
+            ViewData["CurrentFilter"] = searchString;
+
+            return View(await chuyenKhoas.AsNoTracking().ToListAsync());
         }
 
         // GET: ChuyenKhoas/Details/5
@@ -52,8 +73,6 @@ namespace datLichKhamBenh.Controllers
         }
 
         // POST: ChuyenKhoas/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("Id,TenChuyenKhoa,MoTa")] ChuyenKhoa chuyenKhoa)
@@ -84,8 +103,6 @@ namespace datLichKhamBenh.Controllers
         }
 
         // POST: ChuyenKhoas/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("Id,TenChuyenKhoa,MoTa")] ChuyenKhoa chuyenKhoa)
@@ -150,14 +167,14 @@ namespace datLichKhamBenh.Controllers
             {
                 _context.ChuyenKhoa.Remove(chuyenKhoa);
             }
-            
+
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 
         private bool ChuyenKhoaExists(int id)
         {
-          return (_context.ChuyenKhoa?.Any(e => e.Id == id)).GetValueOrDefault();
+            return (_context.ChuyenKhoa?.Any(e => e.Id == id)).GetValueOrDefault();
         }
     }
 }

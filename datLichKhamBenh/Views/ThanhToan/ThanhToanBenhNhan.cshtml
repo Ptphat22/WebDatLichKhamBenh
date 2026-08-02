@@ -5,40 +5,154 @@
     decimal tienKham = Model.SoTien > 0 ? Model.SoTien : (Model.BacSi?.ChuyenKhoa?.GiaKham ?? 150000);
     string noiDungCK = $"Thanh toan lich hen {Model.Id}";
 
-    // Cấu hình tài khoản TPBank của bạn (BIN: 970423, STK: 00004091082)
+    // Cấu hình tài khoản TPBank (BIN: 970423, STK: 00004091082)
     string bankId = "970423";
     string accountNumber = "00004091082";
     string qrUrl = $"https://img.vietqr.io/image/{bankId}-{accountNumber}-compact2.png?amount={((int)tienKham)}&addInfo={Uri.EscapeDataString(noiDungCK)}";
 }
 
+<style>
+    :root {
+        --medical-primary: #0ea5e9;
+        --medical-primary-light: #f0f9ff;
+        --medical-success: #10b981;
+        --medical-success-light: #ecfdf5;
+        --medical-warning-light: #fffbeb;
+        --medical-bg: #f8fafc;
+        --medical-card-bg: #ffffff;
+        --medical-text-main: #1e293b;
+        --medical-text-muted: #64748b;
+        --medical-border: #e2e8f0;
+    }
+
+    body {
+        background-color: var(--medical-bg);
+        color: var(--medical-text-main);
+    }
+
+    .custom-card {
+        background-color: var(--medical-card-bg);
+        border: 1px solid var(--medical-border);
+        border-radius: 1.5rem; /* rounded-4 to bo góc rộng 20px+ */
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    }
+
+    .info-box {
+        background-color: var(--medical-primary-light);
+        border: 1px solid #bae6fd;
+        border-radius: 1rem;
+    }
+
+    .alert-medical-warning {
+        background-color: var(--medical-warning-light);
+        border: 1px solid #fde68a;
+        color: #92400e;
+        border-radius: 1rem;
+    }
+
+    .qr-container {
+        background: #ffffff;
+        border: 1px solid var(--medical-border);
+        border-radius: 1.25rem;
+        padding: 1rem;
+        display: inline-block;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .btn-medical-primary {
+        background-color: var(--medical-primary);
+        border-color: var(--medical-primary);
+        color: #ffffff;
+        border-radius: 0.75rem;
+        padding: 0.75rem 1.25rem;
+        font-weight: 500;
+        transition: all 0.2s;
+    }
+
+        .btn-medical-primary:hover {
+            background-color: #0284c7;
+            border-color: #0284c7;
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.2);
+        }
+
+    .btn-medical-outline {
+        background-color: transparent;
+        border: 1px solid var(--medical-border);
+        color: var(--medical-text-main);
+        border-radius: 0.75rem;
+        padding: 0.75rem 1.25rem;
+        font-weight: 500;
+        transition: all 0.2s;
+    }
+
+        .btn-medical-outline:hover {
+            background-color: var(--medical-primary-light);
+            border-color: var(--medical-primary);
+            color: var(--medical-primary);
+        }
+</style>
+
 <div class="container py-5">
     <div class="row justify-content-center">
-        <div class="col-md-6">
-            <div class="card shadow border-0 p-4 text-center">
-                <div class="mb-3">
-                    <i class="bi bi-check-circle-fill text-success" style="font-size: 3rem;"></i>
-                    <h3 class="fw-bold text-primary mt-2">Đặt Lịch Hẹn Thành Công!</h3>
-                    <p class="text-muted">Vui lòng quét mã QR bên dưới bằng ứng dụng ngân hàng để hoàn tất thanh toán.</p>
+        <div class="col-md-7 col-lg-6">
+            <div class="card custom-card p-4 p-md-5 text-center">
+                <!-- Header trạng thái thành công -->
+                <div class="mb-4">
+                    <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3" style="width: 70px; height: 70px; background-color: var(--medical-success-light);">
+                        <i class="bi bi-check-circle-fill text-success" style="font-size: 2.2rem;"></i>
+                    </div>
+                    <h3 class="fw-bold mb-1" style="color: var(--medical-text-main);">Đặt Lịch Hẹn Thành Công!</h3>
+                    <p class="text-muted mb-0">Vui lòng quét mã QR bên dưới bằng ứng dụng ngân hàng để hoàn tất thanh toán.</p>
                 </div>
 
-                <div class="card bg-light border-0 p-3 mb-3 text-start">
-                    <p class="mb-1"><strong>Mã lịch hẹn:</strong> <span class="text-danger">#@Model.Id</span></p>
-                    <p class="mb-1"><strong>Bệnh nhân:</strong> @Model.BenhNhan?.HoTen</p>
-                    <p class="mb-1"><strong>Chuyên khoa:</strong> @Model.BacSi?.ChuyenKhoa?.TenChuyenKhoa</p>
-                    <p class="mb-0"><strong>Số tiền cần thanh toán:</strong> <span class="text-danger fw-bold fs-5">@tienKham.ToString("N0") VNĐ</span></p>
+                <!-- Thông tin tóm tắt lịch hẹn -->
+                <div class="card info-box border-0 p-3.5 mb-4 text-start shadow-none">
+                    <div class="row g-2">
+                        <div class="col-12 d-flex justify-content-between">
+                            <span class="text-muted">Mã lịch hẹn:</span>
+                            <span class="fw-bold text-danger">#@Model.Id</span>
+                        </div>
+                        <div class="col-12 d-flex justify-content-between">
+                            <span class="text-muted">Bệnh nhân:</span>
+                            <span class="fw-semibold" style="color: var(--medical-text-main);">@Model.BenhNhan?.HoTen</span>
+                        </div>
+                        <div class="col-12 d-flex justify-content-between">
+                            <span class="text-muted">Chuyên khoa:</span>
+                            <span class="fw-semibold" style="color: var(--medical-text-main);">@(Model.BacSi?.ChuyenKhoa?.TenChuyenKhoa ?? "Khám chuyên khoa")</span>
+                        </div>
+                        <hr class="my-2" style="border-color: #bae6fd;">
+                        <div class="col-12 d-flex justify-content-between align-items-center">
+                            <span class="text-muted">Số tiền thanh toán:</span>
+                            <span class="text-danger fw-bold fs-5">@tienKham.ToString("N0") VNĐ</span>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="my-3">
-                    <img src="@qrUrl" alt="QR Code Thanh Toan" class="img-fluid border p-2 bg-white rounded shadow-sm" style="max-width: 260px;" />
+                <!-- Khung chứa mã QR -->
+                <div class="my-2">
+                    <div class="qr-container">
+                        <img src="@qrUrl" alt="QR Code Thanh Toan" class="img-fluid rounded-2" style="max-width: 230px;" />
+                    </div>
                 </div>
 
-                <div class="alert alert-warning small text-start">
-                    <i class="bi bi-info-circle-fill"></i> <strong>Lưu ý:</strong> Nội dung chuyển khoản mặc định: <code class="fw-bold">@noiDungCK</code>. Khi bạn chuyển khoản xong, nhân viên phòng khám sẽ đối soát, duyệt lịch và xác nhận thanh toán cho bạn.
+                <!-- Lưu ý / Hướng dẫn -->
+                <div class="alert alert-medical-warning text-start small p-3 mt-3 mb-4">
+                    <div class="d-flex gap-2">
+                        <i class="bi bi-info-circle-fill fs-5 flex-shrink-0"></i>
+                        <div>
+                            <strong>Lưu ý:</strong> Nội dung chuyển khoản: <code class="fw-bold text-dark">@noiDungCK</code>. Hệ thống sẽ tự động duyệt hoặc nhân viên phòng khám sẽ đối soát sau khi bạn hoàn tất chuyển khoản.
+                        </div>
+                    </div>
                 </div>
 
-                <div class="d-grid gap-2 mt-3">
-                    <a asp-controller="DatLich" asp-action="LichSu" class="btn btn-outline-primary">Xem Lịch Sử Đặt Lịch</a>
-                    <a href="/" class="btn btn-primary">Về Trang Chủ</a>
+                <!-- Các nút điều hướng -->
+                <div class="d-grid gap-2">
+                    <a asp-controller="DatLich" asp-action="LichSu" class="btn btn-medical-outline">
+                        <i class="bi bi-clock-history me-1"></i> Xem Lịch Sử Đặt Lịch
+                    </a>
+                    <a href="/" class="btn btn-medical-primary shadow-sm">
+                        <i class="bi bi-house-door me-1"></i> Về Trang Chủ
+                    </a>
                 </div>
             </div>
         </div>

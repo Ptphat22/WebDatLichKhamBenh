@@ -1,0 +1,233 @@
+﻿@model IEnumerable<datLichKhamBenh.Models.ChuyenKhoa>
+
+@{
+    ViewData["Title"] = "Tra cứu Chuyên khoa";
+}
+
+<style>
+    /* Biến màu chủ đạo Modern Minimalist Medical */
+    :root {
+        --med-primary: #0ea5e9;
+        --med-primary-hover: #0284c7;
+        --med-light-blue: #f0f9ff;
+        --med-border: #bae6fd;
+        --med-card-border: #e2e8f0;
+        --med-text-main: #0f172a;
+        --med-text-muted: #64748b;
+        --med-bg-subtle: #f8fafc;
+    }
+
+    /* Header Banner Styling */
+    .med-header-card {
+        background: linear-gradient(135deg, #ffffff 0%, var(--med-light-blue) 100%);
+        border: 1px solid var(--med-card-border);
+        border-radius: 20px;
+    }
+
+    /* Search & Filter Container */
+    .med-search-box {
+        background-color: #ffffff;
+        border: 1px solid var(--med-card-border);
+        border-radius: 20px;
+    }
+
+    /* Custom Input */
+    .med-form-control {
+        border: 1px solid var(--med-card-border);
+        border-radius: 12px 0 0 12px;
+        padding: 0.75rem 1rem;
+        font-size: 0.95krem;
+        color: var(--med-text-main);
+        background-color: var(--med-bg-subtle);
+        transition: all 0.2s ease;
+    }
+
+        .med-form-control:focus {
+            border-color: var(--med-primary);
+            box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.1);
+            background-color: #ffffff;
+        }
+
+    /* Buttons */
+    .btn-med-primary {
+        background-color: var(--med-primary);
+        color: #ffffff;
+        border: none;
+        padding: 0.75rem 1.5rem;
+        font-weight: 600;
+        transition: all 0.25s ease;
+    }
+
+        .btn-med-primary:hover {
+            background-color: var(--med-primary-hover);
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(14, 165, 233, 0.25);
+        }
+
+    .btn-med-secondary {
+        background-color: #f1f5f9;
+        color: var(--med-text-muted);
+        border: 1px solid var(--med-card-border);
+        border-radius: 0 12px 12px 0;
+        padding: 0.75rem 1.25rem;
+        font-weight: 600;
+        transition: all 0.2s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .btn-med-secondary:hover {
+            background-color: #e2e8f0;
+            color: var(--med-text-main);
+        }
+
+    .btn-med-info {
+        background-color: var(--med-light-blue);
+        color: var(--med-primary);
+        border: 1px solid var(--med-border);
+        border-radius: 10px;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+
+        .btn-med-info:hover {
+            background-color: var(--med-primary);
+            color: #ffffff;
+            border-color: var(--med-primary);
+        }
+
+    /* Table Styling */
+    .med-table-container {
+        border: 1px solid var(--med-card-border);
+        border-radius: 20px;
+        background-color: #ffffff;
+        overflow: hidden;
+    }
+
+    .table th {
+        background-color: var(--med-bg-subtle);
+        color: var(--med-text-main);
+        font-weight: 600;
+        border-bottom: 1px solid var(--med-card-border);
+        padding: 1rem 1.25rem;
+    }
+
+    .table td {
+        padding: 1rem 1.25rem;
+        vertical-align: middle;
+        color: var(--med-text-main);
+        border-color: #f1f5f9;
+    }
+
+    .table tbody tr {
+        transition: background-color 0.2s ease;
+    }
+
+        .table tbody tr:hover {
+            background-color: var(--med-light-blue);
+        }
+
+    /* Icon Box */
+    .med-icon-box {
+        width: 38px;
+        height: 38px;
+        background-color: var(--med-light-blue);
+        color: var(--med-primary);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        flex-shrink: 0;
+    }
+</style>
+
+<div class="container py-4">
+    <!-- Header Banner -->
+    <div class="med-header-card p-4 shadow-sm mb-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+        <div>
+            <div class="d-flex align-items-center gap-2 mb-1">
+                <span class="badge px-3 py-2 rounded-pill fw-semibold text-uppercase" style="background-color: #e0f2fe; color: var(--med-primary); font-size: 0.75rem; letter-spacing: 0.5px;">
+                    <i class="bi bi-hospital me-1"></i> Danh Mục Y Tế
+                </span>
+            </div>
+            <h3 class="fw-bold mb-1" style="color: var(--med-text-main);">Tra cứu Chuyên khoa</h3>
+            <p class="mb-0 small" style="color: var(--med-text-muted);">
+                Khám phá các chuyên khoa y tế và tìm hiểu thông tin chi tiết dịch vụ khám chữa bệnh.
+            </p>
+        </div>
+    </div>
+
+    <!-- Form tìm kiếm tối giản -->
+    <div class="med-search-box p-4 shadow-sm mb-4">
+        <form asp-action="TraCuu" method="get">
+            <div class="input-group">
+                <span class="input-group-text bg-white border-end-0" style="border-color: var(--med-card-border); border-radius: 12px 0 0 12px; color: var(--med-primary);">
+                    <i class="bi bi-search"></i>
+                </span>
+                <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" class="form-control med-form-control border-start-0" placeholder="Nhập tên chuyên khoa cần tìm..." />
+                <button type="submit" class="btn btn-med-primary px-4">Tìm kiếm</button>
+                <a asp-action="TraCuu" class="btn btn-med-secondary">
+                    <i class="bi bi-arrow-clockwise me-1"></i> Làm mới
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Bảng kết quả -->
+    <div class="med-table-container shadow-sm">
+        <div class="table-responsive">
+            <table class="table mb-0 align-middle">
+                <thead>
+                    <tr>
+                        <th style="width: 30%;">Tên chuyên khoa</th>
+                        <th style="width: 55%;">Mô tả</th>
+                        <th style="width: 15%;" class="text-center">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="med-icon-box">
+                                            <i class="bi bi-heart-pulse"></i>
+                                        </div>
+                                        <span class="fw-bold" style="color: var(--med-text-main);">@item.TenChuyenKhoa</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="small text-muted" style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                                        @(string.IsNullOrEmpty(item.MoTa) ? "Chưa có mô tả chi tiết cho chuyên khoa này." : item.MoTa)
+                                    </span>
+                                </td>
+                                <td class="text-center">
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-med-info btn-sm px-3 py-1.5 text-decoration-none d-inline-flex align-items-center gap-1">
+                                        <i class="bi bi-eye"></i> Xem chi tiết
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="3" class="text-center py-5">
+                                <div class="display-5 mb-3 text-muted" style="opacity: 0.5;">
+                                    <i class="bi bi-folder-x"></i>
+                                </div>
+                                <h6 class="fw-bold mb-1" style="color: var(--med-text-main);">Không tìm thấy chuyên khoa phù hợp</h6>
+                                <p class="mb-0 small text-muted">Vui lòng thử lại với từ khóa tìm kiếm khác.</p>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

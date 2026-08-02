@@ -12,95 +12,189 @@
     <meta charset="utf-8" />
     <title>Phiếu Khám Bệnh - #@Model.Id</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     <style>
+            :root {
+                --medical-primary: #0ea5e9;
+                --medical-primary-light: #f0f9ff;
+                --medical-success: #10b981;
+                --medical-success-light: #ecfdf5;
+                --medical-bg: #f8fafc;
+                --medical-card-bg: #ffffff;
+                --medical-text-main: #1e293b;
+                --medical-text-muted: #64748b;
+                --medical-border: #e2e8f0;
+            }
+
             body {
                 font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-                background: #fff;
-                color: #000;
+                background-color: var(--medical-bg);
+                color: var(--medical-text-main);
+                padding: 2rem 0;
             }
 
             .invoice-box {
-                max-width: 700px;
+                max-width: 750px;
                 margin: auto;
-                padding: 30px;
-                border: 1px solid #eee;
-                box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-                margin-top: 50px;
+                padding: 40px;
+                background-color: var(--medical-card-bg);
+                border: 1px solid var(--medical-border);
+                border-radius: 1.5rem; /* rounded-4 */
+                box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
             }
 
+            .table-medical > :not(caption) > * > * {
+                padding: 1rem;
+                background-color: transparent;
+                border-bottom-color: var(--medical-border);
+                color: var(--medical-text-main);
+            }
+
+            .table-medical thead th {
+                font-weight: 600;
+                color: var(--medical-text-muted);
+                background-color: #f8fafc;
+                border-top: none;
+                border-bottom: 2px solid var(--medical-border);
+            }
+
+            .badge-success-medical {
+                background-color: var(--medical-success-light);
+                color: var(--medical-success);
+                border: 1px solid #a7f3d0;
+                border-radius: 20px;
+                padding: 0.5rem 1rem;
+                font-weight: 500;
+            }
+
+            .btn-medical-primary {
+                background-color: var(--medical-primary);
+                border-color: var(--medical-primary);
+                color: #ffffff;
+                border-radius: 0.75rem;
+                padding: 0.6rem 1.5rem;
+                font-weight: 500;
+                transition: all 0.2s;
+            }
+
+                .btn-medical-primary:hover {
+                    background-color: #0284c7;
+                    border-color: #0284c7;
+                    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.2);
+                }
+
+            .btn-medical-outline {
+                background-color: transparent;
+                border: 1px solid var(--medical-border);
+                color: var(--medical-text-main);
+                border-radius: 0.75rem;
+                padding: 0.6rem 1.5rem;
+                font-weight: 500;
+                transition: all 0.2s;
+            }
+
+                .btn-medical-outline:hover {
+                    background-color: var(--medical-primary-light);
+                    border-color: var(--medical-primary);
+                    color: var(--medical-primary);
+                }
+
             @@media print {
-                .no-print {
-                    display: none;
+                body {
+                    background: #fff;
+                    padding: 0;
                 }
 
                 .invoice-box {
                     border: none;
                     box-shadow: none;
-                    margin-top: 0;
+                    padding: 10px;
+                    max-width: 100%;
+                }
+
+                .no-print {
+                    display: none !important;
                 }
             }
     </style>
 </head>
 <body>
     <div class="invoice-box">
+        <!-- Header Phiếu -->
         <div class="text-center mb-4">
-            <h3 class="fw-bold text-uppercase">PHÒNG KHÁM ĐA KHOA</h3>
-            <p class="text-muted mb-1">Địa chỉ: Hà Nội, Việt Nam | Hotline: 1900 xxxx</p>
-            <h4 class="fw-bold text-primary mt-3">PHIẾU XÁC NHẬN THANH TOÁN</h4>
-            <span class="text-muted">Mã lịch hẹn: <strong>#@Model.Id</strong></span>
-        </div>
-
-        <hr />
-
-        <div class="row mb-3">
-            <div class="col-6">
-                <p><strong>Họ tên bệnh nhân:</strong> @Model.BenhNhan?.HoTen</p>
-                <p><strong>Số điện thoại:</strong> @Model.BenhNhan?.SoDienThoai</p>
+            <h3 class="fw-bold text-uppercase mb-1" style="color: var(--medical-text-main);">PHÒNG KHÁM ĐA KHOA</h3>
+            <p class="text-muted small mb-2"><i class="bi bi-geo-alt me-1"></i> Địa chỉ: Hà Nội, Việt Nam | <i class="bi bi-telephone me-1"></i> Hotline: 1900 xxxx</p>
+            <div class="d-inline-block px-4 py-2 rounded-3 mt-2" style="background-color: var(--medical-primary-light); border: 1px solid #bae6fd;">
+                <h4 class="fw-bold text-primary mb-0 fs-5">PHIẾU XÁC NHẬN THANH TOÁN</h4>
             </div>
-            <div class="col-6 text-end">
-                <p><strong>Ngày khám:</strong> @Model.NgayHen.ToString("dd/MM/yyyy") - @Model.GioHen</p>
-                <p><strong>Thời gian TT:</strong> @(Model.ThoiGianThanhToan?.ToString("dd/MM/yyyy HH:mm") ?? DateTime.Now.ToString("dd/MM/yyyy HH:mm"))</p>
+            <div class="mt-2 text-muted small">Mã lịch hẹn: <strong class="text-dark">#@Model.Id</strong></div>
+        </div>
+
+        <hr style="border-color: var(--medical-border);" />
+
+        <!-- Thông tin bệnh nhân & thời gian -->
+        <div class="row mb-4 g-3">
+            <div class="col-sm-6">
+                <p class="mb-1"><strong>Họ tên bệnh nhân:</strong> <span style="color: var(--medical-text-main);">@Model.BenhNhan?.HoTen</span></p>
+                <p class="mb-0"><strong>Số điện thoại:</strong> <span style="color: var(--medical-text-main);">@Model.BenhNhan?.SoDienThoai</span></p>
+            </div>
+            <div class="col-sm-6 text-sm-end">
+                <p class="mb-1"><strong>Ngày khám:</strong> @Model.NgayHen.ToString("dd/MM/yyyy") - @Model.GioHen</p>
+                <p class="mb-0"><strong>Thời gian TT:</strong> @(Model.ThoiGianThanhToan?.ToString("dd/MM/yyyy HH:mm") ?? DateTime.Now.ToString("dd/MM/yyyy HH:mm"))</p>
             </div>
         </div>
 
-        <table class="table table-bordered">
-            <thead class="table-light">
-                <tr>
-                    <th>Nội dung dịch vụ</th>
-                    <th>Chuyên khoa</th>
-                    <th class="text-end">Thành tiền</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>Khám bệnh theo lịch hẹn</td>
-                    <td>@Model.BacSi?.ChuyenKhoa?.TenChuyenKhoa</td>
-                    <td class="text-end fw-bold">@tienKham.ToString("N0") VNĐ</td>
-                </tr>
-            </tbody>
-        </table>
-
-        <div class="text-end mb-4">
-            <h5>Tổng thanh toán: <span class="text-danger fw-bold">@tienKham.ToString("N0") VNĐ</span></h5>
-            <p class="text-success fw-semibold fst-italic">Trạng thái: Đã thanh toán</p>
+        <!-- Bảng chi tiết dịch vụ -->
+        <div class="table-responsive mb-4">
+            <table class="table table-medical table-bordered align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Nội dung dịch vụ</th>
+                        <th>Chuyên khoa</th>
+                        <th class="text-end">Thành tiền</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="fw-medium">Khám bệnh theo lịch hẹn</td>
+                        <td>@(Model.BacSi?.ChuyenKhoa?.TenChuyenKhoa ?? "Khám chuyên khoa")</td>
+                        <td class="text-end fw-bold">@tienKham.ToString("N0") VNĐ</td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
 
-        <div class="row mt-5 text-center">
+        <!-- Tổng tiền & Trạng thái -->
+        <div class="d-flex flex-column align-items-end mb-5">
+            <h5 class="fw-bold mb-2">Tổng thanh toán: <span class="text-danger fw-bold">@tienKham.ToString("N0") VNĐ</span></h5>
+            <div>
+                <span class="badge badge-success-medical"><i class="bi bi-check-circle-fill me-1"></i> Trạng thái: Đã thanh toán</span>
+            </div>
+        </div>
+
+        <!-- Khu vực chữ ký -->
+        <div class="row mt-5 text-center g-4">
             <div class="col-6">
-                <p class="fw-bold">Bệnh nhân ký tên</p>
+                <p class="fw-bold mb-1">Bệnh nhân ký tên</p>
+                <p class="text-muted small fst-italic mb-4">(Ký và ghi rõ họ tên)</p>
                 <br /><br />
             </div>
             <div class="col-6">
-                <p class="fw-bold">Nhân viên thu ngân / Tiếp nhận</p>
-                <p class="text-muted small">(Ký và ghi rõ họ tên)</p>
-                <br /><br />
-                <p class="fw-semibold">@User.Identity?.Name</p>
+                <p class="fw-bold mb-1">Nhân viên thu ngân / Tiếp nhận</p>
+                <p class="text-muted small fst-italic mb-3">(Ký và ghi rõ họ tên)</p>
+                <br />
+                <p class="fw-semibold mb-0" style="color: var(--medical-text-main);">@User.Identity?.Name</p>
             </div>
         </div>
 
-        <div class="text-center mt-4 no-print">
-            <button onclick="window.print()" class="btn btn-primary px-4">In Phiếu Ngay</button>
-            <a href="/ThanhToan/TraCuuThanhToan" class="btn btn-secondary px-4">Quay lại</a>
+        <!-- Nút thao tác (Ẩn khi bấm in) -->
+        <div class="text-center mt-5 no-print d-flex justify-content-center gap-2">
+            <button onclick="window.print()" class="btn btn-medical-primary shadow-sm">
+                <i class="bi bi-printer me-1"></i> In Phiếu Ngay
+            </button>
+            <a href="/ThanhToan/TraCuuThanhToan" class="btn btn-medical-outline">
+                <i class="bi bi-arrow-left me-1"></i> Quay lại
+            </a>
         </div>
     </div>
 </body>

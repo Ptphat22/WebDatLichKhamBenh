@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("datLichKhamBenh")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e7ce987cd5073171115dc6bdf3cd4dc23a01be83")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e2d95e84ad6762658d2b2f7900c701a5ef1ae8a6")]
 [assembly: System.Reflection.AssemblyProductAttribute("datLichKhamBenh")]
 [assembly: System.Reflection.AssemblyTitleAttribute("datLichKhamBenh")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

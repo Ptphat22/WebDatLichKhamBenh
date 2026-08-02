@@ -2,94 +2,225 @@
     ViewData["Title"] = "Thống kê lịch khám bệnh";
 }
 
-<div class="container mt-4">
-    <h2 class="mb-4">Bảng Thống Kê & Báo Cáo Hệ Thống</h2>
+<style>
+    :root {
+        --medical-primary: #0ea5e9;
+        --medical-primary-light: #f0f9ff;
+        --medical-success: #10b981;
+        --medical-success-light: #ecfdf5;
+        --medical-warning: #f59e0b;
+        --medical-warning-light: #fffbeb;
+        --medical-danger: #ef4444;
+        --medical-danger-light: #fef2f2;
+        --medical-bg: #f8fafc;
+        --medical-card-bg: #ffffff;
+        --medical-text-main: #1e293b;
+        --medical-text-muted: #64748b;
+        --medical-border: #e2e8f0;
+    }
 
-    <!-- Các thẻ đếm tổng quan -->
-    <div class="row text-white mb-4">
+    body {
+        background-color: var(--medical-bg);
+        color: var(--medical-text-main);
+    }
+
+    .card-metric {
+        background-color: var(--medical-card-bg);
+        border: 1px solid var(--medical-border);
+        border-radius: 1rem; /* rounded-4 */
+        transition: transform 0.2s ease, shadow 0.2s ease;
+    }
+
+        .card-metric:hover {
+            transform: translateY(-2px);
+        }
+
+    /* Các biến thể màu nền nhẹ nhàng theo phong cách Modern Minimalist Medical */
+    .metric-primary {
+        background-color: var(--medical-primary-light);
+        border-color: #bae6fd;
+    }
+
+        .metric-primary h3, .metric-primary h5 {
+            color: #0369a1;
+        }
+
+    .metric-warning {
+        background-color: var(--medical-warning-light);
+        border-color: #fde68a;
+    }
+
+        .metric-warning h3, .metric-warning h5 {
+            color: #b45309;
+        }
+
+    .metric-success {
+        background-color: var(--medical-success-light);
+        border-color: #a7f3d0;
+    }
+
+        .metric-success h3, .metric-success h5 {
+            color: #047857;
+        }
+
+    .metric-danger {
+        background-color: var(--medical-danger-light);
+        border-color: #fecaca;
+    }
+
+        .metric-danger h3, .metric-danger h5 {
+            color: #b91c1c;
+        }
+
+    .custom-card {
+        background-color: var(--medical-card-bg);
+        border: 1px solid var(--medical-border);
+        border-radius: 1rem;
+    }
+
+    .table-medical > :not(caption) > * > * {
+        padding: 1rem 1rem;
+        background-color: transparent;
+        border-bottom-color: var(--medical-border);
+        color: var(--medical-text-main);
+    }
+
+    .table-medical thead th {
+        font-weight: 600;
+        color: var(--medical-text-muted);
+        background-color: #f8fafc;
+        border-top: none;
+    }
+
+    .btn-medical-success {
+        background-color: var(--medical-success);
+        border-color: var(--medical-success);
+        color: #ffffff;
+        border-radius: 0.75rem;
+        padding: 0.6rem 1.25rem;
+        font-weight: 500;
+        transition: all 0.2s;
+    }
+
+        .btn-medical-success:hover {
+            background-color: #059669;
+            border-color: #059669;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+        }
+</style>
+
+<div class="container py-4">
+    <!-- Tiêu đề trang -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1" style="color: var(--medical-text-main);">Bảng Thống Kê & Báo Cáo</h2>
+            <p class="text-muted mb-0">Hệ thống quản lý và theo dõi lịch khám bệnh tổng quan</p>
+        </div>
+        <!-- Nút xuất CSV -->
+        <div>
+            <a asp-action="ExportCsv" class="btn btn-medical-success shadow-sm">
+                <i class="bi bi-file-earmark-excel me-2"></i> Xuất báo cáo CSV
+            </a>
+        </div>
+    </div>
+
+    <!-- Các thẻ đếm tổng quan (Cards) -->
+    <div class="row g-4 mb-4">
         <div class="col-md-3">
-            <div class="card bg-primary p-3">
-                <h5>Tổng số lịch hẹn</h5>
-                <h3>@ViewBag.TongSoLich</h3>
+            <div class="card card-metric metric-primary p-4 shadow-sm h-100">
+                <h5 class="fs-6 fw-semibold mb-2">Tổng số lịch hẹn</h5>
+                <h3 class="fw-bold mb-0">@ViewBag.TongSoLich</h3>
             </div>
         </div>
         <div class="col-md-3">
-            <div class="card bg-warning p-3">
-                <h5>Chờ duyệt</h5>
-                <h3>@ViewBag.ChoDuyet</h3>
+            <div class="card card-metric metric-warning p-4 shadow-sm h-100">
+                <h5 class="fs-6 fw-semibold mb-2">Chờ duyệt</h5>
+                <h3 class="fw-bold mb-0">@ViewBag.ChoDuyet</h3>
             </div>
         </div>
         <div class="col-md-3">
-            <div class="card bg-success p-3">
-                <h5>Đã duyệt / Khám</h5>
-                <h3>@(ViewBag.DaDuyet + ViewBag.DaKham)</h3>
+            <div class="card card-metric metric-success p-4 shadow-sm h-100">
+                <h5 class="fs-6 fw-semibold mb-2">Đã duyệt / Khám</h5>
+                <h3 class="fw-bold mb-0">@(ViewBag.DaDuyet + ViewBag.DaKham)</h3>
             </div>
         </div>
         <div class="col-md-3">
-            <div class="card bg-danger p-3">
-                <h5>Đã hủy / Từ chối</h5>
-                <h3>@(ViewBag.DaHuy + ViewBag.BiTuChoi)</h3>
+            <div class="card card-metric metric-danger p-4 shadow-sm h-100">
+                <h5 class="fs-6 fw-semibold mb-2">Đã hủy / Từ chối</h5>
+                <h3 class="fw-bold mb-0">@(ViewBag.DaHuy + ViewBag.BiTuChoi)</h3>
             </div>
         </div>
     </div>
 
-    <!-- Nút xuất CSV -->
-    <div class="mb-3">
-        <a asp-action="ExportCsv" class="btn btn-success">Xuất báo cáo CSV</a>
-    </div>
-
-    <div class="row">
+    <!-- Khu vực bảng thống kê chi tiết -->
+    <div class="row g-4">
         <!-- Thống kê theo Bác sĩ -->
-        <div class="col-md-6">
-            <div class="card p-3 mb-3">
-                <h4>Thống kê theo Bác sĩ</h4>
-                <table class="table table-striped">
-                    <thead>
-                        <tr>
-                            <th>Bác sĩ</th>
-                            <th>Số lượng lịch hẹn</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @if (ViewBag.ThongKeBacSi != null)
-                        {
-                            foreach (var item in ViewBag.ThongKeBacSi)
+        <div class="col-lg-6">
+            <div class="card custom-card p-4 shadow-sm h-100">
+                <h4 class="fs-5 fw-bold mb-3" style="color: var(--medical-text-main);">Thống kê theo Bác sĩ</h4>
+                <div class="table-responsive">
+                    <table class="table table-medical align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Bác sĩ</th>
+                                <th class="text-end">Số lượng lịch hẹn</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (ViewBag.ThongKeBacSi != null)
+                            {
+                                foreach (var item in ViewBag.ThongKeBacSi)
+                                {
+                                    <tr>
+                                        <td class="fw-medium">@item.TenBacSi</td>
+                                        <td class="text-end"><span class="badge bg-light text-dark border px-3 py-2">@item.SoLuot</span></td>
+                                    </tr>
+                                }
+                            }
+                            else
                             {
                                 <tr>
-                                    <td>@item.TenBacSi</td>
-                                    <td><strong>@item.SoLuot</strong></td>
+                                    <td colspan="2" class="text-center text-muted py-4">Chưa có dữ liệu thống kê</td>
                                 </tr>
                             }
-                        }
-                    </tbody>
-                </table>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
 
         <!-- Thống kê theo Ngày -->
-        <div class="col-md-6">
-            <div class="card p-3 mb-3">
-                <h4>Thống kê theo Ngày</h4>
-                <table class="table table-striped">
-                    <thead>
-                        <tr>
-                            <th>Ngày hẹn</th>
-                            <th>Số lượng lịch hẹn</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @if (ViewBag.ThongKeTheoNgay != null)
-                        {
-                            foreach (var item in ViewBag.ThongKeTheoNgay)
+        <div class="col-lg-6">
+            <div class="card custom-card p-4 shadow-sm h-100">
+                <h4 class="fs-5 fw-bold mb-3" style="color: var(--medical-text-main);">Thống kê theo Ngày</h4>
+                <div class="table-responsive">
+                    <table class="table table-medical align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Ngày hẹn</th>
+                                <th class="text-end">Số lượng lịch hẹn</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (ViewBag.ThongKeTheoNgay != null)
+                            {
+                                foreach (var item in ViewBag.ThongKeTheoNgay)
+                                {
+                                    <tr>
+                                        <td class="fw-medium">@item.Ngay</td>
+                                        <td class="text-end"><span class="badge bg-light text-dark border px-3 py-2">@item.SoLuot</span></td>
+                                    </tr>
+                                }
+                            }
+                            else
                             {
                                 <tr>
-                                    <td>@item.Ngay</td>
-                                    <td><strong>@item.SoLuot</strong></td>
+                                    <td colspan="2" class="text-center text-muted py-4">Chưa có dữ liệu thống kê</td>
                                 </tr>
                             }
-                        }
-                    </tbody>
-                </table>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>

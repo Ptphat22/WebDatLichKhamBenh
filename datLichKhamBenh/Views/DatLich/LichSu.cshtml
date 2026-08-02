@@ -7,19 +7,19 @@
 <style>
     /* Biến màu chủ đạo Modern Minimalist Medical */
     :root {
-        --med-primary: #0284C7;
-        --med-primary-hover: #0369A1;
-        --med-light-blue: #F0F9FF;
-        --med-border: #BAE6FD;
-        --med-card-border: #E2E8F0;
-        --med-text-main: #0F172A;
-        --med-text-muted: #64748B;
-        --med-bg-subtle: #F8FAFC;
+        --med-primary: #0ea5e9;
+        --med-primary-hover: #0284c7;
+        --med-light-blue: #f0f9ff;
+        --med-border: #bae6fd;
+        --med-card-border: #e2e8f0;
+        --med-text-main: #0f172a;
+        --med-text-muted: #64748b;
+        --med-bg-subtle: #f8fafc;
     }
 
     /* Header Banner Styling */
     .med-header-card {
-        background: linear-gradient(135deg, #FFFFFF 0%, var(--med-light-blue) 100%);
+        background: linear-gradient(135deg, #ffffff 0%, var(--med-light-blue) 100%);
         border: 1px solid var(--med-card-border);
         border-radius: 20px;
     }
@@ -29,44 +29,59 @@
         border: 1px solid var(--med-card-border);
         border-radius: 20px;
         transition: all 0.25s ease;
-        background-color: #FFFFFF;
+        background-color: #ffffff;
     }
 
         .med-appointment-card:hover {
             border-color: var(--med-border);
             transform: translateY(-2px);
-            box-shadow: 0 12px 24px rgba(2, 132, 199, 0.06) !important;
+            box-shadow: 0 12px 24px rgba(14, 165, 233, 0.08) !important;
         }
 
     /* Buttons */
     .btn-med-primary {
         background-color: var(--med-primary);
-        color: #FFFFFF;
+        color: #ffffff;
         border: none;
         border-radius: 12px;
-        font-weight: 700;
+        font-weight: 600;
         transition: all 0.25s ease;
     }
 
         .btn-med-primary:hover {
             background-color: var(--med-primary-hover);
-            color: #FFFFFF;
-            box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(14, 165, 233, 0.25);
         }
 
     .btn-med-outline-danger {
-        color: #EF4444;
-        border: 1px solid #FECDD3;
-        background-color: #FFF5F5;
-        border-radius: 10px;
+        color: #ef4444;
+        border: 1px solid #fecdd3;
+        background-color: #fff5f5;
+        border-radius: 12px;
         font-weight: 600;
         transition: all 0.2s ease;
     }
 
         .btn-med-outline-danger:hover {
-            background-color: #EF4444;
-            color: #FFFFFF;
-            border-color: #EF4444;
+            background-color: #ef4444;
+            color: #ffffff;
+            border-color: #ef4444;
+        }
+
+    .btn-med-warning {
+        background-color: #fef3c7;
+        color: #b45309;
+        border: 1px solid #fde68a;
+        border-radius: 12px;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+
+        .btn-med-warning:hover {
+            background-color: #f59e0b;
+            color: #ffffff;
+            border-color: #f59e0b;
         }
 
     /* Icons Containers */
@@ -96,13 +111,13 @@
     <div class="med-header-card p-4 shadow-sm mb-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
         <div>
             <div class="d-flex align-items-center gap-2 mb-1">
-                <span class="badge px-3 py-1.5 rounded-pill fw-semibold text-uppercase" style="background-color: #E0F2FE; color: var(--med-primary); font-size: 0.75rem; letter-spacing: 0.5px;">
-                    📋 Quản Lý Lịch Trình
+                <span class="badge px-3 py-2 rounded-pill fw-semibold text-uppercase" style="background-color: #e0f2fe; color: var(--med-primary); font-size: 0.75rem; letter-spacing: 0.5px;">
+                    <i class="bi bi-journal-medical me-1"></i> Quản Lý Lịch Trình
                 </span>
             </div>
             <h3 class="fw-bold mb-1" style="color: var(--med-text-main);">Lịch Sử Đặt Lịch Khám</h3>
             <p class="mb-0 small" style="color: var(--med-text-muted);">
-                Theo dõi tình trạng chờ duyệt, đã duyệt, đã khám hoặc quản lý các lịch hẹn của bạn
+                Theo dõi tình trạng chờ duyệt, đã duyệt, đã khám hoặc quản lý lịch hẹn của bạn một cách nhanh chóng.
             </p>
         </div>
     </div>
@@ -113,9 +128,9 @@
             <!-- Notifications -->
             @if (TempData["Message"] != null)
             {
-                <div class="alert border-0 rounded-4 d-flex align-items-center justify-content-between p-3 mb-4 shadow-sm" role="alert" style="background-color: #F0FDF4; color: #166534; border-left: 4px solid #22C55E !important;">
+                <div class="alert border-0 rounded-4 d-flex align-items-center justify-content-between p-3 mb-4 shadow-sm" role="alert" style="background-color: #f0fdf4; color: #166534; border-left: 4px solid #22c55e !important;">
                     <div class="d-flex align-items-center gap-2">
-                        <span class="fs-5">✅</span>
+                        <i class="bi bi-check-circle-fill text-success fs-5"></i>
                         <span class="fw-semibold small">@TempData["Message"]</span>
                     </div>
                     <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
@@ -123,9 +138,9 @@
             }
             @if (TempData["Loi"] != null)
             {
-                <div class="alert border-0 rounded-4 d-flex align-items-center justify-content-between p-3 mb-4 shadow-sm" role="alert" style="background-color: #FEF2F2; color: #991B1B; border-left: 4px solid #EF4444 !important;">
+                <div class="alert border-0 rounded-4 d-flex align-items-center justify-content-between p-3 mb-4 shadow-sm" role="alert" style="background-color: #fef2f2; color: #991b1b; border-left: 4px solid #ef4444 !important;">
                     <div class="d-flex align-items-center gap-2">
-                        <span class="fs-5">⚠️</span>
+                        <i class="bi bi-exclamation-triangle-fill text-danger fs-5"></i>
                         <span class="fw-semibold small">@TempData["Loi"]</span>
                     </div>
                     <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
@@ -143,20 +158,20 @@
                             <div class="position-absolute top-0 bottom-0 start-0" style="width: 5px; background-color: var(--med-primary);"></div>
 
                             <!-- Card Header: Doctor Info & Status Badge -->
-                            <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-3 pb-3 border-bottom gap-2" style="border-color: #F1F5F9 !important;">
+                            <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-3 pb-3 border-bottom gap-2" style="border-color: #f1f5f9 !important;">
                                 <div>
                                     <h5 class="fw-bold mb-1 d-flex align-items-center gap-2" style="color: var(--med-text-main);">
-                                        <span>👨‍⚕️</span> @(item.BacSi != null ? item.BacSi.HoTen : "Không xác định")
+                                        <i class="bi bi-person-heart text-primary"></i> @(item.BacSi != null ? item.BacSi.HoTen : "Không xác định")
                                     </h5>
                                     @if (item.BacSi?.ChuyenKhoa != null)
                                     {
-                                        <span class="badge px-2.5 py-1 rounded-pill fw-medium" style="background-color: var(--med-light-blue); color: var(--med-primary); font-size: 0.8rem;">
-                                            🏥 Chuyên khoa: @item.BacSi.ChuyenKhoa.TenChuyenKhoa
+                                        <span class="badge px-3 py-1.5 rounded-pill fw-medium" style="background-color: var(--med-light-blue); color: var(--med-primary); font-size: 0.8rem;">
+                                            <i class="bi bi-hospital me-1"></i> Chuyên khoa: @item.BacSi.ChuyenKhoa.TenChuyenKhoa
                                         </span>
                                     }
                                 </div>
 
-                                <div class="d-flex align-items-center gap-2">
+                                <div class="d-flex align-items-center gap-2 flex-wrap">
                                     <!-- Trạng thái thanh toán -->
                                     @if (item.TrangThaiThanhToan == true)
                                     {
@@ -177,30 +192,30 @@
                             <!-- Card Details Grid -->
                             <div class="row g-3 mb-3">
                                 <div class="col-md-4 col-6">
-                                    <div class="d-flex align-items-center gap-2.5">
-                                        <div class="med-icon-box">📅</div>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="med-icon-box"><i class="bi bi-calendar-event"></i></div>
                                         <div>
-                                            <div class="small fw-semibold" style="color: var(--med-text-muted); font-size: 0.75rem;">NGÀY HẸN KHÁM</div>
+                                            <div class="small fw-semibold text-uppercase" style="color: var(--med-text-muted); font-size: 0.7rem; letter-spacing: 0.5px;">Ngày hẹn khám</div>
                                             <div class="fw-bold small" style="color: var(--med-text-main);">@item.NgayHen.ToString("dd/MM/yyyy")</div>
                                         </div>
                                     </div>
                                 </div>
 
                                 <div class="col-md-4 col-6">
-                                    <div class="d-flex align-items-center gap-2.5">
-                                        <div class="med-icon-box">🕐</div>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="med-icon-box"><i class="bi bi-clock"></i></div>
                                         <div>
-                                            <div class="small fw-semibold" style="color: var(--med-text-muted); font-size: 0.75rem;">GIỜ HẸN KHÁM</div>
+                                            <div class="small fw-semibold text-uppercase" style="color: var(--med-text-muted); font-size: 0.7rem; letter-spacing: 0.5px;">Giờ hẹn khám</div>
                                             <div class="fw-bold small" style="color: var(--med-text-main);">@item.GioHen.ToString(@"hh\:mm")</div>
                                         </div>
                                     </div>
                                 </div>
 
                                 <div class="col-md-4 col-12">
-                                    <div class="d-flex align-items-center gap-2.5">
-                                        <div class="med-icon-box">📞</div>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="med-icon-box"><i class="bi bi-telephone"></i></div>
                                         <div>
-                                            <div class="small fw-semibold" style="color: var(--med-text-muted); font-size: 0.75rem;">SỐ ĐIỆN THOẠI BÁC SĨ</div>
+                                            <div class="small fw-semibold text-uppercase" style="color: var(--med-text-muted); font-size: 0.7rem; letter-spacing: 0.5px;">SĐT Bác Sĩ</div>
                                             <div class="fw-bold small" style="color: var(--med-text-main);">@(item.BacSi?.SoDienThoai ?? "---")</div>
                                         </div>
                                     </div>
@@ -209,7 +224,7 @@
 
                             <!-- Reason Box -->
                             <div class="med-detail-box p-3 mb-3">
-                                <div class="fw-semibold small mb-1" style="color: var(--med-text-muted); font-size: 0.8rem;">💭 Lý do khám / Triệu chứng:</div>
+                                <div class="fw-semibold small mb-1" style="color: var(--med-text-muted); font-size: 0.8rem;"><i class="bi bi-chat-left-text me-1"></i> Lý do khám / Triệu chứng:</div>
                                 <p class="mb-0 small" style="color: var(--med-text-main);">@item.LyDoKham</p>
                             </div>
 
@@ -218,8 +233,8 @@
                                 <!-- Nút Thanh toán QR (Hiện khi chưa thanh toán và lịch chưa bị hủy/từ chối) -->
                                 @if (item.TrangThaiThanhToan == false && item.TrangThai != "Đã hủy" && item.TrangThai != "Bị từ chối")
                                 {
-                                    <a asp-controller="ThanhToan" asp-action="ThanhToanBenhNhan" asp-route-id="@item.Id" class="btn btn-warning px-3 py-1.5 fs-7 fw-bold text-dark rounded-3 text-decoration-none d-flex align-items-center gap-1">
-                                        💳 Thanh Toán QR
+                                    <a asp-controller="ThanhToan" asp-action="ThanhToanBenhNhan" asp-route-id="@item.Id" class="btn btn-med-warning px-3 py-2 fs-7 d-flex align-items-center gap-1 text-decoration-none">
+                                        <i class="bi bi-qr-code-scan"></i> Thanh Toán QR
                                     </a>
                                 }
 
@@ -229,9 +244,9 @@
                                     <form asp-action="HuyLich" asp-route-id="@item.Id" method="post" class="m-0">
                                         @Html.AntiForgeryToken()
                                         <button type="submit"
-                                                class="btn btn-med-outline-danger px-3 py-1.5 fs-7"
+                                                class="btn btn-med-outline-danger px-3 py-2 fs-7 d-flex align-items-center gap-1"
                                                 onclick="return confirm('Bạn có chắc chắn muốn hủy lịch hẹn khám #@item.Id này không?')">
-                                            ✕ Hủy Lịch Hẹn
+                                            <i class="bi bi-x-circle"></i> Hủy Lịch Hẹn
                                         </button>
                                     </form>
                                 }
@@ -243,13 +258,15 @@
             else
             {
                 <!-- Empty State Card -->
-                <div class="card border-0 shadow-sm rounded-4 text-center py-5" style="border: 1px solid var(--med-card-border) !important; background-color: #FFFFFF;">
+                <div class="card border-0 shadow-sm rounded-4 text-center py-5" style="border: 1px solid var(--med-card-border) !important; background-color: #ffffff;">
                     <div class="card-body p-4 p-md-5">
-                        <div class="display-3 mb-3" style="opacity: 0.6;">📭</div>
+                        <div class="display-4 mb-3 text-muted" style="opacity: 0.5;">
+                            <i class="bi bi-calendar-x"></i>
+                        </div>
                         <h5 class="fw-bold mb-2" style="color: var(--med-text-main);">Chưa có lịch hẹn nào</h5>
                         <p class="mb-4 small" style="color: var(--med-text-muted);">Bạn chưa đăng ký lịch khám bệnh nào trong hệ thống của chúng tôi.</p>
-                        <a asp-action="Create" class="btn btn-med-primary px-4 py-2.5 fs-6 d-inline-flex align-items-center gap-2">
-                            <span>📋</span> Đặt Lịch Khám Ngay
+                        <a asp-controller="DatLich" asp-action="Index" class="btn btn-med-primary px-4 py-2.5 fs-6 d-inline-flex align-items-center gap-2 text-decoration-none">
+                            <i class="bi bi-calendar-plus"></i> Đặt Lịch Khám Ngay
                         </a>
                     </div>
                 </div>

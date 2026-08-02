@@ -5,6 +5,10 @@ using datLichKhamBenh.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Định nghĩa biến DataDirectory trỏ vào thư mục App_Data ở gốc project
+string dataDirectory = Path.Combine(builder.Environment.ContentRootPath, "App_Data");
+AppDomain.CurrentDomain.SetData("DataDirectory", dataDirectory);
+
 // 1. Cấu hình DbContext
 builder.Services.AddDbContext<datLichKhamBenhContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("datLichKhamBenhContext")
@@ -34,7 +38,6 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
-
 app.UseRouting();
 
 // Bắt buộc đặt Session trước Auth nếu có dùng Session

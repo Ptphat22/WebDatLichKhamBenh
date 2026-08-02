@@ -4,110 +4,215 @@
     ViewData["Title"] = "Tra Cứu & Thanh Toán Lịch Hẹn";
 }
 
+<style>
+    :root {
+        --medical-primary: #0ea5e9;
+        --medical-primary-light: #f0f9ff;
+        --medical-success: #10b981;
+        --medical-success-light: #ecfdf5;
+        --medical-warning: #f59e0b;
+        --medical-warning-light: #fffbeb;
+        --medical-bg: #f8fafc;
+        --medical-card-bg: #ffffff;
+        --medical-text-main: #1e293b;
+        --medical-text-muted: #64748b;
+        --medical-border: #e2e8f0;
+    }
+
+    body {
+        background-color: var(--medical-bg);
+        color: var(--medical-text-main);
+    }
+
+    .custom-card {
+        background-color: var(--medical-card-bg);
+        border: 1px solid var(--medical-border);
+        border-radius: 1.25rem; /* rounded-4 tương đương */
+    }
+
+    .form-control-medical {
+        background-color: #ffffff;
+        border: 1px solid var(--medical-border);
+        border-radius: 0.75rem;
+        padding: 0.6rem 1rem;
+        color: var(--medical-text-main);
+        transition: all 0.2s;
+    }
+
+        .form-control-medical:focus {
+            border-color: var(--medical-primary);
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+            outline: none;
+        }
+
+    .btn-medical-primary {
+        background-color: var(--medical-primary);
+        border-color: var(--medical-primary);
+        color: #ffffff;
+        border-radius: 0.75rem;
+        padding: 0.6rem 1.25rem;
+        font-weight: 500;
+        transition: all 0.2s;
+    }
+
+        .btn-medical-primary:hover {
+            background-color: #0284c7;
+            border-color: #0284c7;
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.2);
+        }
+
+    .table-medical > :not(caption) > * > * {
+        padding: 1rem 1rem;
+        background-color: transparent;
+        border-bottom-color: var(--medical-border);
+        color: var(--medical-text-main);
+    }
+
+    .table-medical thead th {
+        font-weight: 600;
+        color: var(--medical-text-muted);
+        background-color: #f8fafc;
+        border-top: none;
+        border-bottom: 2px solid var(--medical-border);
+    }
+
+    .qr-thumbnail {
+        border-radius: 0.5rem;
+        border: 1px solid var(--medical-border);
+        padding: 2px;
+        background: #fff;
+        transition: transform 0.2s;
+    }
+
+        .qr-thumbnail:hover {
+            transform: scale(1.05);
+        }
+
+    .modal-content {
+        border-radius: 1.25rem;
+        border: none;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+</style>
+
 <div class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h3 class="fw-bold text-primary">Quản Lý Thanh Toán Lịch Hẹn</h3>
+    <!-- Tiêu đề và khung tìm kiếm tối giản -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <h3 class="fw-bold mb-1" style="color: var(--medical-text-main);">Quản Lý Thanh Toán Lịch Hẹn</h3>
+            <p class="text-muted mb-0">Theo dõi trạng thái thanh toán và quét mã VietQR của bệnh nhân</p>
+        </div>
 
         <form asp-action="TraCuuThanhToan" method="get" class="d-flex gap-2">
-            <input type="text" name="searchString" class="form-control" placeholder="Tên bệnh nhân hoặc mã LH..." />
-            <button type="submit" class="btn btn-outline-primary">Tìm</button>
+            <input type="text" name="searchString" class="form-control form-control-medical" placeholder="Tên bệnh nhân hoặc mã LH..." />
+            <button type="submit" class="btn btn-medical-primary shadow-sm">Tìm</button>
         </form>
     </div>
 
     @if (TempData["Success"] != null)
     {
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
-            @TempData["Success"]
+        <div class="alert alert-success alert-dismissible fade show rounded-4 shadow-sm border-0 mb-4" role="alert" style="background-color: var(--medical-success-light); color: #047857;">
+            <i class="bi bi-check-circle-fill me-2"></i> @TempData["Success"]
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     }
 
-    <div class="card shadow border-0 p-3">
-        <table class="table table-hover align-middle">
-            <thead class="table-light">
-                <tr>
-                    <th>Mã LH</th>
-                    <th>Bệnh nhân</th>
-                    <th>Chuyên khoa & Tiền khám</th>
-                    <th>Mã QR thanh toán</th>
-                    <th>Trạng thái</th>
-                    <th class="text-center">Thao tác</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var item in Model)
-                {
-                    decimal tienKham = item.SoTien > 0 ? item.SoTien : (item.BacSi?.ChuyenKhoa?.GiaKham ?? 150000);
-                    string noiDungCK = $"Thanh toan lich hen {item.Id}";
-
-                    // Cấu hình mã ngân hàng TPBank (970423) và số tài khoản 00004091082
-                    string bankId = "970423";
-                    string accountNumber = "00004091082";
-
-                    // Ép kiểu (int)tienKham để VietQR nhận đúng định dạng số nguyên không có dấu phẩy
-                    string qrUrl = $"https://img.vietqr.io/image/{bankId}-{accountNumber}-compact2.png?amount={((int)tienKham)}&addInfo={Uri.EscapeDataString(noiDungCK)}";
-
+    <!-- Bảng danh sách bo góc, bóng mịn -->
+    <div class="card custom-card shadow-sm p-3 border-0">
+        <div class="table-responsive">
+            <table class="table table-medical align-middle mb-0">
+                <thead>
                     <tr>
-                        <td class="fw-bold">#@item.Id</td>
-                        <td>
-                            <div>@item.BenhNhan?.HoTen</div>
-                            <small class="text-muted">@item.NgayHen.ToString("dd/MM/yyyy") - @item.GioHen</small>
-                        </td>
-                        <td>
-                            <div class="fw-semibold">@(item.BacSi?.ChuyenKhoa?.TenChuyenKhoa ?? "Khám chuyên khoa")</div>
-                            <span class="text-danger fw-bold">@tienKham.ToString("N0") VNĐ</span>
-                        </td>
-                        <td>
-                            @if (item.TrangThaiThanhToan == false)
-                            {
-                                <img src="@qrUrl" alt="QR Thanh Toan" style="width: 70px; height: 70px; cursor: pointer;" title="Quét mã QR chuyển khoản" data-bs-toggle="modal" data-bs-target="#qrModal-@item.Id" />
-
-                                <div class="modal fade" id="qrModal-@item.Id" tabindex="-1">
-                                    <div class="modal-dialog modal-dialog-centered text-center">
-                                        <div class="modal-content p-3">
-                                            <h5 class="fw-bold mb-3">Quét QR thanh toán lịch #@item.Id</h5>
-                                            <img src="@qrUrl" class="img-fluid mx-auto mb-3" style="max-width: 250px;" />
-                                            <p class="mb-1">Số tiền: <strong class="text-danger">@tienKham.ToString("N0") VNĐ</strong></p>
-                                            <p class="text-muted small">Nội dung: @noiDungCK</p>
-                                            <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Đóng</button>
-                                        </div>
-                                    </div>
-                                </div>
-                            }
-                            else
-                            {
-                                <span class="text-success small"><i class="bi bi-check-all"></i> Đã chuyển khoản</span>
-                            }
-                        </td>
-                        <td>
-                            @if (item.TrangThaiThanhToan == true)
-                            {
-                                <span class="badge bg-success px-3 py-2">Đã thanh toán</span>
-                            }
-                            else
-                            {
-                                <span class="badge bg-warning text-dark px-3 py-2">Chưa thanh toán</span>
-                            }
-                        </td>
-                        <td class="text-center">
-                            @if (item.TrangThaiThanhToan == false)
-                            {
-                                <form asp-action="XacNhanNhanh" asp-route-id="@item.Id" method="post" class="d-inline">
-                                    <button type="submit" class="btn btn-success btn-sm" onclick="return confirm('Xác nhận lịch hẹn #@item.Id đã được thanh toán?')">
-                                        <i class="bi bi-check-circle"></i> Xác nhận
-                                    </button>
-                                </form>
-                            }
-                            else
-                            {
-                                <a asp-action="InPhieu" asp-route-id="@item.Id" target="_blank" class="btn btn-primary btn-sm">
-                                    <i class="bi bi-printer"></i> In phiếu
-                                </a>
-                            }
-                        </td>
+                        <th>Mã LH</th>
+                        <th>Bệnh nhân</th>
+                        <th>Chuyên khoa & Tiền khám</th>
+                        <th>Mã QR thanh toán</th>
+                        <th>Trạng thái</th>
+                        <th class="text-center">Thao tác</th>
                     </tr>
-                }
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            decimal tienKham = item.SoTien > 0 ? item.SoTien : (item.BacSi?.ChuyenKhoa?.GiaKham ?? 150000);
+                            string noiDungCK = $"Thanh toan lich hen {item.Id}";
+
+                            string bankId = "970423";
+                            string accountNumber = "00004091082";
+                            string qrUrl = $"https://img.vietqr.io/image/{bankId}-{accountNumber}-compact2.png?amount={((int)tienKham)}&addInfo={Uri.EscapeDataString(noiDungCK)}";
+
+                            <tr>
+                                <td class="fw-bold text-primary">#@item.Id</td>
+                                <td>
+                                    <div class="fw-semibold">@item.BenhNhan?.HoTen</div>
+                                    <small class="text-muted"><i class="bi bi-calendar3 me-1"></i> @item.NgayHen.ToString("dd/MM/yyyy") - <i class="bi bi-clock me-1"></i> @item.GioHen</small>
+                                </td>
+                                <td>
+                                    <div class="fw-medium">@(item.BacSi?.ChuyenKhoa?.TenChuyenKhoa ?? "Khám chuyên khoa")</div>
+                                    <span class="text-danger fw-bold">@tienKham.ToString("N0") VNĐ</span>
+                                </td>
+                                <td>
+                                    @if (item.TrangThaiThanhToan == false)
+                                    {
+                                        <img src="@qrUrl" alt="QR Thanh Toan" class="qr-thumbnail" style="width: 55px; height: 55px; cursor: pointer;" title="Nhấn để phóng to mã QR" data-bs-toggle="modal" data-bs-target="#qrModal-@item.Id" />
+
+                                        <!-- Modal phóng to QR -->
+                                        <div class="modal fade" id="qrModal-@item.Id" tabindex="-1">
+                                            <div class="modal-dialog modal-dialog-centered text-center">
+                                                <div class="modal-content p-4">
+                                                    <h5 class="fw-bold mb-3" style="color: var(--medical-text-main);">Quét QR thanh toán lịch #@item.Id</h5>
+                                                    <img src="@qrUrl" class="img-fluid mx-auto mb-3 rounded-3 border p-2 bg-light" style="max-width: 240px;" />
+                                                    <p class="mb-1">Số tiền: <strong class="text-danger">@tienKham.ToString("N0") VNĐ</strong></p>
+                                                    <p class="text-muted small mb-3">Nội dung: <code>@noiDungCK</code></p>
+                                                    <button type="button" class="btn btn-secondary btn-sm rounded-3 py-2 px-4 mx-auto" data-bs-dismiss="modal">Đóng</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-success small fw-medium"><i class="bi bi-check-all fs-6"></i> Đã chuyển khoản</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (item.TrangThaiThanhToan == true)
+                                    {
+                                        <span class="badge px-3 py-2 fw-medium" style="background-color: var(--medical-success-light); color: var(--medical-success); border-radius: 20px;">Đã thanh toán</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge px-3 py-2 fw-medium" style="background-color: var(--medical-warning-light); color: #b45309; border-radius: 20px;">Chưa thanh toán</span>
+                                    }
+                                </td>
+                                <td class="text-center">
+                                    @if (item.TrangThaiThanhToan == false)
+                                    {
+                                        <form asp-action="XacNhanNhanh" asp-route-id="@item.Id" method="post" class="d-inline">
+                                            <button type="submit" class="btn btn-sm text-white fw-medium px-3 py-2 rounded-3" style="background-color: var(--medical-success);" onclick="return confirm('Xác nhận lịch hẹn #@item.Id đã được thanh toán?')">
+                                                <i class="bi bi-check-circle me-1"></i> Xác nhận
+                                            </button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <a asp-action="InPhieu" asp-route-id="@item.Id" target="_blank" class="btn btn-sm btn-outline-primary fw-medium px-3 py-2 rounded-3">
+                                            <i class="bi bi-printer me-1"></i> In phiếu
+                                        </a>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-4">Không tìm thấy lịch hẹn nào cần thanh toán.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>

@@ -4,36 +4,133 @@
     ViewData["Title"] = "Ghi Nhận Thanh Toán";
 }
 
-<div class="container py-4" style="max-width: 600px;">
-    <div class="card shadow border-0 p-4">
-        <h3 class="fw-bold mb-3 text-primary">Ghi Nhận Thanh Toán Lịch Hẹn #@Model.Id</h3>
+<style>
+    :root {
+        --medical-primary: #0ea5e9;
+        --medical-primary-light: #f0f9ff;
+        --medical-success: #10b981;
+        --medical-success-light: #ecfdf5;
+        --medical-bg: #f8fafc;
+        --medical-card-bg: #ffffff;
+        --medical-text-main: #1e293b;
+        --medical-text-muted: #64748b;
+        --medical-border: #e2e8f0;
+    }
 
-        <div class="mb-3">
-            <p><strong>Bệnh nhân:</strong> @Model.BenhNhan?.HoTen</p>
-            <p><strong>Chuyên khoa:</strong> @Model.BacSi?.ChuyenKhoa?.TenChuyenKhoa</p>
-            <p><strong>Khung giờ:</strong> @Model.GioHen ngày @Model.NgayHen.ToString("dd/MM/yyyy")</p>
+    body {
+        background-color: var(--medical-bg);
+        color: var(--medical-text-main);
+    }
+
+    .custom-card {
+        background-color: var(--medical-card-bg);
+        border: 1px solid var(--medical-border);
+        border-radius: 1.5rem; /* rounded-4 */
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    }
+
+    .form-control-medical, .form-select-medical {
+        background-color: #ffffff;
+        border: 1px solid var(--medical-border);
+        border-radius: 0.75rem;
+        padding: 0.65rem 1rem;
+        color: var(--medical-text-main);
+        transition: all 0.2s;
+    }
+
+        .form-control-medical:focus, .form-select-medical:focus {
+            border-color: var(--medical-primary);
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+            outline: none;
+        }
+
+    .info-summary-box {
+        background-color: var(--medical-primary-light);
+        border: 1px solid #bae6fd;
+        border-radius: 1rem;
+        padding: 1rem 1.25rem;
+    }
+
+    .btn-medical-success {
+        background-color: var(--medical-success);
+        border-color: var(--medical-success);
+        color: #ffffff;
+        border-radius: 0.75rem;
+        padding: 0.65rem 1.5rem;
+        font-weight: 500;
+        transition: all 0.2s;
+    }
+
+        .btn-medical-success:hover {
+            background-color: #059669;
+            border-color: #059669;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+        }
+
+    .btn-medical-outline {
+        background-color: transparent;
+        border: 1px solid var(--medical-border);
+        color: var(--medical-text-main);
+        border-radius: 0.75rem;
+        padding: 0.65rem 1.5rem;
+        font-weight: 500;
+        transition: all 0.2s;
+    }
+
+        .btn-medical-outline:hover {
+            background-color: var(--medical-primary-light);
+            border-color: var(--medical-primary);
+            color: var(--medical-primary);
+        }
+</style>
+
+<div class="container py-5" style="max-width: 650px;">
+    <div class="card custom-card p-4 p-md-5 border-0 shadow-sm">
+        <h3 class="fw-bold mb-3" style="color: var(--medical-text-main);">Ghi Nhận Thanh Toán Lịch Hẹn <span class="text-primary">#@Model.Id</span></h3>
+        <p class="text-muted mb-4">Kiểm tra thông tin và cập nhật chi tiết số tiền thu cùng phương thức thanh toán.</p>
+
+        <!-- Khung tóm tắt thông tin lịch hẹn -->
+        <div class="info-summary-box mb-4">
+            <div class="row g-2">
+                <div class="col-12">
+                    <span class="text-muted">Bệnh nhân:</span>
+                    <strong class="ms-1" style="color: var(--medical-text-main);">@Model.BenhNhan?.HoTen</strong>
+                </div>
+                <div class="col-12">
+                    <span class="text-muted">Chuyên khoa:</span>
+                    <strong class="ms-1" style="color: var(--medical-text-main);">@(Model.BacSi?.ChuyenKhoa?.TenChuyenKhoa ?? "Khám chuyên khoa")</strong>
+                </div>
+                <div class="col-12">
+                    <span class="text-muted">Khung giờ:</span>
+                    <strong class="ms-1" style="color: var(--medical-text-main);">@Model.GioHen ngày @Model.NgayHen.ToString("dd/MM/yyyy")</strong>
+                </div>
+            </div>
         </div>
 
         <form asp-action="GhiNhanThanhToan" method="post">
             <input type="hidden" name="id" value="@Model.Id" />
 
             <div class="mb-3">
-                <label class="form-label fw-bold">Số tiền thu (VNĐ):</label>
-                <input type="number" name="soTien" class="form-control" value="@Model.SoTien" required />
+                <label class="form-label fw-semibold" style="color: var(--medical-text-main);">Số tiền thu (VNĐ):</label>
+                <input type="number" name="soTien" class="form-control form-control-medical" value="@Model.SoTien" required />
             </div>
 
-            <div class="mb-3">
-                <label class="form-label fw-bold">Phương thức thanh toán:</label>
-                <select name="phuongThucThanhToan" class="form-select">
+            <div class="mb-4">
+                <label class="form-label fw-semibold" style="color: var(--medical-text-main);">Phương thức thanh toán:</label>
+                <select name="phuongThucThanhToan" class="form-select form-select-medical">
                     <option value="Chuyển khoản online">Chuyển khoản online</option>
                     <option value="Tiền mặt">Tiền mặt</option>
                     <option value="MoMo">Ví MoMo</option>
                 </select>
             </div>
 
-            <div class="d-flex justify-content-between mt-4">
-                <a asp-action="TraCuuThanhToan" class="btn btn-secondary">Quay lại</a>
-                <button type="submit" class="btn btn-success px-4">Xác nhận thanh toán</button>
+            <div class="d-flex justify-content-between align-items-center mt-4 pt-2 border-top">
+                <a asp-action="TraCuuThanhToan" class="btn btn-medical-outline">
+                    <i class="bi bi-arrow-left me-1"></i> Quay lại
+                </a>
+                <button type="submit" class="btn btn-medical-success shadow-sm">
+                    <i class="bi bi-check-circle me-1"></i> Xác nhận thanh toán
+                </button>
             </div>
         </form>
     </div>
