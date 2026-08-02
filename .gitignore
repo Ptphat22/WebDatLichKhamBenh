@@ -1,0 +1,6 @@
+[Aa]pp_Data/
+*.mdf
+*.ldf
+.vs/
+bin/
+obj/
